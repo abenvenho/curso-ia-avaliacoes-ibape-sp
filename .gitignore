@@ -1,0 +1,48 @@
+# ================================================================
+# Fora do repositório dos alunos (pedido do professor, 05/12/2026)
+# Asteriscos no lugar dos acentos: o macOS grava acentos em forma
+# decomposta e o * garante que o padrão funcione em qualquer sistema.
+# ================================================================
+/ANALISADOR DE IM*VEIS RURAIS/
+/AVALIA*O SHOPPING CENTERS/
+/REFER*NCIAS/
+/VERSOES_ANTERIORES/
+/CURSO IA IBAPE-SP VERS*O 03 12 2026.pptx
+# Provisório, aguardando decisão do professor:
+/CURSO_IA_IBAPE-SP_VF.pptx
+
+# Material do professor
+GABARITO_PROFESSOR/
+
+# Chaves e credenciais (NUNCA publicar)
+API 19th.docx
+secrets.toml
+.env
+
+# Dados com SQL / unidade (mesma regra do app público do AVM)
+/AVM EXEMPLO/DADOS/
+/CONFRONTO TABPFN V3.5 X 19TH/dados/level_a_com_blocos_T0.csv
+/CONFRONTO TABPFN V3.5 X 19TH/dados/test_2026_gabarito.csv
+/CONFRONTO TABPFN V3.5 X 19TH/resultados/analise/*_previsoes_lado_a_lado.csv
+
+# Gerados pelos scripts (grandes; recriados ao rodar)
+/AVM EXEMPLO/cache/
+/AVM EXEMPLO/implantacao/
+/AVM EXEMPLO/publicacao/
+/AVM EXEMPLO/modelos_treinados/
+/AVM EXEMPLO/notebooks/saidas/
+/CONFRONTO TABPFN V3.5 X 19TH/resultados/brutos/
+/CONFRONTO TABPFN V3.5 X 19TH/resultados/raw_pred_*
+*.tmp
+
+# Lixo de sistema, ambientes e caches
+.DS_Store
+Thumbs.db
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+catboost_info/
+.claude/
+_to_delete/

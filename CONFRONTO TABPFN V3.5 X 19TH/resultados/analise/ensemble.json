@@ -1,0 +1,448 @@
+{
+ "leg1_ref_19th": [
+  {
+   "modelo": "TabPFN zero-shot s42",
+   "rmse": 0.3938,
+   "mape": 32.19,
+   "r2": 0.346,
+   "vies": 0.0399,
+   "dRMSE_vs_ref": 0.0155,
+   "IC95": [
+    0.0032,
+    0.0254
+   ],
+   "blocos_melhor": 4,
+   "wilcoxon_p": 0.1309
+  },
+  {
+   "modelo": "19th standard",
+   "rmse": 0.3784,
+   "mape": 30.57,
+   "r2": 0.396,
+   "vies": 0.0382,
+   "dRMSE_vs_ref": 0.0,
+   "IC95": [
+    0.0,
+    0.0
+   ],
+   "blocos_melhor": 0,
+   "wilcoxon_p": 1.0
+  },
+  {
+   "modelo": "Média 50/50",
+   "rmse": 0.3836,
+   "mape": 31.15,
+   "r2": 0.379,
+   "vies": 0.039,
+   "dRMSE_vs_ref": 0.0052,
+   "IC95": [
+    -0.0005,
+    0.01
+   ],
+   "blocos_melhor": 5,
+   "wilcoxon_p": 0.3223
+  },
+  {
+   "modelo": "Peso por validação cruzada nos blocos",
+   "rmse": 0.3787,
+   "mape": 30.61,
+   "r2": 0.395,
+   "vies": 0.0383,
+   "dRMSE_vs_ref": 0.0004,
+   "IC95": [
+    0.0,
+    0.0009
+   ],
+   "blocos_melhor": 0,
+   "wilcoxon_p": 1.0
+  },
+  {
+   "modelo": "TabPFN média 3 sementes",
+   "rmse": 0.3916,
+   "mape": 32.02,
+   "r2": 0.353,
+   "vies": 0.0377,
+   "dRMSE_vs_ref": 0.0133,
+   "IC95": [
+    0.0025,
+    0.0221
+   ],
+   "blocos_melhor": 4,
+   "wilcoxon_p": 0.1309
+  },
+  {
+   "modelo": "Média 50/50 (TabPFN 3 sementes + 19th)",
+   "rmse": 0.3826,
+   "mape": 31.07,
+   "r2": 0.382,
+   "vies": 0.0379,
+   "dRMSE_vs_ref": 0.0043,
+   "IC95": [
+    -0.0007,
+    0.0084
+   ],
+   "blocos_melhor": 5,
+   "wilcoxon_p": 0.375
+  }
+ ],
+ "leg2 | 19th standard | Level A": [
+  {
+   "modelo": "TabPFN-3.5 zero-shot | Level A",
+   "rmse": 0.275,
+   "mape": 20.4,
+   "r2": 0.622,
+   "vies": 0.0552,
+   "dRMSE_vs_ref": 0.0,
+   "IC95": [
+    0.0,
+    0.0
+   ],
+   "blocos_melhor": 0,
+   "wilcoxon_p": 1.0
+  },
+  {
+   "modelo": "19th standard | Level A",
+   "rmse": 0.28,
+   "mape": 21.11,
+   "r2": 0.608,
+   "vies": 0.0509,
+   "dRMSE_vs_ref": 0.0051,
+   "IC95": [
+    0.0034,
+    0.0066
+   ],
+   "blocos_melhor": 0,
+   "wilcoxon_p": 0.002
+  },
+  {
+   "modelo": "Média 50/50",
+   "rmse": 0.2754,
+   "mape": 20.6,
+   "r2": 0.62,
+   "vies": 0.0531,
+   "dRMSE_vs_ref": 0.0005,
+   "IC95": [
+    -0.0002,
+    0.001
+   ],
+   "blocos_melhor": 3,
+   "wilcoxon_p": 0.1309
+  },
+  {
+   "modelo": "Peso da Leg 1 (19th=1.00)",
+   "rmse": 0.28,
+   "mape": 21.11,
+   "r2": 0.608,
+   "vies": 0.0509,
+   "dRMSE_vs_ref": 0.0051,
+   "IC95": [
+    0.0034,
+    0.0066
+   ],
+   "blocos_melhor": 0,
+   "wilcoxon_p": 0.002
+  },
+  {
+   "modelo": "Peso ótimo olhando 2026 (19th=0.20) — teto, não honesto",
+   "rmse": 0.2746,
+   "mape": 20.44,
+   "r2": 0.623,
+   "vies": 0.0544,
+   "dRMSE_vs_ref": -0.0003,
+   "IC95": [
+    -0.0006,
+    -0.0001
+   ],
+   "blocos_melhor": 8,
+   "wilcoxon_p": 0.0273
+  }
+ ],
+ "leg2 | 19th high | Level A": [
+  {
+   "modelo": "TabPFN-3.5 zero-shot | Level A",
+   "rmse": 0.275,
+   "mape": 20.4,
+   "r2": 0.622,
+   "vies": 0.0552,
+   "dRMSE_vs_ref": 0.0,
+   "IC95": [
+    0.0,
+    0.0
+   ],
+   "blocos_melhor": 0,
+   "wilcoxon_p": 1.0
+  },
+  {
+   "modelo": "19th high | Level A",
+   "rmse": 0.2798,
+   "mape": 21.05,
+   "r2": 0.608,
+   "vies": 0.055,
+   "dRMSE_vs_ref": 0.0048,
+   "IC95": [
+    0.003,
+    0.0069
+   ],
+   "blocos_melhor": 1,
+   "wilcoxon_p": 0.0039
+  },
+  {
+   "modelo": "Média 50/50",
+   "rmse": 0.2754,
+   "mape": 20.58,
+   "r2": 0.62,
+   "vies": 0.0551,
+   "dRMSE_vs_ref": 0.0004,
+   "IC95": [
+    -0.0004,
+    0.0015
+   ],
+   "blocos_melhor": 3,
+   "wilcoxon_p": 0.2754
+  },
+  {
+   "modelo": "Peso da Leg 1 (19th=1.00)",
+   "rmse": 0.2798,
+   "mape": 21.05,
+   "r2": 0.608,
+   "vies": 0.055,
+   "dRMSE_vs_ref": 0.0048,
+   "IC95": [
+    0.003,
+    0.0069
+   ],
+   "blocos_melhor": 1,
+   "wilcoxon_p": 0.0039
+  },
+  {
+   "modelo": "Peso ótimo olhando 2026 (19th=0.19) — teto, não honesto",
+   "rmse": 0.2747,
+   "mape": 20.43,
+   "r2": 0.623,
+   "vies": 0.0552,
+   "dRMSE_vs_ref": -0.0003,
+   "IC95": [
+    -0.0006,
+    0.0001
+   ],
+   "blocos_melhor": 7,
+   "wilcoxon_p": 0.375
+  }
+ ],
+ "leg2 | 19th high | base completa": [
+  {
+   "modelo": "TabPFN-3.5 zero-shot | base completa",
+   "rmse": 0.2649,
+   "mape": 19.48,
+   "r2": 0.649,
+   "vies": 0.0579,
+   "dRMSE_vs_ref": 0.0,
+   "IC95": [
+    0.0,
+    0.0
+   ],
+   "blocos_melhor": 0,
+   "wilcoxon_p": 1.0
+  },
+  {
+   "modelo": "19th high | base completa",
+   "rmse": 0.2762,
+   "mape": 20.51,
+   "r2": 0.618,
+   "vies": 0.073,
+   "dRMSE_vs_ref": 0.0113,
+   "IC95": [
+    0.0087,
+    0.0135
+   ],
+   "blocos_melhor": 1,
+   "wilcoxon_p": 0.0039
+  },
+  {
+   "modelo": "Média 50/50",
+   "rmse": 0.2679,
+   "mape": 19.81,
+   "r2": 0.641,
+   "vies": 0.0654,
+   "dRMSE_vs_ref": 0.003,
+   "IC95": [
+    0.0019,
+    0.004
+   ],
+   "blocos_melhor": 1,
+   "wilcoxon_p": 0.0137
+  },
+  {
+   "modelo": "Peso da Leg 1 (19th=1.00)",
+   "rmse": 0.2762,
+   "mape": 20.51,
+   "r2": 0.618,
+   "vies": 0.073,
+   "dRMSE_vs_ref": 0.0113,
+   "IC95": [
+    0.0087,
+    0.0135
+   ],
+   "blocos_melhor": 1,
+   "wilcoxon_p": 0.0039
+  },
+  {
+   "modelo": "Peso ótimo olhando 2026 (19th=0.00) — teto, não honesto",
+   "rmse": 0.2649,
+   "mape": 19.48,
+   "r2": 0.649,
+   "vies": 0.0579,
+   "dRMSE_vs_ref": 0.0,
+   "IC95": [
+    0.0,
+    0.0
+   ],
+   "blocos_melhor": 0,
+   "wilcoxon_p": 1.0
+  }
+ ],
+ "leg2 | 19th standard | base completa": [
+  {
+   "modelo": "TabPFN-3.5 zero-shot | base completa",
+   "rmse": 0.2649,
+   "mape": 19.48,
+   "r2": 0.649,
+   "vies": 0.0579,
+   "dRMSE_vs_ref": 0.0,
+   "IC95": [
+    0.0,
+    0.0
+   ],
+   "blocos_melhor": 0,
+   "wilcoxon_p": 1.0
+  },
+  {
+   "modelo": "19th standard | base completa",
+   "rmse": 0.3027,
+   "mape": 22.03,
+   "r2": 0.542,
+   "vies": 0.1243,
+   "dRMSE_vs_ref": 0.0378,
+   "IC95": [
+    0.0319,
+    0.0435
+   ],
+   "blocos_melhor": 0,
+   "wilcoxon_p": 0.002
+  },
+  {
+   "modelo": "Média 50/50",
+   "rmse": 0.2777,
+   "mape": 20.42,
+   "r2": 0.614,
+   "vies": 0.0911,
+   "dRMSE_vs_ref": 0.0128,
+   "IC95": [
+    0.0107,
+    0.015
+   ],
+   "blocos_melhor": 0,
+   "wilcoxon_p": 0.002
+  },
+  {
+   "modelo": "Peso da Leg 1 (19th=1.00)",
+   "rmse": 0.3027,
+   "mape": 22.03,
+   "r2": 0.542,
+   "vies": 0.1243,
+   "dRMSE_vs_ref": 0.0378,
+   "IC95": [
+    0.0319,
+    0.0435
+   ],
+   "blocos_melhor": 0,
+   "wilcoxon_p": 0.002
+  },
+  {
+   "modelo": "Peso ótimo olhando 2026 (19th=0.00) — teto, não honesto",
+   "rmse": 0.2649,
+   "mape": 19.48,
+   "r2": 0.649,
+   "vies": 0.0579,
+   "dRMSE_vs_ref": 0.0,
+   "IC95": [
+    0.0,
+    0.0
+   ],
+   "blocos_melhor": 0,
+   "wilcoxon_p": 1.0
+  }
+ ],
+ "leg2 | 19th high [mês congelado em dez/2025] | base completa": [
+  {
+   "modelo": "TabPFN-3.5 zero-shot | base completa",
+   "rmse": 0.2649,
+   "mape": 19.48,
+   "r2": 0.649,
+   "vies": 0.0579,
+   "dRMSE_vs_ref": 0.0,
+   "IC95": [
+    0.0,
+    0.0
+   ],
+   "blocos_melhor": 0,
+   "wilcoxon_p": 1.0
+  },
+  {
+   "modelo": "19th high [mês congelado em dez/2025] | base completa",
+   "rmse": 0.2678,
+   "mape": 19.96,
+   "r2": 0.641,
+   "vies": 0.0527,
+   "dRMSE_vs_ref": 0.003,
+   "IC95": [
+    0.0007,
+    0.0045
+   ],
+   "blocos_melhor": 2,
+   "wilcoxon_p": 0.1055
+  },
+  {
+   "modelo": "Média 50/50",
+   "rmse": 0.2644,
+   "mape": 19.58,
+   "r2": 0.65,
+   "vies": 0.0553,
+   "dRMSE_vs_ref": -0.0005,
+   "IC95": [
+    -0.0015,
+    0.0003
+   ],
+   "blocos_melhor": 7,
+   "wilcoxon_p": 0.375
+  },
+  {
+   "modelo": "Peso da Leg 1 (19th=1.00)",
+   "rmse": 0.2678,
+   "mape": 19.96,
+   "r2": 0.641,
+   "vies": 0.0527,
+   "dRMSE_vs_ref": 0.003,
+   "IC95": [
+    0.0007,
+    0.0045
+   ],
+   "blocos_melhor": 2,
+   "wilcoxon_p": 0.1055
+  },
+  {
+   "modelo": "Peso ótimo olhando 2026 (19th=0.31) — teto, não honesto",
+   "rmse": 0.2641,
+   "mape": 19.51,
+   "r2": 0.651,
+   "vies": 0.0563,
+   "dRMSE_vs_ref": -0.0008,
+   "IC95": [
+    -0.0013,
+    -0.0002
+   ],
+   "blocos_melhor": 9,
+   "wilcoxon_p": 0.0488
+  }
+ ]
+}

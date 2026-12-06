@@ -1,0 +1,1168 @@
+{
+ "versao": "1.0 (VEIU 2019 / IUP 2019)",
+ "aviso": "VÁLIDO SOMENTE PARA FINS DIDÁTICOS",
+ "ec": [
+  {
+   "ref": "A",
+   "nome": "Nova",
+   "dep": 0,
+   "desc": "Nova ou reforma geral com menos de 2 anos; apenas desgaste natural da pintura externa."
+  },
+  {
+   "ref": "B",
+   "nome": "Entre nova e regular",
+   "dep": 0.0032,
+   "desc": "Nova ou reforma recente; necessita apenas demão leve de pintura."
+  },
+  {
+   "ref": "C",
+   "nome": "Regular",
+   "dep": 0.0252,
+   "desc": "Seminova ou reforma entre 2 e 5 anos; reparos de fissuras superficiais localizadas e/ou pintura."
+  },
+  {
+   "ref": "D",
+   "nome": "Entre regular e necessitando de reparos simples",
+   "dep": 0.0809,
+   "desc": "Reparo de fissuras e trincas localizadas e superficiais; pintura interna e externa."
+  },
+  {
+   "ref": "E",
+   "nome": "Necessitando de reparos simples",
+   "dep": 0.181,
+   "desc": "Fissuras e trincas superficiais generalizadas, sem recuperação estrutural; eventual revisão hidráulica e elétrica."
+  },
+  {
+   "ref": "F",
+   "nome": "Necessitando de reparos simples a importantes",
+   "dep": 0.332,
+   "desc": "Recuperação estrutural localizada; revisão de instalações; troca eventual de revestimentos; revisão de impermeabilização ou telhas."
+  },
+  {
+   "ref": "G",
+   "nome": "Necessitando de reparos importantes",
+   "dep": 0.526,
+   "desc": "Recuperação de grande parte da estrutura; substituição de revestimentos da maioria dos cômodos; reparos importantes em impermeabilização ou telhado."
+  },
+  {
+   "ref": "H",
+   "nome": "Necessitando de reparos importantes a edificação sem valor",
+   "dep": 0.752,
+   "desc": "Recuperação estrutural, substituição de instalações, revestimentos, impermeabilização ou telhado."
+  },
+  {
+   "ref": "I",
+   "nome": "Sem valor",
+   "dep": 1,
+   "desc": "Edificação em estado de ruína."
+  }
+ ],
+ "grupos": {
+  "BARRACO": {
+   "nome": "Barraco",
+   "estudo": "VEIU",
+   "secao": "Grupo 1",
+   "definicao": "Construção improvisada, típica de favelas, com sobras de materiais ou alvenaria sem revestimento; um ou poucos cômodos.",
+   "padroes": [
+    {
+     "cod": "1.1",
+     "nome": "Rústico",
+     "pc": {
+      "min": 0.091,
+      "med": 0.136,
+      "max": 0.177
+     },
+     "ir": 5,
+     "r": 0
+    },
+    {
+     "cod": "1.2",
+     "nome": "Simples",
+     "pc": {
+      "min": 0.178,
+      "med": 0.203,
+      "max": 0.234
+     },
+     "ir": 10,
+     "r": 0
+    }
+   ],
+   "atributos": [
+    {
+     "id": "B1",
+     "nome": "Cômodos e banheiro",
+     "peso": 2,
+     "niveis": {
+      "1.1": "Geralmente um cômodo, às vezes com banheiro.",
+      "1.2": "Pode ter mais de um cômodo e banheiro interno."
+     }
+    },
+    {
+     "id": "B2",
+     "nome": "Materiais e vedação",
+     "peso": 3,
+     "niveis": {
+      "1.1": "Construção improvisada com sobras de materiais, papelão, compensado de madeira ou similar.",
+      "1.2": "Reaproveitamento de diversos materiais de construção ou, às vezes, alvenaria sem revestimento."
+     }
+    },
+    {
+     "id": "B3",
+     "nome": "Piso",
+     "peso": 2,
+     "niveis": {
+      "1.1": "Terra batida.",
+      "1.2": "Cimentado ou atijolado."
+     }
+    }
+   ],
+   "referencias": [
+    "Instalações hidráulicas e elétricas precárias nos dois padrões (não discrimina).",
+    "Índices baseados em orçamentos e análise de ofertas; data-base 2019."
+   ]
+  },
+  "CASA": {
+   "nome": "Casa",
+   "estudo": "VEIU",
+   "secao": "Grupo 2",
+   "definicao": "Residência unifamiliar (unidade isolada), térrea ou assobradada, isolada ou geminada.",
+   "padroes": [
+    {
+     "cod": "2.1",
+     "nome": "Rústico",
+     "pc": {
+      "min": 0.409,
+      "med": 0.481,
+      "max": 0.553
+     },
+     "ir": 60,
+     "r": 0.2
+    },
+    {
+     "cod": "2.2",
+     "nome": "Proletário",
+     "pc": {
+      "min": 0.624,
+      "med": 0.734,
+      "max": 0.844
+     },
+     "ir": 60,
+     "r": 0.2
+    },
+    {
+     "cod": "2.3",
+     "nome": "Econômico",
+     "pc": {
+      "min": 0.919,
+      "med": 1.07,
+      "max": 1.221
+     },
+     "ir": 70,
+     "r": 0.2
+    },
+    {
+     "cod": "2.4",
+     "nome": "Simples",
+     "pc": {
+      "min": 1.251,
+      "med": 1.497,
+      "max": 1.743
+     },
+     "ir": 70,
+     "r": 0.2
+    },
+    {
+     "cod": "2.5",
+     "nome": "Médio",
+     "pc": {
+      "min": 1.903,
+      "med": 2.154,
+      "max": 2.355
+     },
+     "ir": 70,
+     "r": 0.2
+    },
+    {
+     "cod": "2.6",
+     "nome": "Superior",
+     "pc": {
+      "min": 2.356,
+      "med": 2.656,
+      "max": 3.008
+     },
+     "ir": 70,
+     "r": 0.2
+    },
+    {
+     "cod": "2.7",
+     "nome": "Fino",
+     "pc": {
+      "min": 3.331,
+      "med": 3.865,
+      "max": 4.399
+     },
+     "ir": 60,
+     "r": 0.2
+    },
+    {
+     "cod": "2.8",
+     "nome": "Luxo",
+     "pc": {
+      "min": 4.843,
+      "med": null,
+      "max": null
+     },
+     "ir": 60,
+     "r": 0.2
+    }
+   ],
+   "atributos": [
+    {
+     "id": "A1",
+     "nome": "Projeto e execução",
+     "peso": 3,
+     "niveis": {
+      "2.1": "Sem projeto; sem mão de obra qualificada; autoconstrução; pé-direito aquém do usual; desaprumos e desníveis evidentes.",
+      "2.2": "Sem projeto; construída em etapas; cômodos sem funções definidas; autoconstrução; desaprumos, desníveis e falta de arremates.",
+      "2.3": "Sem preocupação com projeto arquitetônico; distribuição interna básica.",
+      "2.4": "Projeto arquitetônico simples.",
+      "2.5": "Alguma preocupação com o projeto, principalmente nos revestimentos internos.",
+      "2.6": "Projeto planejado na disposição dos ambientes; detalhes personalizados nas fachadas.",
+      "2.7": "Projeto peculiar; preocupação com funcionalidade, harmonia dos materiais e detalhes de acabamento.",
+      "2.8": "Projeto exclusivo; ambientes amplos e integrados; detalhes personalizados de materiais e acabamentos."
+     }
+    },
+    {
+     "id": "A2",
+     "nome": "Implantação (isolamento, terreno, pavimentos)",
+     "peso": 2,
+     "niveis": {
+      "2.1": "Na maioria térreas.",
+      "2.2": "Pode ocupar a totalidade do terreno e ter mais de um pavimento.",
+      "2.3": "Na maioria térreas.",
+      "2.4": "Térreas ou assobradadas; podem ser geminadas, inclusive dos dois lados.",
+      "2.5": "Térreas ou assobradadas; isoladas ou geminadas de um dos lados.",
+      "2.6": "Em geral isoladas; térreas ou com mais pavimentos.",
+      "2.7": "Terrenos de grandes proporções; totalmente isoladas.",
+      "2.8": "Terrenos de amplas dimensões; totalmente isoladas."
+     }
+    },
+    {
+     "id": "A3",
+     "nome": "Programa (cômodos, dormitórios, suítes, dependências, garagem)",
+     "peso": 3,
+     "niveis": {
+      "2.1": null,
+      "2.2": "Série de cômodos sem funções definidas.",
+      "2.3": "Dois ou mais cômodos, cozinha e banheiro.",
+      "2.4": "Sala, um ou mais dormitórios, banheiro, cozinha; pode ter dependência externa de serviço e cobertura simples para um veículo.",
+      "2.5": "Sala, 2 ou 3 dormitórios (eventualmente 1 suíte), banheiro, cozinha, dependência de empregada, abrigo/garagem para 1 ou mais veículos.",
+      "2.6": "Sala para 2+ ambientes, 3+ dormitórios (pelo menos 1 suíte), lavabo, copa, dependências de serviço completas, garagem para 2+ veículos.",
+      "2.7": "Salas para 3+ ambientes, lavabo, sala de almoço, copa, cozinha com despensa, 4+ dormitórios (geralmente suítes), dependências de empregados, garagem para no mínimo 3 veículos.",
+      "2.8": "Salas para 4+ ambientes, lavabo, adega, despensa, 4+ suítes (1 máster), dependências completas para empregados (mais de um dormitório), garagem para 4+ veículos."
+     }
+    },
+    {
+     "id": "A4",
+     "nome": "Estrutura e cobertura",
+     "peso": 2,
+     "niveis": {
+      "2.1": "Alvenaria normalmente sem estrutura portante; laje pré-moldada ou fibrocimento ondulado sobre madeiramento não estruturado; sem forro.",
+      "2.2": "Alvenaria com estrutura de concreto improvisada; laje pré-moldada (impermeabilização simples) ou fibrocimento sobre madeiramento não estruturado; sem forro.",
+      "2.3": "Estrutura simples; alvenaria total ou parcialmente revestida; laje pré-moldada com impermeabilização simples ou telhas de fibrocimento/barro sobre madeira; pode ter forro.",
+      "2.4": "Estrutura simples de concreto; alvenaria revestida interna e externamente; laje pré-moldada impermeabilizada ou telhas de fibrocimento/barro sobre madeira; com forro.",
+      "2.5": "Estrutura mista de concreto e alvenaria revestida; laje pré-moldada impermeabilizada ou telhas de barro sobre madeira; com forro.",
+      "2.6": "Estrutura mista; telhas de barro sobre madeira ou lajes maciças impermeabilizadas com proteção térmica.",
+      "2.7": "Estrutura completa de concreto armado; laje impermeabilizada com projeto específico e proteção térmica, ou telhas cerâmicas/ardósia sobre madeira.",
+      "2.8": "Lajes maciças com proteção térmica ou telhas cerâmicas/ardósia sobre madeira."
+     }
+    },
+    {
+     "id": "A5",
+     "nome": "Fachada",
+     "peso": 2,
+     "niveis": {
+      "2.1": "Desprovida de revestimentos.",
+      "2.2": "Sem revestimento ou com chapisco, emboço ou reboco.",
+      "2.3": "Emboço ou reboco, podendo ter pintura comum.",
+      "2.4": "Látex sobre emboço/reboco; pode ter pastilhas ou cerâmica na fachada principal.",
+      "2.5": "Látex sobre emboço/reboco, usualmente com pedras ou pastilhas na fachada principal.",
+      "2.6": "Látex sobre massa corrida, textura acrílica ou aplicação de pedras.",
+      "2.7": "Látex acrílico sobre massa corrida, textura ou pedras especiais; detalhes que definem um estilo arquitetônico.",
+      "2.8": "Tratamentos arquitetônicos especiais definidos pelo estilo do projeto."
+     }
+    },
+    {
+     "id": "A6",
+     "nome": "Áreas externas e lazer",
+     "peso": 2,
+     "niveis": {
+      "2.1": "Terra batida ou cimentado rústico.",
+      "2.2": "Terra batida, cimentado rústico ou sobras de materiais.",
+      "2.3": "Cimentado rústico ou caco de cerâmica.",
+      "2.4": "Sem tratamento especial; cimentado, caco ou cerâmica comum.",
+      "2.5": "Cimentado ou cerâmica comum; pode ter jardins.",
+      "2.6": "Ajardinadas; pedras ou cerâmicas especiais; eventualmente piscina ou churrasqueira.",
+      "2.7": "Áreas livres com projeto de paisagismo; pode ter piscina, quadra, churrasqueira.",
+      "2.8": "Projeto paisagístico especial; lazer completo (piscinas, vestiários, quadras, churrasqueira)."
+     }
+    },
+    {
+     "id": "A7",
+     "nome": "Pisos",
+     "peso": 1,
+     "niveis": {
+      "2.1": "Cimentado ou caco de cerâmica.",
+      "2.2": "Cimentado, caco de cerâmica ou cerâmica de qualidade inferior.",
+      "2.3": "Cimentado, cerâmica ou caco de cerâmica.",
+      "2.4": "Cerâmica comum, taco, forração de carpete.",
+      "2.5": "Pedra comum, taco, assoalho, carpete, vinílico, cerâmica esmaltada.",
+      "2.6": "Assoalho, carpete de alta densidade, cerâmica esmaltada, mármore ou granito em dimensões padronizadas.",
+      "2.7": "Mármore ou granito, assoalhos, carpete de alta densidade.",
+      "2.8": "Materiais excepcionalmente nobres, personalizados, sob encomenda."
+     }
+    },
+    {
+     "id": "A8",
+     "nome": "Paredes e forros",
+     "peso": 1,
+     "niveis": {
+      "2.1": "Sem revestimentos internos ou externos.",
+      "2.2": "Chapisco, partes com pintura ou faixas de azulejo, ou sem revestimento.",
+      "2.3": "Pintura simples sobre emboço/reboco; barra impermeável ou azulejo comum nas áreas molhadas; forro sem revestimento, pintado na laje ou madeira comum.",
+      "2.4": "Pintura sobre emboço/reboco; eventualmente azulejo até o teto nas áreas molhadas; forro pintado na laje ou madeira comum.",
+      "2.5": "Látex sobre massa corrida ou gesso; azulejo até o teto nas áreas molhadas; forro em massa corrida, gesso ou madeira.",
+      "2.6": "Acrílica sobre massa corrida ou gesso; cerâmica, fórmica ou pintura especial nas áreas frias.",
+      "2.7": "Acrílica sobre massa corrida, azulejos, fórmica, epóxi, tecidos, papel decorado, porcelanato.",
+      "2.8": "Revestimentos excepcionalmente nobres e personalizados."
+     }
+    },
+    {
+     "id": "A9",
+     "nome": "Instalações hidráulicas",
+     "peso": 1,
+     "niveis": {
+      "2.1": "Incompletas, encanamentos aparentes.",
+      "2.2": "Incompletas, peças sanitárias simples, encanamentos eventualmente embutidos.",
+      "2.3": "Mínimas, geralmente embutidas; louça comum e metais simples.",
+      "2.4": "Embutidas, restritas ao essencial; peças comuns e metais simples.",
+      "2.5": "Completas, disposição básica, padrão comercial; pode ter aquecedor individual.",
+      "2.6": "Completas, com projeto específico; peças e metais de qualidade; pode ter aquecimento central.",
+      "2.7": "Projeto específico; metais nobres, hidromassagem, aquecimento central.",
+      "2.8": "Instalações excepcionalmente nobres e personalizadas."
+     }
+    },
+    {
+     "id": "A10",
+     "nome": "Instalações elétricas",
+     "peso": 1,
+     "niveis": {
+      "2.1": "Incompletas, fiação exposta.",
+      "2.2": "Incompletas, fiação geralmente aparente.",
+      "2.3": "Sumárias, em geral embutidas; mínimo de pontos.",
+      "2.4": "Embutidas; pontos básicos, poucas tomadas, componentes comuns.",
+      "2.5": "Completas; alguns circuitos independentes; pontos de telefone e TV.",
+      "2.6": "Completas; diversos pontos e circuitos independentes; TV a cabo; eventualmente segurança.",
+      "2.7": "Projetadas especialmente; eventualmente ar-condicionado e segurança.",
+      "2.8": "Instalações excepcionalmente nobres e personalizadas."
+     }
+    },
+    {
+     "id": "A11",
+     "nome": "Esquadrias",
+     "peso": 1,
+     "niveis": {
+      "2.1": "Madeira rústica e/ou ferro simples, sem pintura, geralmente reaproveitadas.",
+      "2.2": null,
+      "2.3": "Madeira, alumínio de perfis econômicos e/ou ferro comum.",
+      "2.4": "Madeira, ferro e/ou alumínio de padrão popular.",
+      "2.5": "Portas lisas de madeira; caixilhos de ferro, madeira ou alumínio; venezianas de padrão comercial.",
+      "2.6": "Madeira estruturada, ferro e/ou alumínio com trabalhos e projetos especiais.",
+      "2.7": "Madeira ou alumínio com projeto específico e ferragens especiais.",
+      "2.8": "Personalizadas, fabricadas sob encomenda."
+     }
+    }
+   ],
+   "referencias": [
+    "Imóveis paradigma (Quadro A2): área construída média ≈ 98 m² (Econômico), 112 m² (Simples), 171 m² (Médio), 465 m² (Superior), 516 m² (Fino), 800 m² (Luxo); área de terreno ≈ 166, 171, 178, 674, 686 e 1.231 m². São médias da amostra, não limites.",
+    "Item 3.6.1: considerar também o padrão da edificação em relação ao predominante no entorno e a proporção entre área construída e terreno.",
+    "Item 3.6.4: havendo edificações de padrões diferentes no mesmo imóvel, cada uma é avaliada pelo seu padrão.",
+    "Rústico e Proletário: índices por análise de tendência (não diretamente de mercado). Luxo: faixa aberta (o estudo publica apenas o mínimo)."
+   ]
+  },
+  "GALPAO": {
+   "nome": "Galpão",
+   "estudo": "VEIU",
+   "secao": "Grupo 3",
+   "definicao": "Edificação industrial, logística ou de depósito, com vãos livres e cobertura, com ou sem área administrativa.",
+   "padroes": [
+    {
+     "cod": "3.1",
+     "nome": "Econômico",
+     "pc": {
+      "min": 0.518,
+      "med": 0.609,
+      "max": 0.7
+     },
+     "ir": 60,
+     "r": 0.2
+    },
+    {
+     "cod": "3.2",
+     "nome": "Simples",
+     "pc": {
+      "min": 0.982,
+      "med": 1.125,
+      "max": 1.268
+     },
+     "ir": 60,
+     "r": 0.2
+    },
+    {
+     "cod": "3.3",
+     "nome": "Médio",
+     "pc": {
+      "min": 1.368,
+      "med": 1.659,
+      "max": 1.871
+     },
+     "ir": 80,
+     "r": 0.2
+    },
+    {
+     "cod": "3.4",
+     "nome": "Superior",
+     "pc": {
+      "min": 1.872,
+      "med": null,
+      "max": null
+     },
+     "ir": 80,
+     "r": 0.2
+    }
+   ],
+   "atributos": [
+    {
+     "id": "G1",
+     "nome": "Pavimentos e área administrativa",
+     "peso": 2,
+     "niveis": {
+      "3.1": "Um só pavimento.",
+      "3.2": "Um ou mais pavimentos; pode ter divisões para escritórios, mezaninos.",
+      "3.3": "Um ou mais pavimentos; área administrativa da ordem de 15% da área construída.",
+      "3.4": "Um ou mais pavimentos; área administrativa da ordem de 10% da área construída."
+     }
+    },
+    {
+     "id": "G2",
+     "nome": "Vãos e estrutura",
+     "peso": 3,
+     "niveis": {
+      "3.1": "Vãos pequenos (até ~10 m); fechamento em alvenaria, podendo não ser totalmente vedado.",
+      "3.2": "Vãos médios (em geral até 10 m); estrutura metálica ou de concreto; alvenaria.",
+      "3.3": "Vãos em geral acima de 10 m; estrutura metálica ou de concreto pré-moldado/moldado no local.",
+      "3.4": "Grandes vãos; estruturas especiais metálicas ou de concreto pré-moldado/moldado no local."
+     }
+    },
+    {
+     "id": "G3",
+     "nome": "Cobertura",
+     "peso": 2,
+     "niveis": {
+      "3.1": "Telhas de barro, metálicas ou fibrocimento sobre madeira ou estrutura metálica; sem forro.",
+      "3.2": "Telhas de barro, fibrocimento ou metálicas sobre tesouras de madeira ou metálicas; geralmente com forro.",
+      "3.3": "Cobertura metálica ou telhas pré-moldadas de concreto protendido.",
+      "3.4": "Cobertura metálica ou telhas pré-moldadas de concreto protendido (grandes vãos)."
+     }
+    },
+    {
+     "id": "G4",
+     "nome": "Pé-direito",
+     "peso": 3,
+     "niveis": {
+      "3.1": "Em geral até 6 m.",
+      "3.2": "Em geral até 6 m.",
+      "3.3": "Entre 6 e 8 m.",
+      "3.4": "Geralmente maior que 8 m."
+     }
+    },
+    {
+     "id": "G5",
+     "nome": "Piso do galpão",
+     "peso": 2,
+     "niveis": {
+      "3.1": "Concreto rústico; sem piso de alta resistência.",
+      "3.2": "Concreto, eventualmente estruturado; sem piso de alta resistência.",
+      "3.3": "Concreto estruturado; pode ter piso de alta resistência.",
+      "3.4": "Piso de alta resistência; concreto estruturado com revestimentos especiais."
+     }
+    },
+    {
+     "id": "G6",
+     "nome": "Fachada",
+     "peso": 2,
+     "niveis": {
+      "3.1": "Sem revestimentos; pode ter látex sobre emboço/reboco.",
+      "3.2": "Látex sobre emboço/reboco ou sem revestimento.",
+      "3.3": "Tratamento arquitetônico simples; látex, cerâmica ou outros materiais.",
+      "3.4": "Tratamento arquitetônico; painéis de vidro, látex, cerâmica ou outros materiais."
+     }
+    },
+    {
+     "id": "G7",
+     "nome": "Áreas externas e dependências acessórias",
+     "peso": 2,
+     "niveis": {
+      "3.1": null,
+      "3.2": null,
+      "3.3": "Piso cimentado ou concreto simples; partes ajardinadas.",
+      "3.4": "Paisagismo; pavimentação; estacionamento, guarita, plataforma de carga e descarga."
+     }
+    },
+    {
+     "id": "G8",
+     "nome": "Acabamentos das dependências (paredes e pisos)",
+     "peso": 1,
+     "niveis": {
+      "3.1": "Paredes sem revestimento ou pintura sobre reboco; barra impermeável nos banheiros.",
+      "3.2": "Pintura látex; barras impermeáveis e azulejos comuns nos banheiros; cerâmica comum.",
+      "3.3": "Látex sobre emboço/reboco; cerâmica, vinílico ou carpete nas dependências.",
+      "3.4": "Tintas especiais, resinas, acrílicas ou cerâmicas aparentes; cerâmico, vinílico ou carpete."
+     }
+    },
+    {
+     "id": "G9",
+     "nome": "Instalações",
+     "peso": 2,
+     "niveis": {
+      "3.1": "Hidráulicas sumárias; elétricas mínimas, podendo ter fiação aparente.",
+      "3.2": "Hidráulicas simples; elétricas econômicas.",
+      "3.3": "Completas; louça e metais comuns; circuitos elétricos independentes.",
+      "3.4": "Completas e de boa qualidade; cabine de força; combate a incêndio; ar-condicionado central nas áreas administrativas."
+     }
+    },
+    {
+     "id": "G10",
+     "nome": "Esquadrias",
+     "peso": 1,
+     "niveis": {
+      "3.1": "Madeira, alumínio e/ou ferro simples e de baixa qualidade.",
+      "3.2": "Madeira, ferro ou alumínio.",
+      "3.3": "Madeira, ferro ou alumínio.",
+      "3.4": "Madeira, ferro ou alumínio, geralmente com projeto específico."
+     }
+    }
+   ],
+   "referencias": [
+    "Imóveis paradigma (Quadro A2): área construída média ≈ 801 m² (Simples), 2.497 m² (Médio), 8.481 m² (Superior); terreno ≈ 1.200, 4.662 e 16.854 m². São médias da amostra, não limites.",
+    "Econômico: índice por análise de tendência. Superior: faixa aberta (o estudo publica apenas o mínimo)."
+   ]
+  },
+  "COBERTURA": {
+   "nome": "Cobertura (telheiro)",
+   "estudo": "VEIU",
+   "secao": "Grupo 4",
+   "definicao": "Cobertura sem fechamentos laterais (telheiro, abrigo de veículos, cobertura de pátio ou de posto).",
+   "padroes": [
+    {
+     "cod": "4.1",
+     "nome": "Simples",
+     "pc": {
+      "min": 0.071,
+      "med": 0.142,
+      "max": 0.213
+     },
+     "ir": 20,
+     "r": 0.1
+    },
+    {
+     "cod": "4.2",
+     "nome": "Médio",
+     "pc": {
+      "min": 0.229,
+      "med": 0.293,
+      "max": 0.357
+     },
+     "ir": 20,
+     "r": 0.1
+    },
+    {
+     "cod": "4.3",
+     "nome": "Superior",
+     "pc": {
+      "min": 0.333,
+      "med": 0.486,
+      "max": 0.639
+     },
+     "ir": 30,
+     "r": 0.1
+    }
+   ],
+   "atributos": [
+    {
+     "id": "C1",
+     "nome": "Estrutura e vãos",
+     "peso": 3,
+     "niveis": {
+      "4.1": "Peças simples de madeira ou concreto pré-moldado; pequenos vãos (orçamento: ~7 kg/m² de estrutura).",
+      "4.2": "Estrutura de madeira, metálica ou concreto pré-moldado; vãos médios (~12 kg/m²).",
+      "4.3": "Estrutura metálica ou concreto pré-moldado; grandes vãos e pé-direito elevado (~20 kg/m²)."
+     }
+    },
+    {
+     "id": "C2",
+     "nome": "Telhas",
+     "peso": 1,
+     "niveis": {
+      "4.1": "Telhas de barro, metálicas ou fibrocimento (simples).",
+      "4.2": "Telhas de barro, fibrocimento, metálicas ou equivalente (simples).",
+      "4.3": "Metálica, fibrocimento ou equivalente (orçamento: telha termoacústica)."
+     }
+    },
+    {
+     "id": "C3",
+     "nome": "Forro",
+     "peso": 1,
+     "niveis": {
+      "4.1": "Sem forro.",
+      "4.2": "Com ou sem forro.",
+      "4.3": "Com ou sem forro (orçamento: com forro)."
+     }
+    },
+    {
+     "id": "C4",
+     "nome": "Piso",
+     "peso": 2,
+     "niveis": {
+      "4.1": "Concreto ~6–8 cm, em geral com revestimentos simples.",
+      "4.2": "Concreto ~8–10 cm, eventualmente estruturado; revestimentos diversos.",
+      "4.3": "Concreto ~12–15 cm, normalmente estruturado; revestimentos diversos."
+     }
+    },
+    {
+     "id": "C5",
+     "nome": "Apoios",
+     "peso": 1,
+     "niveis": {
+      "4.1": "Pode usar como apoio muros ou paredes de outras edificações.",
+      "4.2": "Pode usar como apoio muros ou paredes de outras edificações.",
+      "4.3": "Estrutura própria de grande porte."
+     }
+    }
+   ],
+   "referencias": [
+    "Os três padrões não têm fechamentos laterais.",
+    "Índices por orçamento (Quadro A4), com BDI e fator de comercialização."
+   ]
+  },
+  "APARTAMENTO": {
+   "nome": "Apartamento",
+   "estudo": "IUP",
+   "secao": "Grupo 1.1",
+   "definicao": "Unidade residencial autônoma em edifício (unidade padronizada).",
+   "variantesElevador": true,
+   "padroes": [
+    {
+     "cod": "1.1.1",
+     "nome": "Econômico",
+     "elevadorFixo": "nao",
+     "pc": {
+      "min": 2.473,
+      "med": 2.748,
+      "max": 3.023
+     },
+     "ir": 60,
+     "r": 0.2
+    },
+    {
+     "cod": "1.1.2",
+     "nome": "Simples",
+     "ir": 60,
+     "r": 0.2,
+     "variantes": {
+      "nao": {
+       "min": 3.18,
+       "med": 3.533,
+       "max": 3.827
+      },
+      "sim": {
+       "min": 3.562,
+       "med": 3.958,
+       "max": 4.354
+      }
+     },
+     "nota": "Máximo sem elevador = 3,827 (Tabela 5 e Quadro A6); a p. 17 do IUP traz 3,837, inconsistente com o mínimo do Médio sem elevador (3,828)."
+    },
+    {
+     "cod": "1.1.3",
+     "nome": "Médio",
+     "ir": 60,
+     "r": 0.2,
+     "variantes": {
+      "nao": {
+       "min": 3.828,
+       "med": 4.218,
+       "max": 4.64
+      },
+      "sim": {
+       "min": 4.568,
+       "med": 5.075,
+       "max": 5.583
+      }
+     }
+    },
+    {
+     "cod": "1.1.4",
+     "nome": "Superior",
+     "ir": 60,
+     "r": 0.2,
+     "variantes": {
+      "nao": {
+       "min": 5.377,
+       "med": 5.974,
+       "max": 6.572
+      },
+      "sim": {
+       "min": 6.144,
+       "med": 6.827,
+       "max": 7.089
+      }
+     }
+    },
+    {
+     "cod": "1.1.5",
+     "nome": "Fino",
+     "pc": {
+      "min": 7.09,
+      "med": 7.41,
+      "max": 7.983
+     },
+     "ir": 50,
+     "r": 0.2
+    },
+    {
+     "cod": "1.1.6",
+     "nome": "Luxo",
+     "pc": {
+      "min": 7.984,
+      "med": 8.683,
+      "max": 9.551
+     },
+     "ir": 50,
+     "r": 0.2
+    }
+   ],
+   "atributos": [
+    {
+     "id": "P1",
+     "nome": "Edifício: pavimentos e elevadores",
+     "peso": 3,
+     "niveis": {
+      "1.1.1": "Dois ou mais pavimentos, sem elevador.",
+      "1.1.2": "Três ou mais pavimentos, com ou sem elevador (marca comum).",
+      "1.1.3": "Quatro ou mais pavimentos; elevadores de padrão médio (social e serviço), geralmente pelo mesmo corredor.",
+      "1.1.4": "Dois ou mais elevadores (social e serviço), geralmente com acessos e circulação independentes.",
+      "1.1.5": "Elevadores de primeira linha; circulação independente social/serviço; acesso direto aos subsolos.",
+      "1.1.6": "Elevadores de marca reputada; acessos e circulação independentes social/serviço."
+     }
+    },
+    {
+     "id": "P2",
+     "nome": "Projeto arquitetônico",
+     "peso": 3,
+     "niveis": {
+      "1.1.1": "Sem preocupação com projeto (fachada ou funcionalidade); estrutura convencional.",
+      "1.1.2": "Projeto arquitetônico simples.",
+      "1.1.3": "Alguma preocupação com forma e funcionalidade, principalmente na distribuição interna.",
+      "1.1.4": "Soluções planejadas na estética das fachadas e na distribuição interna.",
+      "1.1.5": "Linhas arquitetônicas esmeradas.",
+      "1.1.6": "Linhas exclusivas, estilo diferenciado, projeto singular; materiais excepcionalmente nobres."
+     }
+    },
+    {
+     "id": "P3",
+     "nome": "Unidades por andar",
+     "peso": 2,
+     "niveis": {
+      "1.1.1": null,
+      "1.1.2": null,
+      "1.1.3": "Em geral quatro por andar.",
+      "1.1.4": "Em geral duas por andar.",
+      "1.1.5": "Normalmente uma por andar; pode ser duplex.",
+      "1.1.6": "Normalmente uma por andar; pode ser duplex ou tríplex."
+     }
+    },
+    {
+     "id": "P4",
+     "nome": "Hall, portaria e segurança",
+     "peso": 2,
+     "niveis": {
+      "1.1.1": "Hall e corredores reduzidos, acabamento simples; sem portaria.",
+      "1.1.2": "Hall e corredores reduzidos, acabamento simples; geralmente sem portaria.",
+      "1.1.3": "Áreas comuns de padrão médio; guarita e apartamento de zelador.",
+      "1.1.4": "Hall social não necessariamente amplo, com revestimentos e decoração de bom padrão.",
+      "1.1.5": "Hall amplo, pé-direito elevado, materiais esmerados; guarita e sistema especial de segurança.",
+      "1.1.6": "Saguão amplo, pé-direito elevado, decoração esmerada; vigilância por TV."
+     }
+    },
+    {
+     "id": "P5",
+     "nome": "Áreas externas e lazer",
+     "peso": 2,
+     "niveis": {
+      "1.1.1": "Sem área de lazer; térreo pode ter pequeno comércio, oficinas ou lojas.",
+      "1.1.2": "Sem área de lazer; térreo pode ter pequenos salões comerciais ou lojas.",
+      "1.1.3": "Pode ter salão de festas e, eventualmente, quadras e piscina.",
+      "1.1.4": "Grandes afastamentos e jardins; pode ter lazer (salão, quadras, piscina).",
+      "1.1.5": "Grandes afastamentos; paisagismo especial; lazer completo.",
+      "1.1.6": "Grandes afastamentos; projeto paisagístico; lazer completo."
+     }
+    },
+    {
+     "id": "P6",
+     "nome": "Fachada",
+     "peso": 2,
+     "niveis": {
+      "1.1.1": "Sem tratamento especial; látex sobre emboço/reboco.",
+      "1.1.2": "Látex sobre emboço/reboco; pode ter pastilhas ou cerâmica.",
+      "1.1.3": "Pintura sobre massa corrida ou texturizada, ou pastilhas/cerâmicas.",
+      "1.1.4": "Massa corrida, texturizada ou cerâmica; eventualmente detalhes em granito.",
+      "1.1.5": "Tratamentos especiais: concreto aparente, massa raspada, texturizada, granito.",
+      "1.1.6": "Tratamento arquitetônico em concreto aparente, massa raspada, texturizada, granito."
+     }
+    },
+    {
+     "id": "P7",
+     "nome": "Programa da unidade",
+     "peso": 3,
+     "niveis": {
+      "1.1.1": "Sala, 1+ dormitórios, banheiro, cozinha e serviço conjugada; sem dependência de empregada.",
+      "1.1.2": "Sala, 1+ dormitórios, banheiro, cozinha, serviço conjugada ou separada por meia parede.",
+      "1.1.3": "Sala para 2 ambientes, 2 ou 3 dormitórios (um pode ter banheiro privativo), cozinha, serviço; pode ter dependência de empregada.",
+      "1.1.4": "Salas para 2+ ambientes, 3 dormitórios com pelo menos 1 suíte, 2+ banheiros completos, dependências de empregada.",
+      "1.1.5": "4+ dormitórios (pelo menos 2 suítes), sala para 3+ ambientes, dependências de empregada, ampla área de serviço.",
+      "1.1.6": "Salas para diversos ambientes, 4+ suítes com closet (1 máster), varandas com churrasqueira/piscina privativa."
+     }
+    },
+    {
+     "id": "P8",
+     "nome": "Vagas de garagem",
+     "peso": 2,
+     "niveis": {
+      "1.1.1": "Normalmente sem estacionamento.",
+      "1.1.2": "Eventualmente vagas de uso coletivo.",
+      "1.1.3": "Uma vaga por unidade.",
+      "1.1.4": "Duas ou mais vagas.",
+      "1.1.5": "Pelo menos três vagas, eventualmente mais para visitantes.",
+      "1.1.6": "Quatro ou mais vagas por unidade, além de visitantes."
+     }
+    },
+    {
+     "id": "P9",
+     "nome": "Pisos",
+     "peso": 1,
+     "niveis": {
+      "1.1.1": "Cerâmica simples, caco de cerâmica, taco, forração ou cimentado.",
+      "1.1.2": "Cerâmica simples, vinílico, taco ou forração.",
+      "1.1.3": "Taco, carpete de madeira ou acrílico, cerâmica, placas de granito.",
+      "1.1.4": "Assoalho, cerâmica esmaltada, carpete, mármore ou granito.",
+      "1.1.5": "Madeira, mármore, granito polido, cerâmica especial.",
+      "1.1.6": "Materiais excepcionalmente nobres e personalizados."
+     }
+    },
+    {
+     "id": "P10",
+     "nome": "Paredes",
+     "peso": 1,
+     "niveis": {
+      "1.1.1": "Látex sobre emboço/reboco; barra impermeável (pintura ou azulejo comum) nas áreas molhadas.",
+      "1.1.2": "Látex sobre emboço, reboco ou gesso; azulejos (eventualmente até o teto) nas áreas molhadas.",
+      "1.1.3": "Látex sobre massa corrida ou gesso; azulejos de padrão comercial.",
+      "1.1.4": "Látex sobre massa corrida ou gesso; cerâmica.",
+      "1.1.5": "Látex sobre massa corrida, cerâmica, epóxi, melamínico.",
+      "1.1.6": "Revestimentos excepcionalmente nobres e personalizados."
+     }
+    },
+    {
+     "id": "P11",
+     "nome": "Instalações hidráulicas",
+     "peso": 1,
+     "niveis": {
+      "1.1.1": "Sumárias; peças sanitárias básicas, modelo simples.",
+      "1.1.2": "Sumárias; só água fria; peças básicas, modelo simples.",
+      "1.1.3": "Completas, padrão comercial; água fria; pode ter aquecedor individual.",
+      "1.1.4": "Completas; peças e metais de boa qualidade; aquecimento central.",
+      "1.1.5": "Disposição especial; metais de qualidade superior; hidromassagem; aquecimento central.",
+      "1.1.6": "Instalações excepcionalmente nobres e personalizadas."
+     }
+    },
+    {
+     "id": "P12",
+     "nome": "Instalações elétricas",
+     "peso": 1,
+     "niveis": {
+      "1.1.1": "Sumárias; poucos pontos.",
+      "1.1.2": "Sumárias; número mínimo de pontos.",
+      "1.1.3": "Completas; alguns circuitos independentes; pontos de telefone e TV.",
+      "1.1.4": "Diversos pontos; circuitos independentes; pontos especiais para eletrodomésticos; antena e telefone.",
+      "1.1.5": "Sistema especial de iluminação; circuitos independentes; eventualmente ar-condicionado.",
+      "1.1.6": "Instalações excepcionalmente nobres e personalizadas."
+     }
+    },
+    {
+     "id": "P13",
+     "nome": "Esquadrias",
+     "peso": 1,
+     "niveis": {
+      "1.1.1": "Ferro; venezianas de PVC ou alumínio econômico.",
+      "1.1.2": "Ferro; venezianas de PVC ou alumínio comum.",
+      "1.1.3": "Caixilhos de ferro ou alumínio; venezianas de alumínio ou PVC padronizadas.",
+      "1.1.4": "Caixilhos e venezianas de madeira ou alumínio.",
+      "1.1.5": "Madeira ou alumínio com projeto específico e ferragens especiais.",
+      "1.1.6": "Personalizadas, com trabalhos especiais."
+     }
+    }
+   ],
+   "referencias": [
+    "Os índices do IUP são números puros (proxy/códigos ajustados) para o Método Comparativo; é VEDADO seu uso no Método Evolutivo (item 3.3.4).",
+    "Os índices já contemplam a vaga de garagem recorrente de cada padrão (item 3.3.3).",
+    "As faixas com e sem elevador se sobrepõem entre padrões vizinhos: o índice sozinho não ordena os padrões; informe padrão + variante."
+   ]
+  },
+  "ESCRITORIO": {
+   "nome": "Escritório",
+   "estudo": "IUP",
+   "secao": "Grupo 2.1",
+   "definicao": "Unidade comercial/de serviços em edifício: sala, conjunto ou andar corporativo (unidade padronizada).",
+   "variantesElevador": true,
+   "padroes": [
+    {
+     "cod": "2.1.1",
+     "nome": "Econômico",
+     "elevadorFixo": "nao",
+     "pc": {
+      "min": 2.081,
+      "med": 2.313,
+      "max": 2.544
+     },
+     "ir": 70,
+     "r": 0.2
+    },
+    {
+     "cod": "2.1.2",
+     "nome": "Simples",
+     "ir": 70,
+     "r": 0.2,
+     "variantes": {
+      "nao": {
+       "min": 3.378,
+       "med": 3.753,
+       "max": 4.013
+      },
+      "sim": {
+       "min": 3.742,
+       "med": 4.158,
+       "max": 4.573
+      }
+     },
+     "nota": "A descrição fala em até 4 pavimentos sem elevador, mas a tabela traz também a variante com elevador."
+    },
+    {
+     "cod": "2.1.3",
+     "nome": "Médio",
+     "ir": 60,
+     "r": 0.2,
+     "variantes": {
+      "nao": {
+       "min": 4.014,
+       "med": 4.33,
+       "max": 4.763
+      },
+      "sim": {
+       "min": 4.745,
+       "med": 5.273,
+       "max": 5.767
+      }
+     }
+    },
+    {
+     "cod": "2.1.4",
+     "nome": "Superior",
+     "ir": 60,
+     "r": 0.2,
+     "variantes": {
+      "nao": {
+       "min": 5.206,
+       "med": 5.784,
+       "max": 6.363
+      },
+      "sim": {
+       "min": 5.768,
+       "med": 6.371,
+       "max": 7.072
+      }
+     }
+    },
+    {
+     "cod": "2.1.5",
+     "nome": "Fino",
+     "pc": {
+      "min": 7.073,
+      "med": 7.929,
+      "max": 8.722
+     },
+     "ir": 50,
+     "r": 0.2
+    },
+    {
+     "cod": "2.1.6",
+     "nome": "Luxo",
+     "pc": {
+      "min": 9.935,
+      "med": 10.376,
+      "max": null
+     },
+     "ir": 50,
+     "r": 0.2
+    }
+   ],
+   "atributos": [
+    {
+     "id": "E1",
+     "nome": "Edifício: pavimentos e elevadores",
+     "peso": 3,
+     "niveis": {
+      "2.1.1": "Térreo ou mais pavimentos; sem elevador; acesso por escadas e corredores estreitos.",
+      "2.1.2": "Até quatro pavimentos, sem elevador.",
+      "2.1.3": "Quatro ou mais pavimentos; elevadores, quando existentes, de padrão médio.",
+      "2.1.4": "Elevadores de padrão superior.",
+      "2.1.5": "Elevadores de marca reputada, com especial capacidade de atendimento.",
+      "2.1.6": "Elevadores de alta velocidade e grande capacidade, com comandos especiais."
+     }
+    },
+    {
+     "id": "E2",
+     "nome": "Projeto, lajes e conjuntos",
+     "peso": 3,
+     "niveis": {
+      "2.1.1": "Sem preocupação com funcionalidade ou estilo; salas de dimensões reduzidas.",
+      "2.1.2": "Arquitetura interior e exterior simples; salas de dimensões reduzidas.",
+      "2.1.3": "Projeto simples; salas ou conjuntos de dimensões médias.",
+      "2.1.4": "Projeto especial; alguma versatilidade; lajes de proporções médias.",
+      "2.1.5": "Projeto diferenciado; lajes > 500 m², livres de alvenarias, com módulos de banheiros e copas.",
+      "2.1.6": "Projeto singular; lajes ≥ 1.200 m²; conjuntos ≥ 600 m²; pé-direito mínimo de 2,70 m."
+     }
+    },
+    {
+     "id": "E3",
+     "nome": "Sanitários e copa",
+     "peso": 1,
+     "niveis": {
+      "2.1.1": "Banheiros coletivos no andar; instalações sumárias.",
+      "2.1.2": "Banheiros privativos ou coletivos; instalações básicas.",
+      "2.1.3": "Banheiros privativos, inclusive copa.",
+      "2.1.4": null,
+      "2.1.5": "Módulos de banheiros e copas em posições estratégicas.",
+      "2.1.6": "Módulos de banheiros e copas em posições estratégicas."
+     }
+    },
+    {
+     "id": "E4",
+     "nome": "Hall, portaria e áreas comuns",
+     "peso": 2,
+     "niveis": {
+      "2.1.1": "Escadas e corredores estreitos; sem portaria.",
+      "2.1.2": "Hall e corredores de larguras reduzidas; geralmente sem portaria.",
+      "2.1.3": "Hall não necessariamente amplo; portaria; elementos decorativos simples.",
+      "2.1.4": "Hall social amplo com elementos decorativos de qualidade.",
+      "2.1.5": "Hall amplo, geralmente com pé-direito duplo e revestimentos especiais.",
+      "2.1.6": "Áreas comuns com materiais sofisticados; salões de convenções e dependências de apoio."
+     }
+    },
+    {
+     "id": "E5",
+     "nome": "Estacionamento e heliponto",
+     "peso": 2,
+     "niveis": {
+      "2.1.1": "Normalmente sem estacionamento.",
+      "2.1.2": "Poucas vagas.",
+      "2.1.3": "Número reduzido de vagas por unidade.",
+      "2.1.4": "Duas ou mais vagas por unidade; eventualmente para visitantes.",
+      "2.1.5": "Uma ou mais vagas a cada 40 m² privativos, inclusive visitantes; geralmente heliponto.",
+      "2.1.6": "Uma vaga para cada ≤ 35 m² privativos; diversas vagas e visitantes; geralmente heliponto."
+     }
+    },
+    {
+     "id": "E6",
+     "nome": "Fachada",
+     "peso": 2,
+     "niveis": {
+      "2.1.1": "Sem tratamento arquitetônico; látex sobre emboço/reboco; caixilhos econômicos.",
+      "2.1.2": "Tratamento simples; látex; pastilhas na principal; caixilhos comuns e vãos pequenos.",
+      "2.1.3": "Pastilhas, texturas; caixilhos de ferro ou alumínio, vãos médios.",
+      "2.1.4": "Alumínio, cerâmica, fulget, textura; caixilhos amplos por projeto, podendo ser cortina de vidro.",
+      "2.1.5": "Grande impacto visual: aço inox, vidros duplos refletivos, granito, concreto aparente; cortina de vidro.",
+      "2.1.6": "Grande impacto visual; vidros duplos ou triplos; projeto para luminosidade, conforto térmico e acústico."
+     }
+    },
+    {
+     "id": "E7",
+     "nome": "Áreas externas",
+     "peso": 1,
+     "niveis": {
+      "2.1.1": "Térreo pode ter salões, oficinas ou lojas.",
+      "2.1.2": "Térreo pode ter salões ou lojas.",
+      "2.1.3": "Recuos mínimos, em geral ajardinados.",
+      "2.1.4": "Tratamento paisagístico.",
+      "2.1.5": "Projeto paisagístico especial.",
+      "2.1.6": "Grandes afastamentos; projeto paisagístico especial."
+     }
+    },
+    {
+     "id": "E8",
+     "nome": "Pisos",
+     "peso": 1,
+     "niveis": {
+      "2.1.1": "Cerâmica comum, taco, forração, caco ou cimentado liso.",
+      "2.1.2": "Cerâmica comum, taco, vinílico ou forração.",
+      "2.1.3": "Cerâmica, ardósia, carpete de padrão comercial.",
+      "2.1.4": "Carpete de alta resistência, cerâmica, mármore ou granito.",
+      "2.1.5": "Geralmente piso elevado com carpete de alta resistência, mármore ou granito polido.",
+      "2.1.6": "Geralmente piso elevado com carpete de alta resistência, mármore ou granito polido."
+     }
+    },
+    {
+     "id": "E9",
+     "nome": "Forros",
+     "peso": 1,
+     "niveis": {
+      "2.1.1": "Pintura sobre emboço/reboco na própria laje.",
+      "2.1.2": "Pintura na própria laje ou placas de gesso.",
+      "2.1.3": "Pintura na laje com massa corrida ou gesso; pode ter rebaixamento com painéis.",
+      "2.1.4": "Geralmente rebaixados com placas termoacústicas.",
+      "2.1.5": "Rebaixado com gesso acartonado ou fibra mineral.",
+      "2.1.6": "Rebaixado com gesso acartonado ou fibra mineral."
+     }
+    },
+    {
+     "id": "E10",
+     "nome": "Climatização, instalações e automação",
+     "peso": 3,
+     "niveis": {
+      "2.1.1": "Elétrica sumária, mínimo de pontos.",
+      "2.1.2": "Elétrica sumária, mínimo de pontos.",
+      "2.1.3": "Distribuição básica; sem ar central, com local para aparelho individual.",
+      "2.1.4": "Usualmente ar-condicionado central; cabos geralmente por piso elevado.",
+      "2.1.5": "Sistema elétrico flexível; ar central com VAV; automação predial (BMS); certificação ambiental.",
+      "2.1.6": "Ar central com termoacumulação de gelo; BMS; gerador para áreas comuns e privativas; certificações."
+     }
+    }
+   ],
+   "referencias": [
+    "Os índices do IUP são números puros (proxy/códigos ajustados) para o Método Comparativo; é VEDADO seu uso no Método Evolutivo (item 3.3.4).",
+    "Evitar misturar Apartamentos e Escritórios na mesma amostra (item 3.1.5).",
+    "Luxo: faixa aberta (o estudo publica mínimo 9,935 e médio 10,376, sem máximo)."
+   ]
+  }
+ }
+}

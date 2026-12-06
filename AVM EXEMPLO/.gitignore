@@ -1,0 +1,25 @@
+# Dados brutos (somente leitura, não versionar)
+DADOS/
+# Intermediários e modelos gerados pelos scripts
+cache/
+modelos_treinados/
+# Ambiente Python
+.venv/
+# Planilhas
+*.xlsx
+# Sistema / Python
+.DS_Store
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+catboost_info/
+
+# Configuração local das ferramentas do Claude
+.claude/
+notebooks/saidas/
+
+# Pacote para a nuvem (gerado pelo script 06; vai só para o ramo de publicação)
+implantacao/
+
+# Repositório público do app (git próprio, montado pelo script 07)
+publicacao/

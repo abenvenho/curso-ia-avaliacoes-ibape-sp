@@ -1,0 +1,17 @@
+regra,apartment,house,commercial,total,arquivo
+Guias no arquivo,60067,15940,6180,82187,treino 2025
+Transação fora de 2024-12-01 a 2025-12-31,96,19,6,121,treino 2025
+"Preço, área ou coordenada inválidos",0,0,0,0,treino 2025
+"Duplicata exata (SQL, data, preço)",0,0,0,0,treino 2025
+"Venda em lote (mesmo edifício, data e preço)",1181,39,1737,2957,treino 2025
+Área abaixo do mínimo da tipologia,18,34,2,54,treino 2025
+R$/m² extremo (mediana ± 3.5 desvios robustos),0,0,0,0,treino 2025
+Guias após saneamento,58772,15848,4435,79055,treino 2025
+Guias no arquivo,35354,9429,3027,47810,teste 2026
+Transação fora de 2024-12-01 a 2026-12-31,19,3,1,23,teste 2026
+"Preço, área ou coordenada inválidos",0,0,0,0,teste 2026
+"Duplicata exata (SQL, data, preço)",0,0,0,0,teste 2026
+"Venda em lote (mesmo edifício, data e preço)",630,38,663,1331,teste 2026
+Área abaixo do mínimo da tipologia,6,23,0,29,teste 2026
+R$/m² extremo (mediana ± 3.5 desvios robustos),0,0,0,0,teste 2026
+Guias após saneamento,34699,9365,2363,46427,teste 2026

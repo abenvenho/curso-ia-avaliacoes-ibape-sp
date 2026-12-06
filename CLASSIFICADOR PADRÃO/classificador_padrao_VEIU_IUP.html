@@ -1,0 +1,2528 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classificador didático de padrão construtivo — VEIU/IUP 2019 (VÁLIDO SOMENTE PARA FINS DIDÁTICOS)</title>
+<style>
+:root{
+  --tinta:#1c2430; --suave:#5b6573; --linha:#dfe3e8; --fundo:#f5f5f2; --card:#ffffff;
+  --acento:#0e5a66; --acento-2:#e6f1f2; --perigo:#9b1c1c;
+  --aviso-fundo:#fff4d6; --aviso-borda:#b45309; --aviso-txt:#6b2a06;
+  --ok:#166534; --ok-f:#e7f5ec; --med:#8a5a00; --med-f:#fdf3dc; --bx:#9b1c1c; --bx-f:#fbe9e9;
+  --raio:10px; --sombra:0 1px 2px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.04);
+  font-size:15px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fundo);color:var(--tinta);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.45}
+h1,h2,h3,h4{line-height:1.2;margin:0 0 .5rem}
+h1{font-size:1.55rem;letter-spacing:-.01em}
+h2{font-size:1.1rem;display:flex;align-items:center;gap:.5rem}
+h4{font-size:.95rem;margin-top:1rem}
+code{background:#eef0f2;padding:.05rem .3rem;border-radius:4px;font-size:.88em}
+small{color:var(--suave)}
+a{color:var(--acento)}
+
+.faixa-aviso{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline;
+  background:var(--aviso-fundo);border-bottom:3px solid var(--aviso-borda);color:var(--aviso-txt);padding:.55rem 1.25rem}
+.faixa-aviso strong{letter-spacing:.06em;font-size:.95rem}
+.faixa-aviso span{font-size:.85rem}
+
+.topo{max-width:1240px;margin:1.4rem auto .6rem;padding:0 1.25rem;display:flex;justify-content:space-between;gap:1rem;align-items:flex-end}
+.topo .sub{margin:.2rem 0 0;color:var(--suave);max-width:820px}
+.topo-versao{color:var(--suave);font-size:.8rem;white-space:nowrap}
+
+.grade{max-width:1240px;margin:0 auto;padding:0 1.25rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1rem;
+  grid-template-areas:"modelos imovel" "executar imovel"}
+#sec-modelos{grid-area:modelos} #sec-imovel{grid-area:imovel;align-self:start} #sec-executar{grid-area:executar;align-self:start}
+@media (max-width:980px){.grade{grid-template-columns:1fr;grid-template-areas:"modelos" "imovel" "executar"}}
+
+.card{background:var(--card);border:1px solid var(--linha);border-radius:var(--raio);box-shadow:var(--sombra);padding:1.1rem 1.2rem}
+.passo{display:inline-grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--acento);color:#fff;font-size:.85rem;flex:none}
+.ajuda-curta{color:var(--suave);font-size:.86rem;margin:.1rem 0 .7rem}
+
+.campo{display:flex;flex-direction:column;gap:.25rem;margin-bottom:.75rem;min-width:0}
+.campo label,.linha-opcoes label{font-weight:600;font-size:.85rem}
+input[type=text],input[type=url],input[type=password],input[type=number],select,textarea{
+  font:inherit;color:inherit;background:#fff;border:1px solid #c9cfd6;border-radius:7px;padding:.45rem .6rem;width:100%;min-width:0}
+textarea{resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acento);outline-offset:1px}
+.check{display:flex;gap:.45rem;align-items:center;font-size:.88rem;margin:.25rem 0;font-weight:400!important}
+.com-botao{display:flex;gap:.4rem}
+.com-botao input{flex:1}
+.dica{font-size:.8rem}
+.grade-campos{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:0 .8rem;margin-top:.6rem}
+.form-perfil{border-top:1px solid var(--linha);margin-top:.8rem;padding-top:.8rem}
+details.avancado{margin:.2rem 0 .8rem;border:1px solid var(--linha);border-radius:8px;padding:.5rem .7rem;background:#fafbfb}
+details.avancado summary{cursor:pointer;font-weight:600;font-size:.88rem}
+
+button{font:inherit;cursor:pointer;border-radius:7px;padding:.48rem .9rem;border:1px solid transparent}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.prim{background:var(--acento);color:#fff;font-weight:600;padding:.6rem 1.4rem}
+button.prim:hover:not(:disabled){filter:brightness(1.08)}
+button.sec{background:#fff;border-color:#c9cfd6;color:var(--tinta)}
+button.sec:hover:not(:disabled){background:#f1f3f5}
+button.perigo{color:var(--perigo)}
+button.mini{padding:.3rem .6rem;font-size:.85rem;white-space:nowrap}
+button.link{background:none;border:none;padding:0;color:var(--acento);text-decoration:underline;font-weight:600}
+.linha-botoes{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.4rem}
+.status{font-size:.85rem}
+.status.ok{color:var(--ok)} .status.erro{color:var(--bx)}
+
+.lista-perfis{display:flex;flex-direction:column;gap:.35rem}
+.perfil-linha{display:flex;align-items:center;gap:.6rem;padding:.45rem .6rem;border:1px solid var(--linha);border-radius:8px;cursor:pointer;background:#fff}
+.perfil-linha.ativo{border-color:var(--acento);background:var(--acento-2)}
+.perfil-linha .pl-txt{flex:1;min-width:0}
+.perfil-linha .pl-nome{font-weight:600}
+.perfil-linha .pl-det{font-size:.8rem;color:var(--suave);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.perfil-linha input{width:1.05rem;height:1.05rem}
+.tag{font-size:.7rem;border-radius:999px;padding:.05rem .45rem;border:1px solid var(--linha);color:var(--suave);white-space:nowrap}
+
+.dropzone{border:2px dashed #b9c2cb;border-radius:var(--raio);padding:1rem;text-align:center;background:#fafbfb;transition:.15s}
+.dropzone p{margin:.1rem 0}
+.dropzone.sobre{border-color:var(--acento);background:var(--acento-2)}
+.linha-opcoes{display:flex;gap:.5rem;align-items:center;margin:.5rem 0}
+.linha-opcoes select{width:auto}
+.miniaturas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem}
+.mini-foto{border:1px solid var(--linha);border-radius:8px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.mini-foto img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#eee}
+.mini-foto .mf-barra{display:flex;gap:.3rem;padding:.35rem;align-items:center}
+.mini-foto .mf-barra input{font-size:.8rem;padding:.25rem .4rem}
+.mini-foto .mf-num{font-size:.75rem;font-weight:700;color:var(--suave)}
+.mini-foto button{padding:.15rem .45rem;font-size:.8rem}
+
+.progresso{list-style:none;padding:0;margin:.8rem 0 0;font-size:.86rem;display:flex;flex-direction:column;gap:.3rem}
+.progresso li{padding:.35rem .55rem;border-radius:6px;background:#f3f5f7}
+.progresso li.ok{background:var(--ok-f)} .progresso li.erro{background:var(--bx-f)}
+
+.resultados{max-width:1240px;margin:1.2rem auto 0;padding:0 1.25rem;scroll-margin-top:70px}
+.res-topo{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.6rem}
+.comparacao{margin-bottom:1rem;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.86rem}
+th,td{border-bottom:1px solid var(--linha);padding:.45rem .5rem;text-align:left;vertical-align:top}
+th{background:#f3f5f7;font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+
+.res-card{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);box-shadow:var(--sombra);margin-bottom:1rem;overflow:hidden}
+.res-aviso{background:var(--perigo);color:#fff;text-align:center;font-weight:700;letter-spacing:.08em;padding:.4rem;font-size:.9rem}
+.res-corpo{padding:1rem 1.2rem}
+.res-meta{display:flex;flex-wrap:wrap;gap:.3rem 1rem;color:var(--suave);font-size:.82rem;margin-bottom:.8rem}
+.res-meta b{color:var(--tinta)}
+.res-principal{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:1rem;align-items:start;padding-bottom:.9rem;border-bottom:1px solid var(--linha)}
+@media (max-width:760px){.res-principal{grid-template-columns:1fr}}
+.res-padrao .rp-cod{font-size:2rem;font-weight:700;color:var(--acento);line-height:1}
+.res-padrao .rp-nome{font-size:1.15rem;font-weight:600;margin-top:.2rem}
+.res-padrao .rp-estudo{color:var(--suave);font-size:.82rem;margin-top:.15rem}
+.res-pc .rpc-linha{margin-bottom:.35rem}
+.res-pc .rpc-val{font-size:1.25rem;font-weight:700;font-variant-numeric:tabular-nums}
+.res-pc small{display:block}
+.conf{display:inline-block;padding:.35rem .7rem;border-radius:999px;font-weight:700;font-size:.85rem;white-space:nowrap}
+.conf.alta{background:var(--ok-f);color:var(--ok)} .conf.media{background:var(--med-f);color:var(--med)} .conf.baixa{background:var(--bx-f);color:var(--bx)}
+.res-bloco{margin-top:.9rem}
+.res-bloco h3{font-size:.92rem;margin-bottom:.4rem}
+.dist{display:flex;flex-direction:column;gap:.2rem}
+.dist-linha{display:grid;grid-template-columns:150px 1fr 44px;gap:.5rem;align-items:center;font-size:.8rem}
+.dist-barra{height:12px;background:#eef0f2;border-radius:6px;overflow:hidden}
+.dist-barra i{display:block;height:100%;background:#9fb5ba}
+.dist-linha.esc .dist-barra i{background:var(--acento)}
+.dist-linha.esc{font-weight:700}
+.dist-linha.glob span:first-child::after{content:" ◆";color:var(--med)}
+.legenda-dist{font-size:.75rem;color:var(--suave);margin-top:.25rem}
+.caixa{border:1px solid var(--linha);border-radius:8px;padding:.6rem .8rem;background:#fafbfb;font-size:.88rem}
+.caixa.auditor-mantem{border-left:4px solid var(--ok)}
+.caixa.auditor-subir,.caixa.auditor-descer{border-left:4px solid var(--med)}
+.caixa ul{margin:.3rem 0 .1rem;padding-left:1.1rem}
+.alertas{margin:0;padding-left:1.1rem;font-size:.86rem}
+.alertas li{margin:.15rem 0}
+.tab-attr td:first-child{white-space:nowrap;font-weight:600}
+.tab-attr .na{color:var(--suave);font-style:italic}
+.cf{font-size:.75rem;border-radius:999px;padding:.02rem .4rem}
+.cf.alta{background:var(--ok-f);color:var(--ok)} .cf.media{background:var(--med-f);color:var(--med)} .cf.baixa{background:var(--bx-f);color:var(--bx)}
+.res-rodape{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between;align-items:center;border-top:1px solid var(--linha);padding:.7rem 1.2rem;background:#fafbfb}
+.res-rodape .aviso-peq{font-size:.78rem;color:var(--perigo);font-weight:700}
+pre.bruto{white-space:pre-wrap;word-break:break-word;background:#f3f5f7;border-radius:6px;padding:.6rem;font-size:.75rem;max-height:320px;overflow:auto}
+.erro-txt{color:var(--bx);font-weight:600}
+
+.ajuda{max-width:1200px;margin:1.2rem auto 0}
+.ajuda{margin-left:max(1.25rem,calc((100% - 1240px)/2 + 1.25rem));margin-right:max(1.25rem,calc((100% - 1240px)/2 + 1.25rem))}
+.ajuda details{border-top:1px solid var(--linha);padding:.6rem 0}
+.ajuda summary{cursor:pointer;font-weight:600}
+.ajuda li{margin:.25rem 0}
+#rubrica{overflow-x:auto}
+#rubrica table{font-size:.78rem;min-width:900px}
+#rubrica td.peso{text-align:center;font-weight:700}
+#rubrica .tab-pc{min-width:0;max-width:640px;margin-bottom:.8rem}
+
+.rodape{max-width:1240px;margin:1.2rem auto 2rem;padding:0 1.25rem;font-size:.82rem;color:var(--suave)}
+.rodape strong{color:var(--perigo)}
+
+.toast{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:var(--tinta);color:#fff;padding:.6rem 1rem;border-radius:8px;font-size:.88rem;transition:.25s;z-index:50;max-width:90vw}
+.toast.vis{transform:translateX(-50%) translateY(0);opacity:1}
+
+.contexto{margin:0 0 .7rem;font-size:.84rem;border-left:4px solid var(--acento)}
+.contexto:empty{display:none}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(20,26,34,.55);display:flex;align-items:flex-start;justify-content:center;padding:4vh 1rem;overflow-y:auto}
+.modal[hidden]{display:none}
+.modal-caixa{background:#fff;border-radius:var(--raio);width:min(860px,100%);overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.modal-corpo{padding:1rem 1.2rem 1.2rem}
+.mm-passos{margin:.2rem 0 .8rem;padding-left:1.2rem;font-size:.9rem}
+.mm-passos li{margin:.2rem 0}
+.mm-rot{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin:.6rem 0 .3rem;font-size:.9rem}
+#mm-prompt{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78rem;background:#f6f7f8}
+#mm-resposta{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem}
+#mm-erro{min-height:1.2em;margin:.4rem 0;font-size:.86rem}
+@media print{
+  .faixa-aviso{position:static}
+  .grade,#sec-ajuda,.res-topo .linha-botoes,.res-rodape button,.toast,details.bruto-det,.modal{display:none!important}
+  body{background:#fff}
+  .res-card{break-inside:avoid;box-shadow:none}
+  .resultados{max-width:none}
+  .res-aviso{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+</style>
+</head>
+<body>
+<div class="faixa-aviso" role="note">
+  <strong>VÁLIDO SOMENTE PARA FINS DIDÁTICOS</strong>
+  <span>Demonstração do uso de IA no enquadramento de padrão construtivo. Não substitui vistoria nem o enquadramento por engenheiro ou arquiteto habilitado.</span>
+</div>
+
+<header class="topo">
+  <div class="topo-txt">
+    <h1>Classificador didático de padrão construtivo</h1>
+    <p class="sub">Base: IBAPE/SP — <em>Valores de Edificações de Imóveis Urbanos</em> (VEIU 2019) e <em>Índice de Unidades Padronizadas</em> (IUP 2019). Funciona com modelos de IA na nuvem ou locais.</p>
+  </div>
+  <div class="topo-versao" id="versao"></div>
+</header>
+
+<main class="grade">
+  <!-- 1. MODELOS -->
+  <section class="card" id="sec-modelos">
+    <h2><span class="passo">1</span> Modelos de IA</h2>
+    <p class="ajuda-curta">Cadastre um ou mais perfis. Marque os que devem rodar: com mais de um marcado, a página compara os modelos.</p>
+    <div id="aviso-contexto" class="caixa contexto"></div>
+    <div id="lista-perfis" class="lista-perfis"></div>
+    <div class="linha-botoes">
+      <button type="button" id="btn-novo-perfil" class="sec">+ Novo perfil</button>
+      <button type="button" id="btn-duplicar-perfil" class="sec">Duplicar</button>
+      <button type="button" id="btn-excluir-perfil" class="sec perigo">Excluir</button>
+      <button type="button" id="btn-esquecer-chaves" class="sec" title="Apaga as chaves e IDs de conta guardados neste navegador">Esquecer chaves deste navegador</button>
+    </div>
+
+    <form id="form-perfil" class="form-perfil" autocomplete="off" onsubmit="return false">
+      <div class="campo"><label for="pf-nome">Nome do perfil</label><input id="pf-nome" type="text"></div>
+      <div class="campo"><label for="pf-provedor">Provedor</label><select id="pf-provedor"></select></div>
+      <div class="campo largo" id="campo-base"><label for="pf-base">URL base</label><input id="pf-base" type="url" spellcheck="false"></div>
+      <div class="campo largo" id="campo-conta"><label for="pf-conta">ID da conta Cloudflare</label><input id="pf-conta" type="text" spellcheck="false" placeholder="aparece no painel da Cloudflare (Workers AI)"></div>
+      <div class="campo largo" id="campo-chave"><label for="pf-chave" id="lb-chave">Chave de API</label>
+        <div class="com-botao"><input id="pf-chave" type="password" spellcheck="false" placeholder="cole a chave aqui"><button type="button" id="btn-ver-chave" class="mini sec" title="Mostrar/ocultar">👁</button></div>
+        <label class="check"><input type="checkbox" id="pf-lembrar"> Lembrar a chave neste navegador <small>(não marque em computador compartilhado)</small></label>
+      </div>
+      <div class="campo largo"><label for="pf-modelo" id="lb-modelo">Modelo</label>
+        <div class="com-botao"><input id="pf-modelo" type="text" list="dl-modelos" spellcheck="false"><button type="button" id="btn-listar" class="mini sec">Listar modelos</button></div>
+        <datalist id="dl-modelos"></datalist>
+        <small id="pf-dica" class="dica"></small>
+      </div>
+      <details class="avancado">
+        <summary>Opções avançadas</summary>
+        <div class="grade-campos">
+          <label class="check"><input type="checkbox" id="pf-visao"> <span id="lb-visao-txt">O modelo aceita imagens (visão)</span></label>
+          <label class="check" id="lb-json"><input type="checkbox" id="pf-json"> Forçar resposta em JSON</label>
+          <div class="campo" id="campo-temp"><label for="pf-temp">Temperatura <small>(vazio = padrão do provedor)</small></label><input id="pf-temp" type="text" inputmode="decimal"></div>
+          <div class="campo" id="campo-maxtok"><label for="pf-maxtok">Máx. tokens de resposta</label><input id="pf-maxtok" type="number" min="256" step="256"></div>
+          <div class="campo" id="campo-numctx"><label for="pf-numctx">Contexto (num_ctx, Ollama)</label><input id="pf-numctx" type="number" min="2048" step="1024"></div>
+        </div>
+      </details>
+      <div class="linha-botoes">
+        <button type="button" id="btn-testar" class="sec">Testar conexão</button>
+        <span id="pf-status" class="status"></span>
+      </div>
+    </form>
+  </section>
+
+  <!-- 2. IMÓVEL -->
+  <section class="card" id="sec-imovel">
+    <h2><span class="passo">2</span> Imóvel</h2>
+    <div class="campo">
+      <label for="in-tipologia">Tipologia</label>
+      <select id="in-tipologia">
+        <option value="AUTO">Detectar automaticamente</option>
+        <optgroup label="VEIU 2019 — unidades isoladas">
+          <option value="BARRACO">Barraco</option>
+          <option value="CASA">Casa</option>
+          <option value="GALPAO">Galpão</option>
+          <option value="COBERTURA">Cobertura (telheiro)</option>
+        </optgroup>
+        <optgroup label="IUP 2019 — unidades padronizadas">
+          <option value="APARTAMENTO">Apartamento</option>
+          <option value="ESCRITORIO">Escritório</option>
+        </optgroup>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label>Fotos <small>(fachada, áreas comuns, interiores, banheiro, cozinha…)</small></label>
+      <div id="dropzone" class="dropzone" tabindex="0">
+        <p><strong>Arraste as fotos aqui</strong> ou <button type="button" id="btn-fotos" class="link">escolha os arquivos</button></p>
+        <small>JPG, PNG ou WebP. As imagens são reduzidas no navegador antes do envio.</small>
+        <input id="in-fotos" type="file" accept="image/*" multiple hidden>
+      </div>
+      <div class="linha-opcoes">
+        <label for="in-resolucao">Lado maior enviado:</label>
+        <select id="in-resolucao"><option value="768">768 px (mais rápido)</option><option value="1024" selected>1024 px</option><option value="1536">1536 px (mais detalhe)</option></select>
+      </div>
+      <div id="miniaturas" class="miniaturas"></div>
+      <datalist id="dl-legendas">
+        <option value="Fachada"><option value="Fachada principal"><option value="Áreas comuns / hall"><option value="Lazer"><option value="Sala"><option value="Dormitório"><option value="Cozinha"><option value="Banheiro"><option value="Área de serviço"><option value="Garagem"><option value="Interior do galpão"><option value="Cobertura / estrutura"><option value="Piso">
+      </datalist>
+    </div>
+
+    <div class="campo">
+      <label for="in-texto">Descrição textual</label>
+      <textarea id="in-texto" rows="7" placeholder="Ex.: anúncio, memorial descritivo ou anotações de vistoria — arquitetura, pavimentos, programa, acabamentos, instalações, áreas comuns…"></textarea>
+    </div>
+
+    <details class="avancado" id="det-dados">
+      <summary>Dados complementares (opcionais)</summary>
+      <div class="grade-campos">
+        <div class="campo"><label for="d-pavimentos">Nº de pavimentos</label><input id="d-pavimentos" type="number" min="1"></div>
+        <div class="campo"><label for="d-elevador">Elevador</label><select id="d-elevador"><option value="">não informado</option><option value="sim">sim</option><option value="nao">não</option></select></div>
+        <div class="campo"><label for="d-areaConstruida">Área construída / privativa (m²)</label><input id="d-areaConstruida" type="number" min="0"></div>
+        <div class="campo"><label for="d-areaTerreno">Área do terreno (m²)</label><input id="d-areaTerreno" type="number" min="0"></div>
+        <div class="campo"><label for="d-dormitorios">Dormitórios</label><input id="d-dormitorios" type="number" min="0"></div>
+        <div class="campo"><label for="d-suites">Suítes</label><input id="d-suites" type="number" min="0"></div>
+        <div class="campo"><label for="d-vagas">Vagas</label><input id="d-vagas" type="number" min="0"></div>
+        <div class="campo"><label for="d-idadeReal">Idade real (anos)</label><input id="d-idadeReal" type="number" min="0"></div>
+        <div class="campo"><label for="d-local">Localização (bairro, cidade)</label><input id="d-local" type="text"></div>
+        <div class="campo"><label for="d-entorno">Padrão predominante no entorno</label><input id="d-entorno" type="text" placeholder="ex.: casas de padrão médio"></div>
+      </div>
+      <p class="ajuda-curta">Para calcular o Foc (Ross-Heidecke), informe a idade aparente. O estado de conservação, se não informado, é o indicado pelo modelo.</p>
+      <div class="grade-campos">
+        <div class="campo"><label for="d-idadeAparente">Idade aparente — Ie (anos)</label><input id="d-idadeAparente" type="number" min="0"></div>
+        <div class="campo"><label for="d-estadoConservacao">Estado de conservação</label><select id="d-estadoConservacao"></select></div>
+      </div>
+    </details>
+
+    <div class="linha-botoes">
+      <button type="button" id="btn-exemplo" class="sec">Carregar exemplo</button>
+      <button type="button" id="btn-limpar-imovel" class="sec">Limpar imóvel</button>
+    </div>
+  </section>
+
+  <!-- 3. CLASSIFICAR -->
+  <section class="card" id="sec-executar">
+    <h2><span class="passo">3</span> Classificar</h2>
+    <label class="check"><input type="checkbox" id="op-auditor" checked> Rodar o auditor (2ª leitura que tenta refutar o resultado)</label>
+    <p class="ajuda-curta">Cada perfil faz até 3 chamadas: tipologia (se automática), atributos e auditor. Modelos locais podem levar alguns minutos.</p>
+    <div class="linha-botoes">
+      <button type="button" id="btn-classificar" class="prim">Classificar</button>
+      <button type="button" id="btn-cancelar" class="sec" disabled>Cancelar</button>
+    </div>
+    <ol id="progresso" class="progresso" aria-live="polite"></ol>
+  </section>
+</main>
+
+<section id="resultados" class="resultados" hidden>
+  <div class="res-topo">
+    <h2>Resultados</h2>
+    <div class="linha-botoes">
+      <button type="button" id="btn-imprimir" class="sec">Imprimir / PDF</button>
+      <button type="button" id="btn-limpar-res" class="sec">Limpar resultados</button>
+    </div>
+  </div>
+  <div id="comparacao"></div>
+  <div id="cartoes"></div>
+</section>
+
+<section class="card ajuda" id="sec-ajuda">
+  <h2>Guia, método e rubrica</h2>
+
+  <details>
+    <summary>Como usar</summary>
+    <ol>
+      <li>Abra este arquivo no Chrome, Edge ou Firefox (duplo clique). Nada precisa ser instalado.</li>
+      <li>Em <b>Modelos de IA</b>, escolha como acessar a IA: pela sua assinatura (perfil <b>Manual</b> ou <b>Claude — sua conta</b>), por chave de API de um provedor ou por um modelo local. Veja "Usar a sua assinatura" abaixo.</li>
+      <li>Em <b>Imóvel</b>, envie fotos, uma descrição ou os dois. Legende as fotos ("Fachada", "Banheiro"…): o modelo usa as legendas como referência.</li>
+      <li>Clique em <b>Classificar</b>. Com vários perfis marcados, a página gera um quadro comparativo entre os modelos.</li>
+      <li>Use <b>Copiar relatório</b>, <b>Baixar JSON</b> ou <b>Imprimir / PDF</b> para registrar o exercício. Todo relatório sai com o aviso didático.</li>
+    </ol>
+    <p><b>Privacidade:</b> fotos e textos vão diretamente do seu navegador para o provedor escolhido. Com modelos locais, nada sai do computador. Não envie dados pessoais de terceiros. A chave de API só é guardada neste navegador se você marcar "Lembrar a chave"; o botão <b>Esquecer chaves deste navegador</b> apaga as que estiverem guardadas.</p>
+    <p><b>Cada um usa a própria conta:</b> esta página não traz chave nenhuma. O consumo de cada classificação vai para a conta dona da chave digitada. Ao distribuir o arquivo, nada da sua conta vai junto.</p>
+    <p><b>Custos:</b> provedores na nuvem cobram por uso, conforme a sua conta. Fotos aumentam o consumo; a opção de 768 px reduz o custo.</p>
+  </details>
+
+  <details>
+    <summary>Usar a sua assinatura (ChatGPT, Claude, Gemini) sem chave de API</summary>
+    <h4>Claude — automático, na conta de quem usa</h4>
+    <p>Abra a versão desta página publicada no claude.ai <span id="link-claude"></span>. Lá, o perfil <b>Claude — sua conta claude.ai</b> usa o plano Claude de quem está usando a página, sem chave de API e sem custo para quem compartilhou. Na primeira classificação, o Claude pede permissão para ser usado. É preciso estar conectado a uma conta Claude.</p>
+    <h4>ChatGPT, Gemini e outros — modo manual (copiar e colar)</h4>
+    <ol>
+      <li>Use o perfil <b>Manual — copiar e colar</b> e clique em <b>Classificar</b>.</li>
+      <li>A página mostra o prompt de cada etapa. Copie, abra o chat da sua assinatura em uma conversa nova, cole o prompt e anexe as fotos na ordem indicada.</li>
+      <li>Copie a resposta inteira do chat e cole na página. Ela confere o JSON, faz a votação ponderada e monta o resultado com o aviso didático.</li>
+    </ol>
+    <p><b>Por que não é automático no ChatGPT?</b> A OpenAI só libera o uso do plano em aplicativos de código aberto que rodam no computador com um programa próprio para receber o login, o que uma página HTML sozinha não faz; e contas pessoais não podem mais criar GPTs personalizados. A Anthropic, por sua vez, proíbe o uso da assinatura do Claude em aplicativos de terceiros; por isso o caminho automático do Claude é o artefato no próprio claude.ai.</p>
+  </details>
+
+  <details>
+    <summary>Modelos de decisão (Jev e Clef)</summary>
+    <p>São modelos que <b>não escrevem texto</b>: recebem perguntas fechadas (sim/não, escolha, escala ordenada) e devolvem <b>probabilidades</b>. Cada atributo da rubrica vira uma pergunta em escala com os descritores do estudo, mais uma pergunta "dá para avaliar este atributo?". A votação ponderada, o índice, o Foc e os alertas são os mesmos dos outros perfis; só a leitura dos atributos muda. O auditor é uma releitura independente entre os padrões vizinhos, sem argumentos em texto.</p>
+    <ul>
+      <li><b>Jev (TypeSafe):</b> crie a sua chave em console.typesafe.ai e use o perfil <b>Jev — TypeSafe</b>, modelo <code>jev-latest</code>.</li>
+      <li><b>Clef (Cloudflare Workers AI):</b> use o perfil <b>Clef — Cloudflare</b>, com o <b>ID da sua conta</b> Cloudflare e um <b>token</b> com permissão de Workers AI. Modelos <code>clef</code> (mais preciso) ou <code>clef-flash</code> (mais rápido). Aceita até 4 fotos por chamada.</li>
+      <li><b>Clef aberto no seu servidor:</b> use <b>Outro modelo de decisão (API System One)</b> com a URL do servidor.</li>
+    </ul>
+    <p><b>Atenção:</b> alguns provedores de modelos de decisão podem não aceitar chamadas feitas direto do navegador (bloqueio de CORS). Se aparecer erro de conexão, use o <b>app Streamlit</b> (pasta <code>app_streamlit</code>), em que quem chama o provedor é o Python.</p>
+    <p>As probabilidades são a <b>confiança do modelo</b>, não a probabilidade objetiva de o imóvel pertencer a um padrão. Compare com os outros perfis marcando vários de uma vez.</p>
+  </details>
+
+  <details>
+    <summary>Como usar modelos locais (Ollama e LM Studio)</summary>
+    <p>O modelo precisa ter <b>visão</b> para analisar fotos; modelos só de texto funcionam com a descrição (desmarque "aceita imagens" no perfil).</p>
+    <h4>Ollama</h4>
+    <ol>
+      <li>Instale o Ollama e baixe um modelo com visão, por exemplo: <code>ollama pull gemma3</code> ou <code>ollama pull qwen2.5vl</code>.</li>
+      <li>Libere o acesso pelo navegador (CORS) definindo a variável <code>OLLAMA_ORIGINS=*</code> e reinicie o Ollama:
+        <ul>
+          <li><b>macOS:</b> no Terminal, <code>launchctl setenv OLLAMA_ORIGINS "*"</code> e reabra o aplicativo Ollama.</li>
+          <li><b>Windows:</b> Configurações → Sistema → Sobre → Configurações avançadas → Variáveis de ambiente → nova variável de usuário <code>OLLAMA_ORIGINS</code> com valor <code>*</code>; feche o Ollama pela bandeja e abra de novo.</li>
+          <li><b>Linux (serviço):</b> <code>sudo systemctl edit ollama</code>, acrescente <code>Environment="OLLAMA_ORIGINS=*"</code> na seção <code>[Service]</code> e rode <code>sudo systemctl restart ollama</code>.</li>
+        </ul>
+      </li>
+      <li>No perfil, use o provedor <b>Ollama (local)</b>, URL <code>http://localhost:11434</code>, e clique em <b>Listar modelos</b>.</li>
+      <li>O campo <b>num_ctx</b> define a janela de contexto (padrão aqui: 16384). Valores baixos cortam a rubrica e pioram o resultado.</li>
+    </ol>
+    <h4>LM Studio</h4>
+    <ol>
+      <li>Carregue um modelo com visão e ajuste o <i>context length</i> para pelo menos 8192.</li>
+      <li>Na aba <b>Developer</b>, inicie o servidor e ative <b>Enable CORS</b>.</li>
+      <li>No perfil, use o provedor <b>LM Studio (local)</b>, URL <code>http://localhost:1234/v1</code>.</li>
+    </ol>
+    <p>Outros servidores compatíveis com a API da OpenAI (vLLM, llama.cpp, servidores institucionais) usam o provedor <b>Outro compatível com OpenAI</b>, desde que aceitem requisições do navegador (CORS).</p>
+  </details>
+
+  <details>
+    <summary>Método do classificador</summary>
+    <ol>
+      <li><b>Tipologia.</b> O modelo identifica o grupo (ou o usuário o define), o que decide o estudo aplicável: VEIU (Barraco, Casa, Galpão, Cobertura) ou IUP (Apartamento, Escritório).</li>
+      <li><b>Leitura dos atributos.</b> O modelo recebe a matriz de atributos do grupo (descritores de cada padrão, condensados dos estudos) e, para cada atributo, aponta o padrão compatível, a evidência (foto ou texto) e a confiança, ou declara que não é observável.</li>
+      <li><b>Votação ponderada.</b> A própria página (não o modelo) calcula o padrão pela mediana ponderada dos atributos. Em regra, os atributos que definem o conjunto (projeto, programa, elevadores, vãos e pé-direito, climatização) pesam 3; fachada, implantação, áreas comuns e externas pesam 2; acabamentos e instalações isolados pesam 1 (os pesos de cada grupo estão na rubrica). A confiança multiplica o peso (alta 1,0; média 0,7; baixa 0,4). Reflete a regra dos estudos: vale o <i>conjunto</i> das especificações (VEIU 3.6.1; IUP 3.3.1).</li>
+      <li><b>Índice.</b> A posição dentro da faixa do padrão (terço inferior, centro, superior) vem da dispersão dos votos e é uma <i>heurística didática</i>, não um critério dos estudos.</li>
+      <li><b>Auditor.</b> Uma segunda leitura tenta refutar o resultado, comparando com os padrões vizinhos, e aponta a informação que decidiria a dúvida. O auditor não altera o resultado: quem decide é o avaliador.</li>
+      <li><b>Juízo global.</b> O modelo também dá a sua classificação "de conjunto"; a página mostra se ela concorda com a votação.</li>
+    </ol>
+    <h4>Cuidados que a ferramenta sinaliza</h4>
+    <ul>
+      <li><b>Padrão ≠ conservação.</b> Deterioração não rebaixa o padrão; vai para o estado de conservação (Quadro 1) e o Foc.</li>
+      <li><b>IUP no Método Evolutivo:</b> vedado (IUP 3.3.4). Os índices do IUP são números puros para o Método Comparativo.</li>
+      <li><b>Variantes com/sem elevador (IUP):</b> as faixas se sobrepõem entre padrões vizinhos (ex.: Apartamento Simples com elevador × Médio sem elevador). O resultado é sempre padrão + variante.</li>
+      <li><b>Lacunas entre faixas (VEIU):</b> há intervalos sem padrão (ex.: Casa Simples até 1,743 e Médio a partir de 1,903). O índice sugerido fica sempre dentro da faixa do padrão escolhido.</li>
+      <li><b>Faixas abertas:</b> Casa Luxo, Galpão Superior e Escritório Luxo não têm máximo publicado.</li>
+      <li><b>Inconsistência no IUP:</b> o máximo do Apartamento Simples sem elevador aparece como 3,837 na p. 17 e como 3,827 na Tabela 5 e no Quadro A6; esta ferramenta usa 3,827, coerente com o mínimo do Médio sem elevador (3,828).</li>
+    </ul>
+  </details>
+
+  <details id="det-rubrica">
+    <summary>Rubrica usada (matriz de atributos por grupo)</summary>
+    <div class="campo"><label for="rb-grupo">Grupo</label><select id="rb-grupo"></select></div>
+    <div id="rubrica"></div>
+  </details>
+</section>
+
+<footer class="rodape">
+  <p><strong>VÁLIDO SOMENTE PARA FINS DIDÁTICOS.</strong> Ferramenta didática independente, para o curso de Inteligência Artificial aplicada à Engenharia de Avaliações. Não é publicação do IBAPE/SP. Base técnica: IBAPE/SP — <em>Valores de Edificações de Imóveis Urbanos – Unidades Isoladas</em> (2019) e <em>Índice de Unidades Padronizadas</em> (2019).</p>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<div id="modal-manual" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mm-titulo">
+  <div class="modal-caixa">
+    <div class="res-aviso">VÁLIDO SOMENTE PARA FINS DIDÁTICOS</div>
+    <div class="modal-corpo">
+      <h3 id="mm-titulo">Etapa manual</h3>
+      <ol class="mm-passos">
+        <li>Copie o prompt abaixo.</li>
+        <li>Abra o chat da sua assinatura — <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>, <a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a> ou outro.</li>
+        <li id="mm-fotos"></li>
+        <li>Copie a resposta inteira do chat e cole no segundo campo.</li>
+      </ol>
+      <div class="mm-rot"><b>Prompt desta etapa</b><button type="button" id="mm-copiar" class="sec mini">Copiar prompt</button></div>
+      <textarea id="mm-prompt" readonly rows="7" spellcheck="false"></textarea>
+      <label for="mm-resposta" class="mm-rot"><b>Resposta do chat</b></label>
+      <textarea id="mm-resposta" rows="7" spellcheck="false" placeholder="Cole aqui a resposta do chat (o JSON)."></textarea>
+      <div id="mm-erro" class="erro-txt" role="alert"></div>
+      <div class="linha-botoes">
+        <button type="button" id="mm-usar" class="prim">Usar esta resposta</button>
+        <button type="button" id="mm-cancelar" class="sec">Cancelar classificação</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   BASE DE CONHECIMENTO — extraída de:
+   • IBAPE/SP — Valores de Edificações de Imóveis Urbanos – Unidades Isoladas (VEIU), atualização 2019
+   • IBAPE/SP — Índice de Unidades Padronizadas (IUP), atualização 2019
+   Os descritores foram condensados das descrições dos padrões, atributo por atributo.
+   Células null = o estudo não especifica aquele atributo para o padrão.
+   ===================================================================== */
+const KB = {
+  versao: "1.0 (VEIU 2019 / IUP 2019)",
+  aviso: "VÁLIDO SOMENTE PARA FINS DIDÁTICOS",
+
+  /* Quadro 1 — Estado de Conservação (idêntico nos dois estudos) */
+  ec: [
+    { ref: "A", nome: "Nova", dep: 0.0000, desc: "Nova ou reforma geral com menos de 2 anos; apenas desgaste natural da pintura externa." },
+    { ref: "B", nome: "Entre nova e regular", dep: 0.0032, desc: "Nova ou reforma recente; necessita apenas demão leve de pintura." },
+    { ref: "C", nome: "Regular", dep: 0.0252, desc: "Seminova ou reforma entre 2 e 5 anos; reparos de fissuras superficiais localizadas e/ou pintura." },
+    { ref: "D", nome: "Entre regular e necessitando de reparos simples", dep: 0.0809, desc: "Reparo de fissuras e trincas localizadas e superficiais; pintura interna e externa." },
+    { ref: "E", nome: "Necessitando de reparos simples", dep: 0.1810, desc: "Fissuras e trincas superficiais generalizadas, sem recuperação estrutural; eventual revisão hidráulica e elétrica." },
+    { ref: "F", nome: "Necessitando de reparos simples a importantes", dep: 0.3320, desc: "Recuperação estrutural localizada; revisão de instalações; troca eventual de revestimentos; revisão de impermeabilização ou telhas." },
+    { ref: "G", nome: "Necessitando de reparos importantes", dep: 0.5260, desc: "Recuperação de grande parte da estrutura; substituição de revestimentos da maioria dos cômodos; reparos importantes em impermeabilização ou telhado." },
+    { ref: "H", nome: "Necessitando de reparos importantes a edificação sem valor", dep: 0.7520, desc: "Recuperação estrutural, substituição de instalações, revestimentos, impermeabilização ou telhado." },
+    { ref: "I", nome: "Sem valor", dep: 1.0000, desc: "Edificação em estado de ruína." }
+  ],
+
+  grupos: {
+    /* ------------------------------------------------------------------ */
+    BARRACO: {
+      nome: "Barraco", estudo: "VEIU", secao: "Grupo 1",
+      definicao: "Construção improvisada, típica de favelas, com sobras de materiais ou alvenaria sem revestimento; um ou poucos cômodos.",
+      padroes: [
+        { cod: "1.1", nome: "Rústico", pc: { min: 0.091, med: 0.136, max: 0.177 }, ir: 5, r: 0.00 },
+        { cod: "1.2", nome: "Simples", pc: { min: 0.178, med: 0.203, max: 0.234 }, ir: 10, r: 0.00 }
+      ],
+      atributos: [
+        { id: "B1", nome: "Cômodos e banheiro", peso: 2, niveis: {
+          "1.1": "Geralmente um cômodo, às vezes com banheiro.",
+          "1.2": "Pode ter mais de um cômodo e banheiro interno." } },
+        { id: "B2", nome: "Materiais e vedação", peso: 3, niveis: {
+          "1.1": "Construção improvisada com sobras de materiais, papelão, compensado de madeira ou similar.",
+          "1.2": "Reaproveitamento de diversos materiais de construção ou, às vezes, alvenaria sem revestimento." } },
+        { id: "B3", nome: "Piso", peso: 2, niveis: {
+          "1.1": "Terra batida.",
+          "1.2": "Cimentado ou atijolado." } }
+      ],
+      referencias: [
+        "Instalações hidráulicas e elétricas precárias nos dois padrões (não discrimina).",
+        "Índices baseados em orçamentos e análise de ofertas; data-base 2019."
+      ]
+    },
+
+    /* ------------------------------------------------------------------ */
+    CASA: {
+      nome: "Casa", estudo: "VEIU", secao: "Grupo 2",
+      definicao: "Residência unifamiliar (unidade isolada), térrea ou assobradada, isolada ou geminada.",
+      padroes: [
+        { cod: "2.1", nome: "Rústico",     pc: { min: 0.409, med: 0.481, max: 0.553 }, ir: 60, r: 0.20 },
+        { cod: "2.2", nome: "Proletário",  pc: { min: 0.624, med: 0.734, max: 0.844 }, ir: 60, r: 0.20 },
+        { cod: "2.3", nome: "Econômico",   pc: { min: 0.919, med: 1.070, max: 1.221 }, ir: 70, r: 0.20 },
+        { cod: "2.4", nome: "Simples",     pc: { min: 1.251, med: 1.497, max: 1.743 }, ir: 70, r: 0.20 },
+        { cod: "2.5", nome: "Médio",       pc: { min: 1.903, med: 2.154, max: 2.355 }, ir: 70, r: 0.20 },
+        { cod: "2.6", nome: "Superior",    pc: { min: 2.356, med: 2.656, max: 3.008 }, ir: 70, r: 0.20 },
+        { cod: "2.7", nome: "Fino",        pc: { min: 3.331, med: 3.865, max: 4.399 }, ir: 60, r: 0.20 },
+        { cod: "2.8", nome: "Luxo",        pc: { min: 4.843, med: null,  max: null  }, ir: 60, r: 0.20 }
+      ],
+      atributos: [
+        { id: "A1", nome: "Projeto e execução", peso: 3, niveis: {
+          "2.1": "Sem projeto; sem mão de obra qualificada; autoconstrução; pé-direito aquém do usual; desaprumos e desníveis evidentes.",
+          "2.2": "Sem projeto; construída em etapas; cômodos sem funções definidas; autoconstrução; desaprumos, desníveis e falta de arremates.",
+          "2.3": "Sem preocupação com projeto arquitetônico; distribuição interna básica.",
+          "2.4": "Projeto arquitetônico simples.",
+          "2.5": "Alguma preocupação com o projeto, principalmente nos revestimentos internos.",
+          "2.6": "Projeto planejado na disposição dos ambientes; detalhes personalizados nas fachadas.",
+          "2.7": "Projeto peculiar; preocupação com funcionalidade, harmonia dos materiais e detalhes de acabamento.",
+          "2.8": "Projeto exclusivo; ambientes amplos e integrados; detalhes personalizados de materiais e acabamentos." } },
+        { id: "A2", nome: "Implantação (isolamento, terreno, pavimentos)", peso: 2, niveis: {
+          "2.1": "Na maioria térreas.",
+          "2.2": "Pode ocupar a totalidade do terreno e ter mais de um pavimento.",
+          "2.3": "Na maioria térreas.",
+          "2.4": "Térreas ou assobradadas; podem ser geminadas, inclusive dos dois lados.",
+          "2.5": "Térreas ou assobradadas; isoladas ou geminadas de um dos lados.",
+          "2.6": "Em geral isoladas; térreas ou com mais pavimentos.",
+          "2.7": "Terrenos de grandes proporções; totalmente isoladas.",
+          "2.8": "Terrenos de amplas dimensões; totalmente isoladas." } },
+        { id: "A3", nome: "Programa (cômodos, dormitórios, suítes, dependências, garagem)", peso: 3, niveis: {
+          "2.1": null,
+          "2.2": "Série de cômodos sem funções definidas.",
+          "2.3": "Dois ou mais cômodos, cozinha e banheiro.",
+          "2.4": "Sala, um ou mais dormitórios, banheiro, cozinha; pode ter dependência externa de serviço e cobertura simples para um veículo.",
+          "2.5": "Sala, 2 ou 3 dormitórios (eventualmente 1 suíte), banheiro, cozinha, dependência de empregada, abrigo/garagem para 1 ou mais veículos.",
+          "2.6": "Sala para 2+ ambientes, 3+ dormitórios (pelo menos 1 suíte), lavabo, copa, dependências de serviço completas, garagem para 2+ veículos.",
+          "2.7": "Salas para 3+ ambientes, lavabo, sala de almoço, copa, cozinha com despensa, 4+ dormitórios (geralmente suítes), dependências de empregados, garagem para no mínimo 3 veículos.",
+          "2.8": "Salas para 4+ ambientes, lavabo, adega, despensa, 4+ suítes (1 máster), dependências completas para empregados (mais de um dormitório), garagem para 4+ veículos." } },
+        { id: "A4", nome: "Estrutura e cobertura", peso: 2, niveis: {
+          "2.1": "Alvenaria normalmente sem estrutura portante; laje pré-moldada ou fibrocimento ondulado sobre madeiramento não estruturado; sem forro.",
+          "2.2": "Alvenaria com estrutura de concreto improvisada; laje pré-moldada (impermeabilização simples) ou fibrocimento sobre madeiramento não estruturado; sem forro.",
+          "2.3": "Estrutura simples; alvenaria total ou parcialmente revestida; laje pré-moldada com impermeabilização simples ou telhas de fibrocimento/barro sobre madeira; pode ter forro.",
+          "2.4": "Estrutura simples de concreto; alvenaria revestida interna e externamente; laje pré-moldada impermeabilizada ou telhas de fibrocimento/barro sobre madeira; com forro.",
+          "2.5": "Estrutura mista de concreto e alvenaria revestida; laje pré-moldada impermeabilizada ou telhas de barro sobre madeira; com forro.",
+          "2.6": "Estrutura mista; telhas de barro sobre madeira ou lajes maciças impermeabilizadas com proteção térmica.",
+          "2.7": "Estrutura completa de concreto armado; laje impermeabilizada com projeto específico e proteção térmica, ou telhas cerâmicas/ardósia sobre madeira.",
+          "2.8": "Lajes maciças com proteção térmica ou telhas cerâmicas/ardósia sobre madeira." } },
+        { id: "A5", nome: "Fachada", peso: 2, niveis: {
+          "2.1": "Desprovida de revestimentos.",
+          "2.2": "Sem revestimento ou com chapisco, emboço ou reboco.",
+          "2.3": "Emboço ou reboco, podendo ter pintura comum.",
+          "2.4": "Látex sobre emboço/reboco; pode ter pastilhas ou cerâmica na fachada principal.",
+          "2.5": "Látex sobre emboço/reboco, usualmente com pedras ou pastilhas na fachada principal.",
+          "2.6": "Látex sobre massa corrida, textura acrílica ou aplicação de pedras.",
+          "2.7": "Látex acrílico sobre massa corrida, textura ou pedras especiais; detalhes que definem um estilo arquitetônico.",
+          "2.8": "Tratamentos arquitetônicos especiais definidos pelo estilo do projeto." } },
+        { id: "A6", nome: "Áreas externas e lazer", peso: 2, niveis: {
+          "2.1": "Terra batida ou cimentado rústico.",
+          "2.2": "Terra batida, cimentado rústico ou sobras de materiais.",
+          "2.3": "Cimentado rústico ou caco de cerâmica.",
+          "2.4": "Sem tratamento especial; cimentado, caco ou cerâmica comum.",
+          "2.5": "Cimentado ou cerâmica comum; pode ter jardins.",
+          "2.6": "Ajardinadas; pedras ou cerâmicas especiais; eventualmente piscina ou churrasqueira.",
+          "2.7": "Áreas livres com projeto de paisagismo; pode ter piscina, quadra, churrasqueira.",
+          "2.8": "Projeto paisagístico especial; lazer completo (piscinas, vestiários, quadras, churrasqueira)." } },
+        { id: "A7", nome: "Pisos", peso: 1, niveis: {
+          "2.1": "Cimentado ou caco de cerâmica.",
+          "2.2": "Cimentado, caco de cerâmica ou cerâmica de qualidade inferior.",
+          "2.3": "Cimentado, cerâmica ou caco de cerâmica.",
+          "2.4": "Cerâmica comum, taco, forração de carpete.",
+          "2.5": "Pedra comum, taco, assoalho, carpete, vinílico, cerâmica esmaltada.",
+          "2.6": "Assoalho, carpete de alta densidade, cerâmica esmaltada, mármore ou granito em dimensões padronizadas.",
+          "2.7": "Mármore ou granito, assoalhos, carpete de alta densidade.",
+          "2.8": "Materiais excepcionalmente nobres, personalizados, sob encomenda." } },
+        { id: "A8", nome: "Paredes e forros", peso: 1, niveis: {
+          "2.1": "Sem revestimentos internos ou externos.",
+          "2.2": "Chapisco, partes com pintura ou faixas de azulejo, ou sem revestimento.",
+          "2.3": "Pintura simples sobre emboço/reboco; barra impermeável ou azulejo comum nas áreas molhadas; forro sem revestimento, pintado na laje ou madeira comum.",
+          "2.4": "Pintura sobre emboço/reboco; eventualmente azulejo até o teto nas áreas molhadas; forro pintado na laje ou madeira comum.",
+          "2.5": "Látex sobre massa corrida ou gesso; azulejo até o teto nas áreas molhadas; forro em massa corrida, gesso ou madeira.",
+          "2.6": "Acrílica sobre massa corrida ou gesso; cerâmica, fórmica ou pintura especial nas áreas frias.",
+          "2.7": "Acrílica sobre massa corrida, azulejos, fórmica, epóxi, tecidos, papel decorado, porcelanato.",
+          "2.8": "Revestimentos excepcionalmente nobres e personalizados." } },
+        { id: "A9", nome: "Instalações hidráulicas", peso: 1, niveis: {
+          "2.1": "Incompletas, encanamentos aparentes.",
+          "2.2": "Incompletas, peças sanitárias simples, encanamentos eventualmente embutidos.",
+          "2.3": "Mínimas, geralmente embutidas; louça comum e metais simples.",
+          "2.4": "Embutidas, restritas ao essencial; peças comuns e metais simples.",
+          "2.5": "Completas, disposição básica, padrão comercial; pode ter aquecedor individual.",
+          "2.6": "Completas, com projeto específico; peças e metais de qualidade; pode ter aquecimento central.",
+          "2.7": "Projeto específico; metais nobres, hidromassagem, aquecimento central.",
+          "2.8": "Instalações excepcionalmente nobres e personalizadas." } },
+        { id: "A10", nome: "Instalações elétricas", peso: 1, niveis: {
+          "2.1": "Incompletas, fiação exposta.",
+          "2.2": "Incompletas, fiação geralmente aparente.",
+          "2.3": "Sumárias, em geral embutidas; mínimo de pontos.",
+          "2.4": "Embutidas; pontos básicos, poucas tomadas, componentes comuns.",
+          "2.5": "Completas; alguns circuitos independentes; pontos de telefone e TV.",
+          "2.6": "Completas; diversos pontos e circuitos independentes; TV a cabo; eventualmente segurança.",
+          "2.7": "Projetadas especialmente; eventualmente ar-condicionado e segurança.",
+          "2.8": "Instalações excepcionalmente nobres e personalizadas." } },
+        { id: "A11", nome: "Esquadrias", peso: 1, niveis: {
+          "2.1": "Madeira rústica e/ou ferro simples, sem pintura, geralmente reaproveitadas.",
+          "2.2": null,
+          "2.3": "Madeira, alumínio de perfis econômicos e/ou ferro comum.",
+          "2.4": "Madeira, ferro e/ou alumínio de padrão popular.",
+          "2.5": "Portas lisas de madeira; caixilhos de ferro, madeira ou alumínio; venezianas de padrão comercial.",
+          "2.6": "Madeira estruturada, ferro e/ou alumínio com trabalhos e projetos especiais.",
+          "2.7": "Madeira ou alumínio com projeto específico e ferragens especiais.",
+          "2.8": "Personalizadas, fabricadas sob encomenda." } }
+      ],
+      referencias: [
+        "Imóveis paradigma (Quadro A2): área construída média ≈ 98 m² (Econômico), 112 m² (Simples), 171 m² (Médio), 465 m² (Superior), 516 m² (Fino), 800 m² (Luxo); área de terreno ≈ 166, 171, 178, 674, 686 e 1.231 m². São médias da amostra, não limites.",
+        "Item 3.6.1: considerar também o padrão da edificação em relação ao predominante no entorno e a proporção entre área construída e terreno.",
+        "Item 3.6.4: havendo edificações de padrões diferentes no mesmo imóvel, cada uma é avaliada pelo seu padrão.",
+        "Rústico e Proletário: índices por análise de tendência (não diretamente de mercado). Luxo: faixa aberta (o estudo publica apenas o mínimo)."
+      ]
+    },
+
+    /* ------------------------------------------------------------------ */
+    GALPAO: {
+      nome: "Galpão", estudo: "VEIU", secao: "Grupo 3",
+      definicao: "Edificação industrial, logística ou de depósito, com vãos livres e cobertura, com ou sem área administrativa.",
+      padroes: [
+        { cod: "3.1", nome: "Econômico", pc: { min: 0.518, med: 0.609, max: 0.700 }, ir: 60, r: 0.20 },
+        { cod: "3.2", nome: "Simples",   pc: { min: 0.982, med: 1.125, max: 1.268 }, ir: 60, r: 0.20 },
+        { cod: "3.3", nome: "Médio",     pc: { min: 1.368, med: 1.659, max: 1.871 }, ir: 80, r: 0.20 },
+        { cod: "3.4", nome: "Superior",  pc: { min: 1.872, med: null,  max: null  }, ir: 80, r: 0.20 }
+      ],
+      atributos: [
+        { id: "G1", nome: "Pavimentos e área administrativa", peso: 2, niveis: {
+          "3.1": "Um só pavimento.",
+          "3.2": "Um ou mais pavimentos; pode ter divisões para escritórios, mezaninos.",
+          "3.3": "Um ou mais pavimentos; área administrativa da ordem de 15% da área construída.",
+          "3.4": "Um ou mais pavimentos; área administrativa da ordem de 10% da área construída." } },
+        { id: "G2", nome: "Vãos e estrutura", peso: 3, niveis: {
+          "3.1": "Vãos pequenos (até ~10 m); fechamento em alvenaria, podendo não ser totalmente vedado.",
+          "3.2": "Vãos médios (em geral até 10 m); estrutura metálica ou de concreto; alvenaria.",
+          "3.3": "Vãos em geral acima de 10 m; estrutura metálica ou de concreto pré-moldado/moldado no local.",
+          "3.4": "Grandes vãos; estruturas especiais metálicas ou de concreto pré-moldado/moldado no local." } },
+        { id: "G3", nome: "Cobertura", peso: 2, niveis: {
+          "3.1": "Telhas de barro, metálicas ou fibrocimento sobre madeira ou estrutura metálica; sem forro.",
+          "3.2": "Telhas de barro, fibrocimento ou metálicas sobre tesouras de madeira ou metálicas; geralmente com forro.",
+          "3.3": "Cobertura metálica ou telhas pré-moldadas de concreto protendido.",
+          "3.4": "Cobertura metálica ou telhas pré-moldadas de concreto protendido (grandes vãos)." } },
+        { id: "G4", nome: "Pé-direito", peso: 3, niveis: {
+          "3.1": "Em geral até 6 m.",
+          "3.2": "Em geral até 6 m.",
+          "3.3": "Entre 6 e 8 m.",
+          "3.4": "Geralmente maior que 8 m." } },
+        { id: "G5", nome: "Piso do galpão", peso: 2, niveis: {
+          "3.1": "Concreto rústico; sem piso de alta resistência.",
+          "3.2": "Concreto, eventualmente estruturado; sem piso de alta resistência.",
+          "3.3": "Concreto estruturado; pode ter piso de alta resistência.",
+          "3.4": "Piso de alta resistência; concreto estruturado com revestimentos especiais." } },
+        { id: "G6", nome: "Fachada", peso: 2, niveis: {
+          "3.1": "Sem revestimentos; pode ter látex sobre emboço/reboco.",
+          "3.2": "Látex sobre emboço/reboco ou sem revestimento.",
+          "3.3": "Tratamento arquitetônico simples; látex, cerâmica ou outros materiais.",
+          "3.4": "Tratamento arquitetônico; painéis de vidro, látex, cerâmica ou outros materiais." } },
+        { id: "G7", nome: "Áreas externas e dependências acessórias", peso: 2, niveis: {
+          "3.1": null,
+          "3.2": null,
+          "3.3": "Piso cimentado ou concreto simples; partes ajardinadas.",
+          "3.4": "Paisagismo; pavimentação; estacionamento, guarita, plataforma de carga e descarga." } },
+        { id: "G8", nome: "Acabamentos das dependências (paredes e pisos)", peso: 1, niveis: {
+          "3.1": "Paredes sem revestimento ou pintura sobre reboco; barra impermeável nos banheiros.",
+          "3.2": "Pintura látex; barras impermeáveis e azulejos comuns nos banheiros; cerâmica comum.",
+          "3.3": "Látex sobre emboço/reboco; cerâmica, vinílico ou carpete nas dependências.",
+          "3.4": "Tintas especiais, resinas, acrílicas ou cerâmicas aparentes; cerâmico, vinílico ou carpete." } },
+        { id: "G9", nome: "Instalações", peso: 2, niveis: {
+          "3.1": "Hidráulicas sumárias; elétricas mínimas, podendo ter fiação aparente.",
+          "3.2": "Hidráulicas simples; elétricas econômicas.",
+          "3.3": "Completas; louça e metais comuns; circuitos elétricos independentes.",
+          "3.4": "Completas e de boa qualidade; cabine de força; combate a incêndio; ar-condicionado central nas áreas administrativas." } },
+        { id: "G10", nome: "Esquadrias", peso: 1, niveis: {
+          "3.1": "Madeira, alumínio e/ou ferro simples e de baixa qualidade.",
+          "3.2": "Madeira, ferro ou alumínio.",
+          "3.3": "Madeira, ferro ou alumínio.",
+          "3.4": "Madeira, ferro ou alumínio, geralmente com projeto específico." } }
+      ],
+      referencias: [
+        "Imóveis paradigma (Quadro A2): área construída média ≈ 801 m² (Simples), 2.497 m² (Médio), 8.481 m² (Superior); terreno ≈ 1.200, 4.662 e 16.854 m². São médias da amostra, não limites.",
+        "Econômico: índice por análise de tendência. Superior: faixa aberta (o estudo publica apenas o mínimo)."
+      ]
+    },
+
+    /* ------------------------------------------------------------------ */
+    COBERTURA: {
+      nome: "Cobertura (telheiro)", estudo: "VEIU", secao: "Grupo 4",
+      definicao: "Cobertura sem fechamentos laterais (telheiro, abrigo de veículos, cobertura de pátio ou de posto).",
+      padroes: [
+        { cod: "4.1", nome: "Simples",  pc: { min: 0.071, med: 0.142, max: 0.213 }, ir: 20, r: 0.10 },
+        { cod: "4.2", nome: "Médio",    pc: { min: 0.229, med: 0.293, max: 0.357 }, ir: 20, r: 0.10 },
+        { cod: "4.3", nome: "Superior", pc: { min: 0.333, med: 0.486, max: 0.639 }, ir: 30, r: 0.10 }
+      ],
+      atributos: [
+        { id: "C1", nome: "Estrutura e vãos", peso: 3, niveis: {
+          "4.1": "Peças simples de madeira ou concreto pré-moldado; pequenos vãos (orçamento: ~7 kg/m² de estrutura).",
+          "4.2": "Estrutura de madeira, metálica ou concreto pré-moldado; vãos médios (~12 kg/m²).",
+          "4.3": "Estrutura metálica ou concreto pré-moldado; grandes vãos e pé-direito elevado (~20 kg/m²)." } },
+        { id: "C2", nome: "Telhas", peso: 1, niveis: {
+          "4.1": "Telhas de barro, metálicas ou fibrocimento (simples).",
+          "4.2": "Telhas de barro, fibrocimento, metálicas ou equivalente (simples).",
+          "4.3": "Metálica, fibrocimento ou equivalente (orçamento: telha termoacústica)." } },
+        { id: "C3", nome: "Forro", peso: 1, niveis: {
+          "4.1": "Sem forro.",
+          "4.2": "Com ou sem forro.",
+          "4.3": "Com ou sem forro (orçamento: com forro)." } },
+        { id: "C4", nome: "Piso", peso: 2, niveis: {
+          "4.1": "Concreto ~6–8 cm, em geral com revestimentos simples.",
+          "4.2": "Concreto ~8–10 cm, eventualmente estruturado; revestimentos diversos.",
+          "4.3": "Concreto ~12–15 cm, normalmente estruturado; revestimentos diversos." } },
+        { id: "C5", nome: "Apoios", peso: 1, niveis: {
+          "4.1": "Pode usar como apoio muros ou paredes de outras edificações.",
+          "4.2": "Pode usar como apoio muros ou paredes de outras edificações.",
+          "4.3": "Estrutura própria de grande porte." } }
+      ],
+      referencias: [
+        "Os três padrões não têm fechamentos laterais.",
+        "Índices por orçamento (Quadro A4), com BDI e fator de comercialização."
+      ]
+    },
+
+    /* ------------------------------------------------------------------ */
+    APARTAMENTO: {
+      nome: "Apartamento", estudo: "IUP", secao: "Grupo 1.1",
+      definicao: "Unidade residencial autônoma em edifício (unidade padronizada).",
+      variantesElevador: true,
+      padroes: [
+        { cod: "1.1.1", nome: "Econômico", elevadorFixo: "nao", pc: { min: 2.473, med: 2.748, max: 3.023 }, ir: 60, r: 0.20 },
+        { cod: "1.1.2", nome: "Simples", ir: 60, r: 0.20, variantes: {
+            nao: { min: 3.180, med: 3.533, max: 3.827 },
+            sim: { min: 3.562, med: 3.958, max: 4.354 } },
+          nota: "Máximo sem elevador = 3,827 (Tabela 5 e Quadro A6); a p. 17 do IUP traz 3,837, inconsistente com o mínimo do Médio sem elevador (3,828)." },
+        { cod: "1.1.3", nome: "Médio", ir: 60, r: 0.20, variantes: {
+            nao: { min: 3.828, med: 4.218, max: 4.640 },
+            sim: { min: 4.568, med: 5.075, max: 5.583 } } },
+        { cod: "1.1.4", nome: "Superior", ir: 60, r: 0.20, variantes: {
+            nao: { min: 5.377, med: 5.974, max: 6.572 },
+            sim: { min: 6.144, med: 6.827, max: 7.089 } } },
+        { cod: "1.1.5", nome: "Fino", pc: { min: 7.090, med: 7.410, max: 7.983 }, ir: 50, r: 0.20 },
+        { cod: "1.1.6", nome: "Luxo", pc: { min: 7.984, med: 8.683, max: 9.551 }, ir: 50, r: 0.20 }
+      ],
+      atributos: [
+        { id: "P1", nome: "Edifício: pavimentos e elevadores", peso: 3, niveis: {
+          "1.1.1": "Dois ou mais pavimentos, sem elevador.",
+          "1.1.2": "Três ou mais pavimentos, com ou sem elevador (marca comum).",
+          "1.1.3": "Quatro ou mais pavimentos; elevadores de padrão médio (social e serviço), geralmente pelo mesmo corredor.",
+          "1.1.4": "Dois ou mais elevadores (social e serviço), geralmente com acessos e circulação independentes.",
+          "1.1.5": "Elevadores de primeira linha; circulação independente social/serviço; acesso direto aos subsolos.",
+          "1.1.6": "Elevadores de marca reputada; acessos e circulação independentes social/serviço." } },
+        { id: "P2", nome: "Projeto arquitetônico", peso: 3, niveis: {
+          "1.1.1": "Sem preocupação com projeto (fachada ou funcionalidade); estrutura convencional.",
+          "1.1.2": "Projeto arquitetônico simples.",
+          "1.1.3": "Alguma preocupação com forma e funcionalidade, principalmente na distribuição interna.",
+          "1.1.4": "Soluções planejadas na estética das fachadas e na distribuição interna.",
+          "1.1.5": "Linhas arquitetônicas esmeradas.",
+          "1.1.6": "Linhas exclusivas, estilo diferenciado, projeto singular; materiais excepcionalmente nobres." } },
+        { id: "P3", nome: "Unidades por andar", peso: 2, niveis: {
+          "1.1.1": null,
+          "1.1.2": null,
+          "1.1.3": "Em geral quatro por andar.",
+          "1.1.4": "Em geral duas por andar.",
+          "1.1.5": "Normalmente uma por andar; pode ser duplex.",
+          "1.1.6": "Normalmente uma por andar; pode ser duplex ou tríplex." } },
+        { id: "P4", nome: "Hall, portaria e segurança", peso: 2, niveis: {
+          "1.1.1": "Hall e corredores reduzidos, acabamento simples; sem portaria.",
+          "1.1.2": "Hall e corredores reduzidos, acabamento simples; geralmente sem portaria.",
+          "1.1.3": "Áreas comuns de padrão médio; guarita e apartamento de zelador.",
+          "1.1.4": "Hall social não necessariamente amplo, com revestimentos e decoração de bom padrão.",
+          "1.1.5": "Hall amplo, pé-direito elevado, materiais esmerados; guarita e sistema especial de segurança.",
+          "1.1.6": "Saguão amplo, pé-direito elevado, decoração esmerada; vigilância por TV." } },
+        { id: "P5", nome: "Áreas externas e lazer", peso: 2, niveis: {
+          "1.1.1": "Sem área de lazer; térreo pode ter pequeno comércio, oficinas ou lojas.",
+          "1.1.2": "Sem área de lazer; térreo pode ter pequenos salões comerciais ou lojas.",
+          "1.1.3": "Pode ter salão de festas e, eventualmente, quadras e piscina.",
+          "1.1.4": "Grandes afastamentos e jardins; pode ter lazer (salão, quadras, piscina).",
+          "1.1.5": "Grandes afastamentos; paisagismo especial; lazer completo.",
+          "1.1.6": "Grandes afastamentos; projeto paisagístico; lazer completo." } },
+        { id: "P6", nome: "Fachada", peso: 2, niveis: {
+          "1.1.1": "Sem tratamento especial; látex sobre emboço/reboco.",
+          "1.1.2": "Látex sobre emboço/reboco; pode ter pastilhas ou cerâmica.",
+          "1.1.3": "Pintura sobre massa corrida ou texturizada, ou pastilhas/cerâmicas.",
+          "1.1.4": "Massa corrida, texturizada ou cerâmica; eventualmente detalhes em granito.",
+          "1.1.5": "Tratamentos especiais: concreto aparente, massa raspada, texturizada, granito.",
+          "1.1.6": "Tratamento arquitetônico em concreto aparente, massa raspada, texturizada, granito." } },
+        { id: "P7", nome: "Programa da unidade", peso: 3, niveis: {
+          "1.1.1": "Sala, 1+ dormitórios, banheiro, cozinha e serviço conjugada; sem dependência de empregada.",
+          "1.1.2": "Sala, 1+ dormitórios, banheiro, cozinha, serviço conjugada ou separada por meia parede.",
+          "1.1.3": "Sala para 2 ambientes, 2 ou 3 dormitórios (um pode ter banheiro privativo), cozinha, serviço; pode ter dependência de empregada.",
+          "1.1.4": "Salas para 2+ ambientes, 3 dormitórios com pelo menos 1 suíte, 2+ banheiros completos, dependências de empregada.",
+          "1.1.5": "4+ dormitórios (pelo menos 2 suítes), sala para 3+ ambientes, dependências de empregada, ampla área de serviço.",
+          "1.1.6": "Salas para diversos ambientes, 4+ suítes com closet (1 máster), varandas com churrasqueira/piscina privativa." } },
+        { id: "P8", nome: "Vagas de garagem", peso: 2, niveis: {
+          "1.1.1": "Normalmente sem estacionamento.",
+          "1.1.2": "Eventualmente vagas de uso coletivo.",
+          "1.1.3": "Uma vaga por unidade.",
+          "1.1.4": "Duas ou mais vagas.",
+          "1.1.5": "Pelo menos três vagas, eventualmente mais para visitantes.",
+          "1.1.6": "Quatro ou mais vagas por unidade, além de visitantes." } },
+        { id: "P9", nome: "Pisos", peso: 1, niveis: {
+          "1.1.1": "Cerâmica simples, caco de cerâmica, taco, forração ou cimentado.",
+          "1.1.2": "Cerâmica simples, vinílico, taco ou forração.",
+          "1.1.3": "Taco, carpete de madeira ou acrílico, cerâmica, placas de granito.",
+          "1.1.4": "Assoalho, cerâmica esmaltada, carpete, mármore ou granito.",
+          "1.1.5": "Madeira, mármore, granito polido, cerâmica especial.",
+          "1.1.6": "Materiais excepcionalmente nobres e personalizados." } },
+        { id: "P10", nome: "Paredes", peso: 1, niveis: {
+          "1.1.1": "Látex sobre emboço/reboco; barra impermeável (pintura ou azulejo comum) nas áreas molhadas.",
+          "1.1.2": "Látex sobre emboço, reboco ou gesso; azulejos (eventualmente até o teto) nas áreas molhadas.",
+          "1.1.3": "Látex sobre massa corrida ou gesso; azulejos de padrão comercial.",
+          "1.1.4": "Látex sobre massa corrida ou gesso; cerâmica.",
+          "1.1.5": "Látex sobre massa corrida, cerâmica, epóxi, melamínico.",
+          "1.1.6": "Revestimentos excepcionalmente nobres e personalizados." } },
+        { id: "P11", nome: "Instalações hidráulicas", peso: 1, niveis: {
+          "1.1.1": "Sumárias; peças sanitárias básicas, modelo simples.",
+          "1.1.2": "Sumárias; só água fria; peças básicas, modelo simples.",
+          "1.1.3": "Completas, padrão comercial; água fria; pode ter aquecedor individual.",
+          "1.1.4": "Completas; peças e metais de boa qualidade; aquecimento central.",
+          "1.1.5": "Disposição especial; metais de qualidade superior; hidromassagem; aquecimento central.",
+          "1.1.6": "Instalações excepcionalmente nobres e personalizadas." } },
+        { id: "P12", nome: "Instalações elétricas", peso: 1, niveis: {
+          "1.1.1": "Sumárias; poucos pontos.",
+          "1.1.2": "Sumárias; número mínimo de pontos.",
+          "1.1.3": "Completas; alguns circuitos independentes; pontos de telefone e TV.",
+          "1.1.4": "Diversos pontos; circuitos independentes; pontos especiais para eletrodomésticos; antena e telefone.",
+          "1.1.5": "Sistema especial de iluminação; circuitos independentes; eventualmente ar-condicionado.",
+          "1.1.6": "Instalações excepcionalmente nobres e personalizadas." } },
+        { id: "P13", nome: "Esquadrias", peso: 1, niveis: {
+          "1.1.1": "Ferro; venezianas de PVC ou alumínio econômico.",
+          "1.1.2": "Ferro; venezianas de PVC ou alumínio comum.",
+          "1.1.3": "Caixilhos de ferro ou alumínio; venezianas de alumínio ou PVC padronizadas.",
+          "1.1.4": "Caixilhos e venezianas de madeira ou alumínio.",
+          "1.1.5": "Madeira ou alumínio com projeto específico e ferragens especiais.",
+          "1.1.6": "Personalizadas, com trabalhos especiais." } }
+      ],
+      referencias: [
+        "Os índices do IUP são números puros (proxy/códigos ajustados) para o Método Comparativo; é VEDADO seu uso no Método Evolutivo (item 3.3.4).",
+        "Os índices já contemplam a vaga de garagem recorrente de cada padrão (item 3.3.3).",
+        "As faixas com e sem elevador se sobrepõem entre padrões vizinhos: o índice sozinho não ordena os padrões; informe padrão + variante."
+      ]
+    },
+
+    /* ------------------------------------------------------------------ */
+    ESCRITORIO: {
+      nome: "Escritório", estudo: "IUP", secao: "Grupo 2.1",
+      definicao: "Unidade comercial/de serviços em edifício: sala, conjunto ou andar corporativo (unidade padronizada).",
+      variantesElevador: true,
+      padroes: [
+        { cod: "2.1.1", nome: "Econômico", elevadorFixo: "nao", pc: { min: 2.081, med: 2.313, max: 2.544 }, ir: 70, r: 0.20 },
+        { cod: "2.1.2", nome: "Simples", ir: 70, r: 0.20, variantes: {
+            nao: { min: 3.378, med: 3.753, max: 4.013 },
+            sim: { min: 3.742, med: 4.158, max: 4.573 } },
+          nota: "A descrição fala em até 4 pavimentos sem elevador, mas a tabela traz também a variante com elevador." },
+        { cod: "2.1.3", nome: "Médio", ir: 60, r: 0.20, variantes: {
+            nao: { min: 4.014, med: 4.330, max: 4.763 },
+            sim: { min: 4.745, med: 5.273, max: 5.767 } } },
+        { cod: "2.1.4", nome: "Superior", ir: 60, r: 0.20, variantes: {
+            nao: { min: 5.206, med: 5.784, max: 6.363 },
+            sim: { min: 5.768, med: 6.371, max: 7.072 } } },
+        { cod: "2.1.5", nome: "Fino", pc: { min: 7.073, med: 7.929, max: 8.722 }, ir: 50, r: 0.20 },
+        { cod: "2.1.6", nome: "Luxo", pc: { min: 9.935, med: 10.376, max: null }, ir: 50, r: 0.20 }
+      ],
+      atributos: [
+        { id: "E1", nome: "Edifício: pavimentos e elevadores", peso: 3, niveis: {
+          "2.1.1": "Térreo ou mais pavimentos; sem elevador; acesso por escadas e corredores estreitos.",
+          "2.1.2": "Até quatro pavimentos, sem elevador.",
+          "2.1.3": "Quatro ou mais pavimentos; elevadores, quando existentes, de padrão médio.",
+          "2.1.4": "Elevadores de padrão superior.",
+          "2.1.5": "Elevadores de marca reputada, com especial capacidade de atendimento.",
+          "2.1.6": "Elevadores de alta velocidade e grande capacidade, com comandos especiais." } },
+        { id: "E2", nome: "Projeto, lajes e conjuntos", peso: 3, niveis: {
+          "2.1.1": "Sem preocupação com funcionalidade ou estilo; salas de dimensões reduzidas.",
+          "2.1.2": "Arquitetura interior e exterior simples; salas de dimensões reduzidas.",
+          "2.1.3": "Projeto simples; salas ou conjuntos de dimensões médias.",
+          "2.1.4": "Projeto especial; alguma versatilidade; lajes de proporções médias.",
+          "2.1.5": "Projeto diferenciado; lajes > 500 m², livres de alvenarias, com módulos de banheiros e copas.",
+          "2.1.6": "Projeto singular; lajes ≥ 1.200 m²; conjuntos ≥ 600 m²; pé-direito mínimo de 2,70 m." } },
+        { id: "E3", nome: "Sanitários e copa", peso: 1, niveis: {
+          "2.1.1": "Banheiros coletivos no andar; instalações sumárias.",
+          "2.1.2": "Banheiros privativos ou coletivos; instalações básicas.",
+          "2.1.3": "Banheiros privativos, inclusive copa.",
+          "2.1.4": null,
+          "2.1.5": "Módulos de banheiros e copas em posições estratégicas.",
+          "2.1.6": "Módulos de banheiros e copas em posições estratégicas." } },
+        { id: "E4", nome: "Hall, portaria e áreas comuns", peso: 2, niveis: {
+          "2.1.1": "Escadas e corredores estreitos; sem portaria.",
+          "2.1.2": "Hall e corredores de larguras reduzidas; geralmente sem portaria.",
+          "2.1.3": "Hall não necessariamente amplo; portaria; elementos decorativos simples.",
+          "2.1.4": "Hall social amplo com elementos decorativos de qualidade.",
+          "2.1.5": "Hall amplo, geralmente com pé-direito duplo e revestimentos especiais.",
+          "2.1.6": "Áreas comuns com materiais sofisticados; salões de convenções e dependências de apoio." } },
+        { id: "E5", nome: "Estacionamento e heliponto", peso: 2, niveis: {
+          "2.1.1": "Normalmente sem estacionamento.",
+          "2.1.2": "Poucas vagas.",
+          "2.1.3": "Número reduzido de vagas por unidade.",
+          "2.1.4": "Duas ou mais vagas por unidade; eventualmente para visitantes.",
+          "2.1.5": "Uma ou mais vagas a cada 40 m² privativos, inclusive visitantes; geralmente heliponto.",
+          "2.1.6": "Uma vaga para cada ≤ 35 m² privativos; diversas vagas e visitantes; geralmente heliponto." } },
+        { id: "E6", nome: "Fachada", peso: 2, niveis: {
+          "2.1.1": "Sem tratamento arquitetônico; látex sobre emboço/reboco; caixilhos econômicos.",
+          "2.1.2": "Tratamento simples; látex; pastilhas na principal; caixilhos comuns e vãos pequenos.",
+          "2.1.3": "Pastilhas, texturas; caixilhos de ferro ou alumínio, vãos médios.",
+          "2.1.4": "Alumínio, cerâmica, fulget, textura; caixilhos amplos por projeto, podendo ser cortina de vidro.",
+          "2.1.5": "Grande impacto visual: aço inox, vidros duplos refletivos, granito, concreto aparente; cortina de vidro.",
+          "2.1.6": "Grande impacto visual; vidros duplos ou triplos; projeto para luminosidade, conforto térmico e acústico." } },
+        { id: "E7", nome: "Áreas externas", peso: 1, niveis: {
+          "2.1.1": "Térreo pode ter salões, oficinas ou lojas.",
+          "2.1.2": "Térreo pode ter salões ou lojas.",
+          "2.1.3": "Recuos mínimos, em geral ajardinados.",
+          "2.1.4": "Tratamento paisagístico.",
+          "2.1.5": "Projeto paisagístico especial.",
+          "2.1.6": "Grandes afastamentos; projeto paisagístico especial." } },
+        { id: "E8", nome: "Pisos", peso: 1, niveis: {
+          "2.1.1": "Cerâmica comum, taco, forração, caco ou cimentado liso.",
+          "2.1.2": "Cerâmica comum, taco, vinílico ou forração.",
+          "2.1.3": "Cerâmica, ardósia, carpete de padrão comercial.",
+          "2.1.4": "Carpete de alta resistência, cerâmica, mármore ou granito.",
+          "2.1.5": "Geralmente piso elevado com carpete de alta resistência, mármore ou granito polido.",
+          "2.1.6": "Geralmente piso elevado com carpete de alta resistência, mármore ou granito polido." } },
+        { id: "E9", nome: "Forros", peso: 1, niveis: {
+          "2.1.1": "Pintura sobre emboço/reboco na própria laje.",
+          "2.1.2": "Pintura na própria laje ou placas de gesso.",
+          "2.1.3": "Pintura na laje com massa corrida ou gesso; pode ter rebaixamento com painéis.",
+          "2.1.4": "Geralmente rebaixados com placas termoacústicas.",
+          "2.1.5": "Rebaixado com gesso acartonado ou fibra mineral.",
+          "2.1.6": "Rebaixado com gesso acartonado ou fibra mineral." } },
+        { id: "E10", nome: "Climatização, instalações e automação", peso: 3, niveis: {
+          "2.1.1": "Elétrica sumária, mínimo de pontos.",
+          "2.1.2": "Elétrica sumária, mínimo de pontos.",
+          "2.1.3": "Distribuição básica; sem ar central, com local para aparelho individual.",
+          "2.1.4": "Usualmente ar-condicionado central; cabos geralmente por piso elevado.",
+          "2.1.5": "Sistema elétrico flexível; ar central com VAV; automação predial (BMS); certificação ambiental.",
+          "2.1.6": "Ar central com termoacumulação de gelo; BMS; gerador para áreas comuns e privativas; certificações." } }
+      ],
+      referencias: [
+        "Os índices do IUP são números puros (proxy/códigos ajustados) para o Método Comparativo; é VEDADO seu uso no Método Evolutivo (item 3.3.4).",
+        "Evitar misturar Apartamentos e Escritórios na mesma amostra (item 3.1.5).",
+        "Luxo: faixa aberta (o estudo publica mínimo 9,935 e médio 10,376, sem máximo)."
+      ]
+    }
+  }
+};
+
+/* Exporta para testes em Node (ignorado no navegador) */
+if (typeof module !== "undefined") module.exports = KB;
+
+</script>
+<script>
+/* =====================================================================
+   MOTOR — prompts, chamadas aos modelos, leitura do JSON, pontuação
+   ===================================================================== */
+const Engine = (() => {
+  const CONF_W = { alta: 1.0, media: 0.7, baixa: 0.4 };
+  const AVISO = KB.aviso;
+
+  /* ---------------- utilidades ---------------- */
+  const norm = (s) => (s ?? "").toString().normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const fmt = (x, d = 3) => (x == null || !isFinite(x)) ? "—" : Number(x).toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const pct = (x) => (x == null || !isFinite(x)) ? "—" : Math.round(x * 100) + "%";
+
+  function grupoKey(s) {
+    if (/[|<>]/.test(String(s ?? ""))) return null; // modelo repetiu o modelo de resposta
+    const n = norm(s).replace(/[^a-z]/g, "");
+    if (!n) return null;
+    const map = [
+      ["barraco", "BARRACO"], ["casa", "CASA"], ["sobrado", "CASA"], ["residencia", "CASA"],
+      ["galpao", "GALPAO"], ["cobertura", "COBERTURA"], ["telheiro", "COBERTURA"],
+      ["apartamento", "APARTAMENTO"], ["escritorio", "ESCRITORIO"], ["conjunto", "ESCRITORIO"],
+      ["sala", "ESCRITORIO"], ["outro", "OUTRO"], ["fora", "OUTRO"]
+    ];
+    for (const [k, v] of map) if (n === k || n.startsWith(k)) return v;
+    return null;
+  }
+
+  function padrao(g, cod) { return g.padroes.find((p) => p.cod === cod) || null; }
+  function rotulo(g, cod) { const p = padrao(g, cod); return p ? `${p.cod} — ${p.nome}` : "—"; }
+
+  function normPadrao(g, v) {
+    if (v == null) return null;
+    if (typeof v === "object") v = v.codigo || v.cod || v.padrao || v.nivel || "";
+    const s = v.toString().trim().replace(/,/g, ".");
+    const cods = g.padroes.map((p) => p.cod);
+    const m = s.match(/\d+(?:\.\d+)+/);
+    if (m && cods.includes(m[0])) return m[0];
+    const n = norm(s);
+    if (!n || n === "null" || n === "none" || n.includes("nao observ") || n.includes("indetermin") || n.includes("nao avali")) return null;
+    for (const p of g.padroes) if (n.includes(norm(p.nome))) return p.cod;
+    return null;
+  }
+
+  function normConf(v) {
+    const n = norm(v);
+    if (!n) return "media";
+    if (n.startsWith("alt") || n.startsWith("high")) return "alta";
+    if (n.startsWith("baix") || n.startsWith("low")) return "baixa";
+    const x = parseFloat(n.replace(",", "."));
+    if (isFinite(x)) { const y = x > 1 ? x / 100 : x; return y >= 0.75 ? "alta" : y < 0.45 ? "baixa" : "media"; }
+    return "media";
+  }
+
+  function normElevador(v) {
+    if (v === true) return "sim";
+    if (v === false) return "nao";
+    const n = norm(v);
+    if (["sim", "s", "yes", "com", "com elevador"].includes(n)) return "sim";
+    if (["nao", "n", "no", "sem", "sem elevador"].includes(n)) return "nao";
+    return null;
+  }
+
+  function normId(id) {
+    const s = (id ?? "").toString().trim().toUpperCase().replace(/^\[|\]$/g, "");
+    const m = s.match(/^([A-Z])0*(\d+)/);
+    return m ? m[1] + m[2] : s;
+  }
+
+  /* ---------------- leitura tolerante de JSON ---------------- */
+  function parseJsonLoose(text) {
+    if (text == null || text === "") throw new Error("Resposta vazia do modelo.");
+    let t = String(text);
+    t = t.replace(/<think>[\s\S]*?<\/think>/gi, "");
+    if (/<\/think>/i.test(t)) t = t.split(/<\/think>/i).pop();
+    const fence = t.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    if (fence && fence[1].includes("{")) t = fence[1];
+    const ini = t.indexOf("{"), fim = t.lastIndexOf("}");
+    if (ini < 0 || fim <= ini) throw new Error("Nenhum objeto JSON encontrado na resposta do modelo.");
+    const core = t.slice(ini, fim + 1);
+    const a1 = core.replace(/[“”„]/g, '"').replace(/[‘’]/g, "'");
+    const a2 = a1.replace(/,\s*([}\]])/g, "$1");
+    const a3 = a2.replace(/^\s*\/\/[^\n]*$/gm, "").replace(/\bNone\b/g, "null").replace(/\bTrue\b/g, "true").replace(/\bFalse\b/g, "false");
+    for (const c of [core, a1, a2, a3]) { try { return JSON.parse(c); } catch (_) { /* tenta a próxima */ } }
+    throw new Error("O modelo respondeu, mas o JSON veio malformado.");
+  }
+
+  /* ---------------- prompts ---------------- */
+  const SYS = [
+    "Você é um engenheiro de avaliações especialista no enquadramento do padrão construtivo de edificações segundo os estudos do IBAPE/SP \"Valores de Edificações de Imóveis Urbanos – VEIU 2019\" (Barraco, Casa, Galpão, Cobertura) e \"Índice de Unidades Padronizadas – IUP 2019\" (Apartamento, Escritório).",
+    "Este é um exercício DIDÁTICO.",
+    "Regras obrigatórias:",
+    "1. O enquadramento considera o CONJUNTO das especificações: arquitetura, distribuição interna, qualidade dos materiais e da execução. Nenhum atributo isolado decide.",
+    "2. Padrão construtivo NÃO é estado de conservação. Sujeira, pintura gasta, fissuras ou abandono não rebaixam o padrão; registre-os apenas no estado de conservação.",
+    "3. Em construções antigas, considere as características originais da época da construção.",
+    "4. Use apenas o que é visível nas fotos ou declarado no texto e nos dados. Se um atributo não puder ser avaliado, use null. Não invente.",
+    "5. Responda SOMENTE com um objeto JSON válido, sem texto antes ou depois e sem comentários."
+  ].join("\n");
+
+  function inputBlock(input, imagensEnviadas) {
+    const d = input.dados || {};
+    const L = [];
+    const add = (rot, v, suf = "") => { if (v !== undefined && v !== null && String(v).trim() !== "") L.push(`- ${rot}: ${v}${suf}`); };
+    add("Número de pavimentos", d.pavimentos);
+    add("Elevador", d.elevador === "sim" ? "sim" : d.elevador === "nao" ? "não" : "");
+    add("Área construída ou privativa", d.areaConstruida, " m²");
+    add("Área do terreno", d.areaTerreno, " m²");
+    add("Dormitórios", d.dormitorios);
+    add("Suítes", d.suites);
+    add("Vagas de garagem", d.vagas);
+    add("Idade real", d.idadeReal, " anos");
+    add("Localização", d.local);
+    add("Padrão predominante no entorno", d.entorno);
+    const out = [];
+    out.push("DADOS INFORMADOS PELO USUÁRIO:");
+    out.push(L.length ? L.join("\n") : "- (nenhum)");
+    out.push("");
+    out.push("DESCRIÇÃO TEXTUAL:");
+    out.push(input.texto && input.texto.trim() ? `"""\n${input.texto.trim()}\n"""` : "(nenhuma)");
+    out.push("");
+    if (imagensEnviadas && imagensEnviadas.length) {
+      out.push(`FOTOS: ${imagensEnviadas.length} imagem(ns) anexada(s), nesta ordem:`);
+      imagensEnviadas.forEach((im) => out.push(`- ${im.label}`));
+    } else if (input.fotos && input.fotos.length) {
+      out.push("FOTOS: não enviadas (o modelo configurado não aceita imagens). Analise só o texto e os dados.");
+    } else {
+      out.push("FOTOS: nenhuma.");
+    }
+    return out.join("\n");
+  }
+
+  function promptTipologia(ib) {
+    const g = KB.grupos;
+    return [
+      "TAREFA: identificar a TIPOLOGIA da edificação principal descrita abaixo.",
+      "Opções:",
+      ...Object.entries(g).map(([k, v]) => `- ${k}: ${v.definicao} (${v.estudo} 2019, ${v.secao})`),
+      "- OUTRO: loja, hotel, hospital, escola, terreno sem edificação ou outra tipologia fora dos estudos.",
+      "",
+      ib,
+      "",
+      "Responda neste formato JSON:",
+      '{"grupo": "<BARRACO|CASA|GALPAO|COBERTURA|APARTAMENTO|ESCRITORIO|OUTRO>", "confianca": "<alta|media|baixa>", "justificativa": "frase curta", "multiplas_edificacoes": false}'
+    ].join("\n");
+  }
+
+  function matriz(g) {
+    const L = [];
+    for (const a of g.atributos) {
+      L.push(`[${a.id}] ${a.nome}`);
+      for (const p of g.padroes) L.push(`   ${p.cod} ${p.nome}: ${a.niveis[p.cod] ?? "(não especificado no estudo)"}`);
+    }
+    return L.join("\n");
+  }
+
+  function promptExtracao(gKey, ib) {
+    const g = KB.grupos[gKey];
+    const iup = !!g.variantesElevador;
+    const ids = g.atributos.map((a) => a.id);
+    const exAttrs = g.atributos.slice(0, 2).map((a) =>
+      `    {"id": "${a.id}", "nivel": "<código do padrão ou null>", "evidencia": "<Foto n: ... | Texto: ... | Dados: ...>", "confianca": "<alta|media|baixa>"}`).join(",\n");
+    return [
+      `TAREFA: enquadrar o padrão construtivo de: ${g.nome.toUpperCase()} — estudo ${g.estudo} 2019, ${g.secao}.`,
+      "",
+      "PADRÕES POSSÍVEIS (código — nome):",
+      ...g.padroes.map((p) => `${p.cod} — ${p.nome}`),
+      "",
+      "MATRIZ DE ATRIBUTOS (descritores do estudo para cada padrão):",
+      matriz(g),
+      "",
+      "REFERÊNCIAS DO ESTUDO:",
+      ...g.referencias.map((r) => "- " + r),
+      "",
+      ib,
+      "",
+      "INSTRUÇÕES:",
+      `- Avalie TODOS os atributos (${ids.join(", ")}). Para cada um, escolha o código do padrão cujo descritor melhor corresponde ao que se observa; use null se não for observável.`,
+      "- Em \"evidencia\", cite a fonte: \"Foto 2: ...\" ou \"Texto: ...\" ou \"Dados: ...\".",
+      "- \"confianca\": \"alta\" (visto com clareza ou declarado), \"media\" (inferência razoável) ou \"baixa\" (indício fraco).",
+      iup ? "- Informe se o edifício tem elevador: \"sim\", \"nao\" ou null." : null,
+      "- Estime o estado de conservação aparente pela letra do Quadro 1 (A a I), SEM deixar que ele influencie o padrão:",
+      "  " + KB.ec.map((e) => `${e.ref} ${e.nome}`).join("; "),
+      "- Dê também o seu juízo global do padrão, considerando o conjunto.",
+      "",
+      "FORMATO DA RESPOSTA (somente JSON):",
+      "{",
+      '  "atributos": [',
+      exAttrs + ",",
+      `    ... uma entrada para cada atributo: ${ids.join(", ")}`,
+      "  ],",
+      iup ? '  "elevador": "<sim|nao|null>",' : null,
+      '  "estado_conservacao": {"ref": "<letra de A a I>", "justificativa": "..."},',
+      '  "classificacao_global": {"padrao": "<código do padrão>", "justificativa": "..."},',
+      '  "observacoes": "limitações da análise e o que faltou observar"',
+      "}"
+    ].filter((x) => x !== null).join("\n");
+  }
+
+  function promptAuditor(gKey, ib, rec) {
+    const g = KB.grupos[gKey];
+    const res = rec.resultado;
+    const cods = g.padroes.map((p) => p.cod);
+    const k = cods.indexOf(res.padrao);
+    const vizinhos = [k - 1, k, k + 1].filter((i) => i >= 0 && i < cods.length).map((i) => g.padroes[i]);
+    const attrLines = g.atributos.map((a) => {
+      const e = res.atributos[a.id];
+      return e && e.nivel ? `- [${a.id}] ${a.nome} → ${rotulo(g, e.nivel)} (${e.confianca}): ${e.evidencia || "sem evidência citada"}`
+        : `- [${a.id}] ${a.nome} → não observado`;
+    });
+    const desc = vizinhos.map((p) => `[${p.cod} ${p.nome}]\n` + g.atributos.map((a) => `   ${a.id}: ${a.niveis[p.cod] ?? "(não especificado)"}`).join("\n"));
+    return [
+      "TAREFA: você é o AUDITOR. Outro passo da análise enquadrou a edificação abaixo. Seu papel é tentar REFUTAR esse enquadramento:",
+      "verifique se as evidências sustentam melhor o padrão imediatamente inferior ou superior, aponte contradições e diga qual informação adicional decidiria a dúvida.",
+      "",
+      `Tipologia: ${g.nome} (${g.estudo} 2019, ${g.secao})`,
+      `Enquadramento proposto (votação ponderada dos atributos): ${rotulo(g, res.padrao)}`,
+      `Juízo global do avaliador: ${res.global ? rotulo(g, res.global) : "não informado"}`,
+      "",
+      "ATRIBUTOS E EVIDÊNCIAS APONTADOS:",
+      ...attrLines,
+      "",
+      "DESCRITORES DOS PADRÕES EM DISPUTA:",
+      ...desc,
+      "",
+      ib,
+      "",
+      "Atenção especial a: (a) confusão entre padrão e estado de conservação; (b) um atributo isolado puxando a classificação; (c) evidência inventada ou não observável nas fotos/texto.",
+      "",
+      "Responda somente em JSON:",
+      '{"veredito": "<mantem|subir|descer>", "padrao_sugerido": "<código do padrão que você considera correto>", "argumentos": ["..."], "conflitos": ["..."], "risco_confusao_conservacao": false, "informacao_decisiva": "..."}'
+    ].join("\n");
+  }
+
+  /* ---------------- pontuação ---------------- */
+  function normalizeAtributos(g, ext) {
+    const out = {};
+    let arr = ext && ext.atributos;
+    if (arr && !Array.isArray(arr) && typeof arr === "object") {
+      arr = Object.entries(arr).map(([id, v]) => (typeof v === "object" && v !== null) ? { id, ...v } : { id, nivel: v });
+    }
+    if (!Array.isArray(arr)) arr = [];
+    const validos = new Set(g.atributos.map((a) => a.id));
+    for (const it of arr) {
+      if (!it) continue;
+      const id = normId(it.id ?? it.atributo ?? it.codigo);
+      if (!validos.has(id)) continue;
+      out[id] = {
+        nivel: normPadrao(g, it.nivel ?? it.padrao ?? it.level),
+        evidencia: (it.evidencia ?? it.evidence ?? "").toString().slice(0, 400),
+        confianca: normConf(it.confianca ?? it.confidence)
+      };
+    }
+    return out;
+  }
+
+  function faixas(g, p, variante) {
+    if (p.pc) return [{ variante: p.elevadorFixo || null, ...p.pc }];
+    if (p.variantes) {
+      if (variante && p.variantes[variante]) return [{ variante, ...p.variantes[variante] }];
+      return Object.entries(p.variantes).map(([v, r]) => ({ variante: v, ...r }));
+    }
+    return [];
+  }
+
+  function pcSugerido(r, pos) {
+    if (r.max != null) return { valor: r.min + pos * (r.max - r.min), aberta: false, soMinimo: false };
+    if (r.med != null) return { valor: pos >= 0.5 ? r.med : r.min + (pos / 0.5) * (r.med - r.min), aberta: true, soMinimo: false };
+    return { valor: r.min, aberta: true, soMinimo: true };
+  }
+  const CF_TXT = { alta: "alta", media: "média", baixa: "baixa" };
+  const prefixoPc = (sug) => sug.soMinimo ? "≥ " : "≈ ";
+
+  function calcFoc(p, ie, ecRef) {
+    const ec = KB.ec.find((e) => e.ref === ecRef);
+    if (!ec || ie == null || !(ie >= 0) || !p || !p.ir) return null;
+    const x = Math.min(ie / p.ir, 1);
+    const K = (1 - ec.dep) * (1 - (x + x * x) / 2);
+    return { ie, ir: p.ir, r: p.r, ec: ec.ref, ecNome: ec.nome, dep: ec.dep, x, K, foc: p.r + K * (1 - p.r) };
+  }
+
+  function computeResult(gKey, ext, dados = {}) {
+    const g = KB.grupos[gKey];
+    const cods = g.padroes.map((p) => p.cod);
+    const atributos = normalizeAtributos(g, ext);
+    let pesoTotal = 0, pesoObs = 0, wsum = 0, wk = 0;
+    const obs = [];
+    for (const a of g.atributos) {
+      pesoTotal += a.peso;
+      const e = atributos[a.id];
+      if (e && e.nivel) {
+        const k = cods.indexOf(e.nivel);
+        const w = a.peso * CONF_W[e.confianca];
+        obs.push({ id: a.id, k, w });
+        pesoObs += a.peso; wsum += w; wk += w * k;
+      }
+    }
+    const alertas = [];
+    const global = normPadrao(g, ext && ext.classificacao_global && (ext.classificacao_global.padrao ?? ext.classificacao_global));
+    const globalJust = ext && ext.classificacao_global && ext.classificacao_global.justificativa || "";
+    const ecModelo = ext && ext.estado_conservacao ? (ext.estado_conservacao.ref || ext.estado_conservacao).toString().trim().toUpperCase().charAt(0) : null;
+    const base = { grupo: gKey, atributos, global, globalJust, observacoes: (ext && ext.observacoes) || "",
+      ecModelo: KB.ec.some((e) => e.ref === ecModelo) ? ecModelo : null,
+      ecJust: ext && ext.estado_conservacao && ext.estado_conservacao.justificativa || "" };
+
+    if (!obs.length) {
+      return { ...base, indeterminado: true, confianca: "baixa", cobertura: 0, dist: cods.map(() => 0),
+        alertas: ["Nenhum atributo pôde ser avaliado com as informações fornecidas."] };
+    }
+
+    // mediana ponderada (empate exato resolvido pela média)
+    const ord = [...obs].sort((a, b) => a.k - b.k);
+    const mean = wk / wsum;
+    let cum = 0, kMed = ord[ord.length - 1].k;
+    for (let i = 0; i < ord.length; i++) {
+      cum += ord[i].w;
+      if (cum >= wsum / 2 - 1e-9) {
+        kMed = ord[i].k;
+        if (Math.abs(cum - wsum / 2) < 1e-9 && i + 1 < ord.length && ord[i + 1].k !== kMed) kMed = Math.round(mean);
+        break;
+      }
+    }
+    const dist = cods.map((_, i) => obs.filter((o) => o.k === i).reduce((s, o) => s + o.w, 0) / wsum);
+    const shareK = dist[kMed];
+    const shareAdj = dist[kMed] + (dist[kMed - 1] || 0) + (dist[kMed + 1] || 0);
+    const cobertura = pesoObs / pesoTotal;
+    const kGlob = global ? cods.indexOf(global) : null;
+    const p = g.padroes[kMed];
+
+    // variante (elevador)
+    let variante = null, origemVariante = null;
+    if (g.variantesElevador) {
+      if (p.elevadorFixo) { variante = p.elevadorFixo; origemVariante = "definição do padrão"; }
+      else if (dados.elevador === "sim" || dados.elevador === "nao") { variante = dados.elevador; origemVariante = "informado pelo usuário"; }
+      else { const v = normElevador(ext && ext.elevador); if (v) { variante = v; origemVariante = "indicado pelo modelo"; } }
+    }
+
+    const pos = clamp(0.5 + (mean - kMed), 0, 1);
+    const posRot = pos < 0.34 ? "terço inferior da faixa" : pos > 0.66 ? "terço superior da faixa" : "centro da faixa";
+    const fx = faixas(g, p, variante).map((r) => ({ ...r, sugerido: pcSugerido(r, pos) }));
+
+    // confiança
+    let confianca = "media";
+    if (cobertura >= 0.6 && shareK >= 0.5 && shareAdj >= 0.85 && (kGlob == null || kGlob === kMed)) confianca = "alta";
+    if (cobertura < 0.35 || shareAdj < 0.6 || obs.length < 3 || (kGlob != null && Math.abs(kGlob - kMed) >= 2)) confianca = "baixa";
+
+    // alertas
+    if (g.estudo === "IUP") alertas.push("Índice do IUP: número puro para o Método Comparativo (proxy ou código ajustado). É vedado o seu uso no Método Evolutivo (IUP, item 3.3.4).");
+    if (fx.some((r) => r.max == null)) alertas.push(`Faixa aberta: o estudo publica apenas ${p.pc && p.pc.med != null ? "o mínimo e o médio" : "o mínimo"} para ${p.cod} — ${p.nome}.`);
+    if (p.variantes && !variante) alertas.push("Não foi possível determinar se há elevador; são mostradas as duas variantes. Informe o elevador nos dados complementares.");
+    if (p.nota) alertas.push(p.nota);
+    if (cobertura < 0.5) alertas.push(`Só ${pct(cobertura)} do peso dos atributos pôde ser avaliado: resultado frágil. Fotos internas ou uma descrição mais completa ajudariam.`);
+    if (kGlob != null && kGlob !== kMed) alertas.push(`O juízo global do modelo (${rotulo(g, global)}) difere da votação por atributos (${rotulo(g, p.cod)}).`);
+    const kMin = ord[0].k, kMax = ord[ord.length - 1].k;
+    if (kMax - kMin >= 3) alertas.push(`Os atributos apontam padrões muito distantes (de ${rotulo(g, cods[kMin])} a ${rotulo(g, cods[kMax])}). Verifique reforma parcial ou edificações de padrões distintos no mesmo imóvel (VEIU, item 3.6.4).`);
+    if (base.ecModelo && "FGHI".includes(base.ecModelo)) alertas.push(`Estado de conservação aparente ruim (${base.ecModelo}). Confira se o padrão não foi rebaixado por causa da conservação.`);
+
+    // Foc (se houver idade aparente)
+    const ecUsado = dados.estadoConservacao || base.ecModelo;
+    const ecOrigem = dados.estadoConservacao ? "informado pelo usuário" : (base.ecModelo ? "indicado pelo modelo" : null);
+    const ie = dados.idadeAparente !== "" && dados.idadeAparente != null ? Number(dados.idadeAparente) : null;
+    const foc = ie != null && isFinite(ie) ? calcFoc(p, ie, ecUsado) : null;
+    if (foc) foc.ecOrigem = ecOrigem;
+    if (ie != null && dados.idadeReal !== "" && dados.idadeReal != null && ie > Number(dados.idadeReal)) alertas.push("A idade aparente (Ie) não pode superar a idade real (VEIU 3.2.7 / IUP 3.2.6).");
+
+    return { ...base, indeterminado: false, padrao: p.cod, padraoNome: p.nome, k: kMed, media: mean, pos, posRot,
+      variante, origemVariante, faixas: fx, dist, shareK, shareAdj, cobertura, nObs: obs.length, nAttr: g.atributos.length,
+      confianca, alertas, foc };
+  }
+
+  /* ---------------- provedores ---------------- */
+  const PROVEDORES = {
+    manual:     { nome: "Manual — copiar e colar (ChatGPT, Gemini, Claude…)", tipo: "manual", base: "", chave: false, json: false, temp: "", maxTokens: 0, dica: "Opcional: anote o chat e o modelo usados (ex.: ChatGPT Plus, Gemini) para aparecer no relatório." },
+    claude_conta: { nome: "Claude — sua conta claude.ai", tipo: "claude_conta", base: "", chave: false, json: false, temp: "", maxTokens: 0, dica: "Vazio = automático. Também aceita: rápido, complexo ou um modelo específico (ex.: claude-sonnet-5-5)." },
+    openai:     { nome: "OpenAI",                         tipo: "openai",        base: "https://api.openai.com/v1",                         chave: true,  json: true,  temp: "",    maxTokens: 8000, dica: "Modelo com visão, conforme a sua conta. Use 'Listar modelos'." },
+    anthropic:  { nome: "Anthropic (Claude)",             tipo: "anthropic",     base: "https://api.anthropic.com/v1",                      chave: true,  json: false, temp: "",    maxTokens: 4096, dica: "ex.: claude-sonnet-5-5, claude-haiku-5-5" },
+    gemini:     { nome: "Google Gemini",                  tipo: "gemini",        base: "https://generativelanguage.googleapis.com/v1beta",  chave: true,  json: true,  temp: "",    maxTokens: 8192, dica: "Use 'Listar modelos' para ver os disponíveis na sua chave." },
+    openrouter: { nome: "OpenRouter (vários modelos)",    tipo: "openai_compat", base: "https://openrouter.ai/api/v1",                      chave: true,  json: false, temp: "",    maxTokens: 4096, dica: "Formato fornecedor/modelo. Use 'Listar modelos'." },
+    ollama:     { nome: "Ollama (local)",                 tipo: "ollama",        base: "http://localhost:11434",                            chave: false, json: true,  temp: "0.2", maxTokens: 4096, dica: "Modelo com visão já baixado (ex.: gemma3, qwen2.5vl, llama3.2-vision)." },
+    lmstudio:   { nome: "LM Studio (local)",              tipo: "openai_compat", base: "http://localhost:1234/v1",                          chave: false, json: false, temp: "0.2", maxTokens: 4096, dica: "Nome do modelo carregado no LM Studio. Use 'Listar modelos'." },
+    custom:     { nome: "Outro compatível com OpenAI",    tipo: "openai_compat", base: "",                                                  chave: false, json: false, temp: "",    maxTokens: 4096, dica: "vLLM, llama.cpp server, Groq, DeepSeek, servidor da instituição etc." },
+    // modelos de decisão (respostas tipadas com probabilidades)
+    jev:        { nome: "Jev — TypeSafe (modelo de decisão)", tipo: "decisao", api: "systemone", imgFmt: "assets", cabecalhoImagens: true, base: "https://api.typesafe.ai/v1", chave: true, json: false, temp: "", maxTokens: 0, modeloPadrao: "jev-latest",
+                  dica: "jev-latest (ou jev-1.14.0). A chave é criada em console.typesafe.ai, na conta de quem usa." },
+    clef:       { nome: "Clef — Cloudflare Workers AI (modelo de decisão)", tipo: "decisao", api: "cloudflare", imgFmt: "images", base: "https://api.cloudflare.com/client/v4/accounts/{conta}/ai/run/@cf/cloudflare", chave: true, json: false, temp: "", maxTokens: 0, modeloPadrao: "clef",
+                  dica: "clef (mais preciso) ou clef-flash (mais rápido). Use um token da Cloudflare com permissão de Workers AI." },
+    systemone:  { nome: "Outro modelo de decisão (API System One)", tipo: "decisao", api: "systemone", imgFmt: "assets", cabecalhoImagens: false, base: "http://localhost:30000/v1", chave: false, json: false, temp: "", maxTokens: 0, modeloPadrao: "",
+                  dica: "Servidor compatível com a API do Jev, ex.: Clef aberto servido pelo SGLang (http://localhost:30000/v1). Fotos no formato \"assets\" do Jev." }
+  };
+
+  const ctx = { sample: null, manual: null };   // preenchidos pela interface
+  const SEM_REDE = new Set(["manual", "claude_conta"]);
+
+  function b64ToBlob(b64, mime) {
+    const bin = atob(b64), u8 = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    return new Blob([u8], { type: mime || "image/jpeg" });
+  }
+  function erroAbort() { try { return new DOMException("Cancelado", "AbortError"); } catch (_) { const e = new Error("Cancelado"); e.name = "AbortError"; return e; } }
+  ctx.erroAbort = erroAbort;
+
+  class ErroModelo extends Error {
+    constructor(msg, detalhe) { super(msg); this.detalhe = detalhe || ""; }
+  }
+
+  function baseUrl(perfil) { return (perfil.base || "").trim().replace(/\/+$/, ""); }
+
+  async function doFetch(url, init, perfil) {
+    let resp;
+    try { resp = await fetch(url, init); }
+    catch (e) {
+      if (e.name === "AbortError") throw e;
+      const local = /localhost|127\.0\.0\.1|0\.0\.0\.0|192\.168\.|10\./.test(url);
+      throw new ErroModelo(local
+        ? "Não foi possível conectar ao servidor local. Confira se ele está rodando, se a URL está certa e se o CORS está liberado (veja \"Como usar modelos locais\")."
+        : "Não foi possível conectar ao provedor (rede, URL ou bloqueio de CORS).", String(e && e.message || e));
+    }
+    const raw = await resp.text();
+    if (!resp.ok) {
+      let msg = raw;
+      try {
+        const j = JSON.parse(raw);
+        const errs = Array.isArray(j.errors) && j.errors[0] && j.errors[0].message;          // Cloudflare
+        const det = j.detail ? (typeof j.detail === "string" ? j.detail : JSON.stringify(j.detail)) : "";   // TypeSafe
+        msg = (j.error && (j.error.message || j.error)) || j.message || errs || det || raw;
+      } catch (_) {}
+      const dicas = { 401: " Verifique a chave de API.", 403: " Acesso negado: chave, permissão ou CORS.", 404: " Verifique a URL e o nome do modelo.", 429: " Limite de uso ou de créditos atingido." };
+      throw new ErroModelo(`Erro HTTP ${resp.status}.${dicas[resp.status] || ""}`, String(msg).slice(0, 800));
+    }
+    try { return JSON.parse(raw); } catch (_) { throw new ErroModelo("Resposta do servidor não é JSON.", raw.slice(0, 800)); }
+  }
+
+  async function callModel(perfil, req, signal) {
+    const tipo = perfil.tipo;
+    const imgs = perfil.visao ? (req.images || []) : [];
+
+    if (tipo === "manual") {
+      if (!ctx.manual) throw new ErroModelo("Modo manual indisponível nesta página.");
+      const t0 = performance.now();
+      const text = await ctx.manual({ etapa: req.etapa || "", prompt: req.system + "\n\n" + req.text, legendas: imgs.map((i) => i.label) }, signal);
+      return { text, ms: performance.now() - t0, tokens: null, fim: "stop" };
+    }
+
+    if (tipo === "claude_conta") {
+      const s = ctx.sample;
+      if (!s) throw new ErroModelo("O Claude da sua conta só funciona quando esta página é aberta dentro do Claude (pelo link do artefato no claude.ai).");
+      const opts = { signal };
+      const m = norm(perfil.modelo);
+      if (m.startsWith("claude-")) { opts.model = perfil.modelo.trim(); opts.modelTier = "default"; }
+      else opts.modelTier = m.startsWith("rap") ? "quick" : m.startsWith("comp") ? "complex" : "default";
+      if (imgs.length) {
+        let aceita = false;
+        try { const lim = await s.limits(); aceita = !!(lim && lim.images); } catch (_) {}
+        if (!aceita) throw new ErroModelo("Nesta conta ou visualização o Claude não está recebendo imagens. Desmarque \"O modelo aceita imagens\" no perfil para usar só o texto.");
+        opts.images = imgs.map((i) => b64ToBlob(i.b64, i.mime));
+      }
+      const t0 = performance.now();
+      let r;
+      try { r = await s(req.system + "\n\n" + req.text, opts); }
+      catch (e) {
+        if ((signal && signal.aborted) || (e && e.name === "AbortError")) throw erroAbort();
+        const code = e && e.code;
+        const msg = code === "not_granted" ? "Permissão para usar o Claude não concedida. Clique em Classificar de novo e autorize o uso."
+          : code === "rate_limited" ? "Limite de uso da sua conta Claude atingido no momento. Aguarde e tente mais tarde."
+          : "Falha ao chamar o Claude: " + ((e && e.message) || code || e);
+        throw new ErroModelo(msg, e && e.text ? String(e.text).slice(0, 800) : "");
+      }
+      return { text: (r && r.text) || "", ms: performance.now() - t0, tokens: null, fim: r && r.truncated ? "truncado" : "stop", modelo: r && r.modelApplied };
+    }
+
+    if (tipo === "decisao") throw new ErroModelo("Modelos de decisão não geram texto: use DEC.executarEtapa.");
+    const base = baseUrl(perfil);
+    if (!base) throw new ErroModelo("Informe a URL base do perfil.");
+    if (!perfil.modelo) throw new ErroModelo("Informe o nome do modelo no perfil.");
+    const temp = (perfil.temperatura === "" || perfil.temperatura == null) ? undefined : Number(String(perfil.temperatura).replace(",", "."));
+    const maxTok = Number(perfil.maxTokens) || 4096;
+    const headers = { "Content-Type": "application/json" };
+    let url, body;
+
+    if (tipo === "openai" || tipo === "openai_compat") {
+      url = base + "/chat/completions";
+      if (perfil.chave) headers.Authorization = "Bearer " + perfil.chave;
+      if (perfil.provedor === "openrouter") headers["X-Title"] = "Classificador didatico de padrao construtivo";
+      let content = req.text;
+      if (imgs.length) {
+        content = [{ type: "text", text: req.text }];
+        for (const im of imgs) {
+          content.push({ type: "text", text: im.label });
+          content.push({ type: "image_url", image_url: { url: `data:${im.mime};base64,${im.b64}` } });
+        }
+      }
+      body = { model: perfil.modelo, messages: [{ role: "system", content: req.system }, { role: "user", content }] };
+      if (tipo === "openai") body.max_completion_tokens = maxTok; else body.max_tokens = maxTok;
+      if (temp !== undefined) body.temperature = temp;
+      if (perfil.forcarJson) body.response_format = { type: "json_object" };
+    } else if (tipo === "anthropic") {
+      url = base + "/messages";
+      if (perfil.chave) headers["x-api-key"] = perfil.chave;
+      headers["anthropic-version"] = "2023-06-01";
+      headers["anthropic-dangerous-direct-browser-access"] = "true";
+      const content = [];
+      for (const im of imgs) {
+        content.push({ type: "text", text: im.label });
+        content.push({ type: "image", source: { type: "base64", media_type: im.mime, data: im.b64 } });
+      }
+      content.push({ type: "text", text: req.text });
+      body = { model: perfil.modelo, max_tokens: maxTok, system: req.system, messages: [{ role: "user", content }] };
+      if (temp !== undefined) body.temperature = temp;
+    } else if (tipo === "gemini") {
+      const modelo = perfil.modelo.replace(/^models\//, "");
+      url = `${base}/models/${encodeURIComponent(modelo)}:generateContent`;
+      if (perfil.chave) headers["x-goog-api-key"] = perfil.chave;
+      const parts = [{ text: req.text }];
+      for (const im of imgs) { parts.push({ text: im.label }); parts.push({ inline_data: { mime_type: im.mime, data: im.b64 } }); }
+      body = { systemInstruction: { parts: [{ text: req.system }] }, contents: [{ role: "user", parts }], generationConfig: { maxOutputTokens: maxTok } };
+      if (temp !== undefined) body.generationConfig.temperature = temp;
+      if (perfil.forcarJson) body.generationConfig.responseMimeType = "application/json";
+    } else if (tipo === "ollama") {
+      url = base + "/api/chat";
+      const msg = { role: "user", content: req.text };
+      if (imgs.length) msg.images = imgs.map((i) => i.b64);
+      body = { model: perfil.modelo, stream: false, messages: [{ role: "system", content: req.system }, msg],
+        options: { num_ctx: Number(perfil.numCtx) || 16384, num_predict: maxTok } };
+      if (temp !== undefined) body.options.temperature = temp;
+      if (perfil.forcarJson) body.format = "json";
+    } else {
+      throw new ErroModelo("Tipo de provedor desconhecido: " + tipo);
+    }
+
+    const t0 = performance.now();
+    const data = await doFetch(url, { method: "POST", headers, body: JSON.stringify(body), signal }, perfil);
+    const ms = performance.now() - t0;
+
+    let text = "", tokens = null, fim = null;
+    if (tipo === "openai" || tipo === "openai_compat") {
+      const c = data.choices && data.choices[0];
+      const m = c && c.message;
+      text = m ? (Array.isArray(m.content) ? m.content.map((x) => x.text || "").join("") : (m.content || "")) : "";
+      fim = c && c.finish_reason;
+      if (data.usage) tokens = { entrada: data.usage.prompt_tokens, saida: data.usage.completion_tokens };
+    } else if (tipo === "anthropic") {
+      text = (data.content || []).filter((b) => b.type === "text").map((b) => b.text).join("");
+      fim = data.stop_reason;
+      if (data.usage) tokens = { entrada: data.usage.input_tokens, saida: data.usage.output_tokens };
+    } else if (tipo === "gemini") {
+      const c = data.candidates && data.candidates[0];
+      text = c && c.content && c.content.parts ? c.content.parts.filter((p) => p.text && !p.thought).map((p) => p.text).join("") : "";
+      fim = c && c.finishReason;
+      if (!c && data.promptFeedback) throw new ErroModelo("O Gemini bloqueou a solicitação.", JSON.stringify(data.promptFeedback));
+      if (data.usageMetadata) tokens = { entrada: data.usageMetadata.promptTokenCount, saida: data.usageMetadata.candidatesTokenCount };
+    } else if (tipo === "ollama") {
+      text = data.message && data.message.content || "";
+      fim = data.done_reason;
+      tokens = { entrada: data.prompt_eval_count, saida: data.eval_count };
+    }
+    if (!text && /length|max_tokens|MAX_TOKENS/i.test(String(fim))) {
+      throw new ErroModelo("O modelo esgotou o limite de tokens antes de responder. Aumente \"Máx. tokens\" no perfil.");
+    }
+    return { text, ms, tokens, fim };
+  }
+
+  async function listModels(perfil, signal) {
+    if (perfil.tipo === "decisao") return DEC.listar(perfil, signal);
+    if (perfil.tipo === "claude_conta") return ["automático", "rápido", "complexo", "claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"];
+    if (perfil.tipo === "manual") return [];
+    const base = baseUrl(perfil);
+    if (!base) throw new ErroModelo("Informe a URL base.");
+    const h = {};
+    let url;
+    if (perfil.tipo === "ollama") url = base + "/api/tags";
+    else if (perfil.tipo === "gemini") { url = base + "/models?pageSize=200"; if (perfil.chave) h["x-goog-api-key"] = perfil.chave; }
+    else if (perfil.tipo === "anthropic") { url = base + "/models?limit=100"; if (perfil.chave) h["x-api-key"] = perfil.chave; h["anthropic-version"] = "2023-06-01"; h["anthropic-dangerous-direct-browser-access"] = "true"; }
+    else { url = base + "/models"; if (perfil.chave) h.Authorization = "Bearer " + perfil.chave; }
+    const data = await doFetch(url, { method: "GET", headers: h, signal }, perfil);
+    let ids = [];
+    if (perfil.tipo === "ollama") ids = (data.models || []).map((m) => m.name || m.model);
+    else if (perfil.tipo === "gemini") ids = (data.models || []).filter((m) => !m.supportedGenerationMethods || m.supportedGenerationMethods.includes("generateContent")).map((m) => (m.name || "").replace(/^models\//, ""));
+    else ids = (data.data || data.models || []).map((m) => m.id || m.name);
+    return ids.filter(Boolean).sort();
+  }
+
+  /* ---------------- modelos de decisão (Jev / TypeSafe, Clef / Cloudflare, API System One) ----------------
+     Cada etapa vira perguntas fechadas (sim/não, escolha, escala) e o modelo devolve probabilidades.
+     As respostas são convertidas para o mesmo formato do modelo de linguagem: a pontuação, o Pc, o Foc,
+     os alertas e o relatório continuam idênticos. Porta de classificador/decisao.py (app Streamlit). */
+  const DEC = (() => {
+    const REGRA = "Use só o que é visível nas fotos ou declarado no texto e nos dados. Padrão construtivo não é estado de conservação: sujeira, pintura gasta ou fissuras não rebaixam o padrão.";
+    const CLEF_MAX_IMAGENS = 4;
+    const p0 = (x) => Math.round(100 * x) + "%";
+    const qid = (s) => String(s).replace(/[^A-Za-z0-9_.-]/g, "_").slice(0, 100);
+    const num = (v) => typeof v === "number" && isFinite(v);
+    const argmax = (arr) => arr.reduce((b, v, i) => (v > arr[b] ? i : b), 0);
+
+    function probNoul(a) {
+      if (num(a)) return a;
+      if (a && typeof a === "object") for (const c of ["noul", "probability", "probabilidade", "value"]) if (num(a[c])) return a[c];
+      return null;
+    }
+    function distScore(a, n) {
+      if (!a || typeof a !== "object") return null;
+      const pr = a.probabilities, d = new Array(n).fill(0);
+      if (Array.isArray(pr)) pr.slice(0, n).forEach((v, i) => { if (num(v)) d[i] = v; });
+      else if (pr && typeof pr === "object") for (const [k, v] of Object.entries(pr)) { const i = parseInt(String(k).trim(), 10); if (String(i) === String(k).trim() && i >= 0 && i < n && num(v)) d[i] = v; }
+      const s = d.reduce((x, y) => x + y, 0);
+      if (s <= 0) {
+        if (num(a.score)) { const i = Math.max(0, Math.min(n - 1, Math.round(a.score))); d[i] = 1; return d; }
+        return null;
+      }
+      return d.map((x) => x / s);
+    }
+    function distChoice(a, opcoes) {
+      if (!a || typeof a !== "object") return null;
+      const pr = a.probabilities;
+      if (pr && typeof pr === "object" && !Array.isArray(pr)) {
+        const d = {}; let s = 0;
+        for (const o of opcoes) { d[o] = num(pr[o]) ? pr[o] : 0; s += d[o]; }
+        if (s > 0) { for (const o of opcoes) d[o] /= s; return d; }
+      }
+      if (opcoes.includes(a.choice)) { const d = {}; for (const o of opcoes) d[o] = o === a.choice ? 1 : 0; return d; }
+      return null;
+    }
+    const confAtributo = (p) => p >= 0.6 ? "alta" : p >= 0.4 ? "media" : "baixa";
+    const confEscolha = (p) => p >= 0.75 ? "alta" : p >= 0.5 ? "media" : "baixa";
+    function top(g, dist, n = 2) {
+      return dist.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]).slice(0, n).filter(([v]) => v > 0.005)
+        .map(([v, i]) => `${g.padroes[i].nome} ${p0(v)}`).join(" · ");
+    }
+
+    /* imagens */
+    async function montarEstado(perfil, ib, imagens) {
+      const d = PROVEDORES[perfil.provedor], alertas = [];
+      if (!imagens.length) return { state: ib, extras: {}, alertas };
+      if (d.imgFmt === "images") {
+        if (imagens.length > CLEF_MAX_IMAGENS) alertas.push(`O ${d.nome} aceita no máximo ${CLEF_MAX_IMAGENS} fotos por chamada: foram usadas só as ${CLEF_MAX_IMAGENS} primeiras.`);
+        return { state: ib, extras: { images: imagens.slice(0, CLEF_MAX_IMAGENS).map((im) => `data:${im.mime || "image/jpeg"};base64,${im.b64}`) }, alertas };
+      }
+      const state = { informacoes: ib }, assets = {};
+      for (let i = 0; i < imagens.length; i++) {
+        let b64 = imagens[i].b64;
+        if (ctx.ajustarImagemJev) {
+          try { b64 = await ctx.ajustarImagemJev(b64); }
+          catch (e) { alertas.push(`Foto ${i + 1} não enviada ao modelo de decisão: ${e.message || e}.`); continue; }
+        }
+        const ref = "img-" + Math.random().toString(36).slice(2, 10) + i;
+        state["foto_" + (i + 1)] = ref;
+        assets[ref] = { type: "image", format: "jpeg", data_base64: b64 };
+      }
+      return { state, extras: Object.keys(assets).length ? { assets } : {}, alertas };
+    }
+
+    /* HTTP */
+    function urlECab(perfil, comImagens) {
+      const d = PROVEDORES[perfil.provedor];
+      let base = baseUrl(perfil);
+      if (!base) throw new ErroModelo("Informe a URL base do perfil.");
+      const h = { "Content-Type": "application/json" };
+      if (perfil.chave) h.Authorization = "Bearer " + perfil.chave;
+      if (d.api === "cloudflare") {
+        const conta = (perfil.conta || "").trim();
+        if (base.includes("{conta}")) {
+          if (!conta) throw new ErroModelo("Informe o ID da conta Cloudflare no perfil.");
+          base = base.replace("{conta}", encodeURIComponent(conta));
+        }
+        const modelo = (perfil.modelo || "").trim();
+        if (modelo !== "clef" && modelo !== "clef-flash") throw new ErroModelo('No Workers AI, o modelo deve ser "clef" ou "clef-flash".');
+        return { url: `${base}/${modelo}`, h };
+      }
+      if (comImagens && d.cabecalhoImagens) h["TypeSafe-Danger-Zone-Images"] = "true";
+      return { url: base + "/systemone", h };
+    }
+    async function chamar(perfil, state, questions, extras, signal) {
+      if (!perfil.modelo) throw new ErroModelo("Informe o nome do modelo no perfil.");
+      extras = extras || {};
+      const { url, h } = urlECab(perfil, !!(extras.assets || extras.images));
+      const t0 = performance.now();
+      let data;
+      try { data = await doFetch(url, { method: "POST", headers: h, body: JSON.stringify({ model: perfil.modelo.trim(), state, questions, ...extras }), signal }, perfil); }
+      catch (e) {
+        if (e instanceof ErroModelo && /bloqueio de CORS/.test(e.message))
+          e.message += " Alguns provedores de modelos de decisão não aceitam chamadas feitas direto do navegador: nesse caso, use o app Streamlit (pasta app_streamlit), que chama o provedor pelo Python.";
+        throw e;
+      }
+      const ms = performance.now() - t0;
+      if (data && !data.answers && data.result && typeof data.result === "object") data = data.result;   // envelope da API REST da Cloudflare
+      if (!data || typeof data.answers !== "object" || !data.answers) throw new ErroModelo('A resposta não traz o campo "answers" esperado de um modelo de decisão.', JSON.stringify(data).slice(0, 800));
+      const u = data.usage;
+      return { answers: data.answers, ms, tokens: u ? { entrada: u.input_tokens, saida: u.output_tokens } : null, modelo: data.model, bruto: JSON.stringify(data, null, 1).slice(0, 20000) };
+    }
+    async function testar(perfil, signal) {
+      const r = await chamar(perfil, "Teste de conexão do classificador didático.", { teste: { type: "noul", instructions: "Este texto é um teste de conexão?" } }, {}, signal);
+      if (probNoul(r.answers.teste) == null) throw new ErroModelo("Conectou, mas a resposta não tem o formato esperado.", r.bruto.slice(0, 400));
+      return r;
+    }
+    async function listar(perfil, signal) {
+      if (PROVEDORES[perfil.provedor].api === "cloudflare") return ["clef", "clef-flash"];
+      const h = perfil.chave ? { Authorization: "Bearer " + perfil.chave } : {};
+      const data = await doFetch(baseUrl(perfil) + "/models", { method: "GET", headers: h, signal }, perfil);
+      return ((data && (data.data || data.models)) || []).map((m) => m.id || m.name).filter(Boolean).sort();
+    }
+
+    /* perguntas e conversão */
+    function perguntasTipologia() {
+      const crit = {};
+      for (const [k, v] of Object.entries(KB.grupos)) crit[k] = `${v.nome}: ${v.definicao} (${v.estudo} 2019, ${v.secao})`;
+      crit.OUTRO = "Loja, hotel, hospital, escola, terreno sem edificação ou outra tipologia fora dos estudos VEIU/IUP.";
+      return {
+        grupo: { type: "choice", instructions: "Qual é a tipologia da edificação principal descrita nas informações e nas fotos?", criteria: crit },
+        multiplas: { type: "noul", instructions: "Há mais de uma edificação a enquadrar no imóvel (por exemplo, casa e edícula, ou casa e galpão)?" }
+      };
+    }
+    function converterTipologia(ans) {
+      const opcoes = [...Object.keys(KB.grupos), "OUTRO"], dist = distChoice(ans.grupo, opcoes);
+      if (!dist) throw new ErroModelo("O modelo de decisão não respondeu à pergunta da tipologia.");
+      const ordem = [...opcoes].sort((a, b) => dist[b] - dist[a]), esc = ordem[0];
+      const nomes = { ...Object.fromEntries(Object.entries(KB.grupos).map(([k, v]) => [k, v.nome])), OUTRO: "Outra tipologia" };
+      const pm = probNoul(ans.multiplas);
+      return { grupo: esc, confianca: confEscolha(dist[esc]),
+        justificativa: "Modelo de decisão: " + ordem.slice(0, 3).filter((o) => dist[o] > 0.005).map((o) => `${nomes[o]} ${p0(dist[o])}`).join(" · "),
+        multiplas_edificacoes: pm != null && pm >= 0.5 };
+    }
+    function perguntasExtracao(gKey) {
+      const g = KB.grupos[gKey], est = `${g.estudo} 2019 (${g.nome})`, q = {};
+      for (const a of g.atributos) {
+        q[qid("obs_" + a.id)] = { type: "noul", instructions: `As fotos, a descrição ou os dados permitem avaliar o atributo "${a.nome}" desta edificação?`,
+          criteria: { true: "Há informação visível ou declarada suficiente sobre esse atributo.", false: "O atributo não aparece nas fotos nem é descrito; avaliá-lo seria adivinhar." } };
+        q[qid("niv_" + a.id)] = { type: "score", instructions: `Pelo ${est}, qual descritor corresponde melhor ao atributo "${a.nome}" desta edificação? ${REGRA}`,
+          criteria: g.padroes.map((p) => `${p.cod} ${p.nome}: ${a.niveis[p.cod] || "(não especificado no estudo)"}`) };
+      }
+      q.global = { type: "score", instructions: `Considerando o CONJUNTO (arquitetura, distribuição interna, qualidade dos materiais e da execução), qual o padrão construtivo da edificação pelo ${est}? Nenhum atributo isolado decide. ${REGRA}`,
+        criteria: g.padroes.map((p) => `${p.cod} ${p.nome}`) };
+      q.conservacao = { type: "choice", instructions: `Qual o estado de conservação aparente da edificação (Quadro 1 do ${g.estudo})? Avalie separadamente do padrão.`,
+        criteria: Object.fromEntries(KB.ec.map((e) => [e.ref, `${e.nome}: ${e.desc}`])) };
+      if (g.variantesElevador) q.elevador = { type: "noul", instructions: "O edifício tem elevador?" };
+      return q;
+    }
+    function converterExtracao(gKey, ans) {
+      const g = KB.grupos[gKey], cods = g.padroes.map((p) => p.cod), n = cods.length, atributos = [], detalhe = {};
+      for (const a of g.atributos) {
+        const pobs = probNoul(ans[qid("obs_" + a.id)]), dist = distScore(ans[qid("niv_" + a.id)], n);
+        detalhe[a.id] = { pObservavel: pobs, dist };
+        if (!dist || (pobs != null && pobs < 0.5)) {
+          atributos.push({ id: a.id, nivel: null, confianca: "baixa", evidencia: !dist ? "Modelo de decisão: sem resposta para este atributo" : `Modelo de decisão: não observável (prob. ${p0(pobs)})` });
+          continue;
+        }
+        const i = argmax(dist);
+        atributos.push({ id: a.id, nivel: cods[i], confianca: confAtributo(dist[i]),
+          evidencia: `Modelo de decisão: ${top(g, dist)}` + (pobs != null ? ` (prob. observável ${p0(pobs)})` : "") });
+      }
+      const obj = { atributos, decisao: detalhe,
+        observacoes: "Leitura por modelo de decisão: respostas tipadas com probabilidades, sem justificativa em texto. Atributos com probabilidade de serem observáveis abaixo de 50% foram tratados como não observados. As probabilidades são a confiança do modelo, não a probabilidade objetiva de o imóvel ser de um padrão." };
+      const dg = distScore(ans.global, n);
+      if (dg) obj.classificacao_global = { padrao: cods[argmax(dg)], justificativa: "Modelo de decisão: " + top(g, dg, 3) };
+      const refs = KB.ec.map((e) => e.ref), de = distChoice(ans.conservacao, refs);
+      if (de) { const r = refs.reduce((b, o) => (de[o] > de[b] ? o : b), refs[0]); obj.estado_conservacao = { ref: r, justificativa: `Modelo de decisão: ${r} com ${p0(de[r])}.` }; }
+      if (g.variantesElevador) { const pe = probNoul(ans.elevador); obj.elevador = pe == null ? null : pe >= 0.7 ? "sim" : pe <= 0.3 ? "nao" : null; }
+      return obj;
+    }
+    function vizinhos(gKey, rec) {
+      const g = KB.grupos[gKey], cods = g.padroes.map((p) => p.cod), k = cods.indexOf(rec.resultado.padrao);
+      return [["descer", k - 1], ["mantem", k], ["subir", k + 1]].filter(([, i]) => i >= 0 && i < cods.length).map(([r, i]) => [r, g.padroes[i]]);
+    }
+    function perguntasAuditor(gKey, rec) {
+      const g = KB.grupos[gKey], crit = {};
+      for (const [r, p] of vizinhos(gKey, rec))
+        crit[r] = `${p.cod} ${p.nome} — ` + g.atributos.filter((a) => a.niveis[p.cod]).map((a) => `${a.nome}: ${a.niveis[p.cod]}`).join("; ");
+      return {
+        auditor: { type: "choice", instructions: `Releitura independente: qual destes padrões do ${g.estudo} 2019 (${g.nome}) descreve melhor o CONJUNTO da edificação? ${REGRA}`, criteria: crit },
+        conservacao_influencia: { type: "noul", instructions: "O desgaste, a sujeira ou a falta de manutenção visíveis podem estar fazendo a edificação parecer de padrão inferior ao que as suas especificações indicam?" }
+      };
+    }
+    function converterAuditor(gKey, rec, ans) {
+      const g = KB.grupos[gKey], res = rec.resultado, viz = vizinhos(gKey, rec), opcoes = viz.map(([r]) => r);
+      const dist = distChoice(ans.auditor, opcoes);
+      if (!dist) throw new ErroModelo("O modelo de decisão não respondeu à pergunta do auditor.");
+      const esc = opcoes.reduce((b, o) => (dist[o] > dist[b] ? o : b), opcoes[0]);
+      const codEsc = viz.find(([r]) => r === esc)[1].cod;
+      const argumentos = ["Releitura independente pelo modelo de decisão, comparando os descritores completos dos padrões vizinhos: " + viz.map(([r, p]) => `${p.nome} ${p0(dist[r])}`).join(" · ") + "."];
+      if (esc !== "mantem" && dist[esc] < 0.5) argumentos.push("A preferência pelo padrão vizinho é fraca (abaixo de 50%).");
+      const cods = g.padroes.map((p) => p.cod), k = cods.indexOf(res.padrao);
+      const conflitos = g.atributos.map((a) => [a, res.atributos[a.id]]).filter(([, e]) => e && e.nivel && Math.abs(cods.indexOf(e.nivel) - k) >= 2)
+        .map(([a, e]) => `[${a.id}] ${a.nome} apontou ${rotulo(g, e.nivel)}`);
+      const incertos = g.atributos.filter((a) => { const e = res.atributos[a.id]; return !(e && e.nivel) || e.confianca === "baixa"; });
+      let info = "";
+      if (incertos.length) {
+        const a = incertos.reduce((b, x) => (x.peso > b.peso ? x : b), incertos[0]);
+        info = `Informação sobre "${a.nome}" (foto ou descrição): é o atributo de maior peso ainda não observado ou com leitura incerta (critério automático do classificador).`;
+      }
+      const pc = probNoul(ans.conservacao_influencia);
+      return { veredito: esc, padrao_sugerido: codEsc, argumentos, conflitos, risco_confusao_conservacao: pc != null && pc >= 0.5, informacao_decisiva: info };
+    }
+
+    async function executarEtapa(perfil, etapa, c, signal) {
+      // c = { ib, enviadas, gKey, rec }
+      const { state, extras, alertas } = await montarEstado(perfil, c.ib, c.enviadas);
+      for (const a of alertas) if (!c.rec.alertasExecucao.includes(a)) c.rec.alertasExecucao.push(a);
+      const q = etapa === "tipologia" ? perguntasTipologia() : etapa === "extração" ? perguntasExtracao(c.gKey) : perguntasAuditor(c.gKey, c.rec);
+      const r = await chamar(perfil, state, q, extras, signal);
+      if (r.modelo) c.rec.perfil.modeloAplicado = r.modelo;
+      c.rec.etapas.push({ etapa, ms: r.ms, tokens: r.tokens, bruto: r.bruto });
+      return etapa === "tipologia" ? converterTipologia(r.answers) : etapa === "extração" ? converterExtracao(c.gKey, r.answers) : converterAuditor(c.gKey, c.rec, r.answers);
+    }
+
+    return { executarEtapa, testar, listar, chamar, perguntasTipologia, perguntasExtracao, perguntasAuditor, converterTipologia, converterExtracao, converterAuditor };
+  })();
+
+  /* ---------------- pipeline ---------------- */
+  async function callJson(perfil, req, signal, rec, etapa) {
+    const r = await callModel(perfil, { ...req, etapa }, signal);
+    const reg = { etapa, ms: r.ms, tokens: r.tokens, bruto: (r.text || "").slice(0, 20000) };
+    if (r.modelo) rec.perfil.modeloAplicado = r.modelo;
+    rec.etapas.push(reg);
+    try { return parseJsonLoose(r.text); }
+    catch (e1) {
+      // uma tentativa de correção, só texto
+      const fix = await callModel(perfil, { etapa: etapa + " (correção do JSON)", system: SYS, text: "A resposta abaixo deveria ser um único objeto JSON válido, mas não é. Reescreva-a como JSON válido, com o mesmo conteúdo, sem nenhum texto fora do JSON.\n\n" + (r.text || "").slice(0, 12000), images: [] }, signal);
+      rec.etapas.push({ etapa: etapa + " (correção do JSON)", ms: fix.ms, tokens: fix.tokens, bruto: (fix.text || "").slice(0, 20000) });
+      try { return parseJsonLoose(fix.text); }
+      catch (e2) { throw new ErroModelo(`${e2.message} (etapa: ${etapa}). Veja a resposta bruta no cartão.`); }
+    }
+  }
+
+  function normalizeAuditor(g, a) {
+    const v = norm(a && a.veredito);
+    const veredito = v.startsWith("sub") || v.includes("acima") || v.includes("super") ? "subir"
+      : v.startsWith("desc") || v.includes("abaixo") || v.includes("infer") ? "descer" : "mantem";
+    const lista = (x) => Array.isArray(x) ? x.map(String).filter(Boolean) : (x ? [String(x)] : []);
+    return {
+      veredito,
+      padraoSugerido: normPadrao(g, a && a.padrao_sugerido),
+      argumentos: lista(a && a.argumentos),
+      conflitos: lista(a && a.conflitos),
+      riscoConservacao: !!(a && (a.risco_confusao_conservacao === true || norm(a.risco_confusao_conservacao) === "sim" || norm(a.risco_confusao_conservacao) === "true")),
+      informacaoDecisiva: (a && a.informacao_decisiva) ? String(a.informacao_decisiva) : ""
+    };
+  }
+
+  async function runPipeline(perfil, input, opts, onStep, signal) {
+    const t0 = performance.now();
+    const rec = {
+      id: "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      aviso: AVISO,
+      criadoEm: new Date().toISOString(),
+      perfil: { nome: perfil.nome, provedor: (PROVEDORES[perfil.provedor] || {}).nome || perfil.provedor,
+        modelo: perfil.modelo || (perfil.tipo === "manual" ? "chat não informado" : perfil.tipo === "claude_conta" ? "automático" : ""), visao: !!perfil.visao },
+      entrada: { tipologia: input.tipologia, nFotos: input.fotos.length, legendas: input.fotos.map((f) => f.legenda || ""), texto: input.texto || "", dados: { ...input.dados } },
+      etapas: [], alertasExecucao: [], erro: null
+    };
+    try {
+      const images = input.fotos.map((f, i) => ({ label: `Foto ${i + 1}${f.legenda ? " — " + f.legenda : ""}`, mime: f.mime || "image/jpeg", b64: f.b64 }));
+      if (!perfil.visao && images.length) rec.alertasExecucao.push("Perfil marcado como sem visão: as fotos NÃO foram enviadas; a análise usou só texto e dados.");
+      if (!images.length && (!input.texto || input.texto.trim().length < 120)) rec.alertasExecucao.push("Entrada muito pobre (sem fotos e com descrição curta): o resultado tende a ser pouco confiável.");
+      const enviadas = perfil.visao ? images : [];
+      const ib = inputBlock(input, enviadas);
+      const req = (text) => ({ system: SYS, text, images: enviadas });
+      let gKeyAtual = null;
+      const etapaJson = (etapa, prompt) => perfil.tipo === "decisao"
+        ? DEC.executarEtapa(perfil, etapa, { ib, enviadas, gKey: gKeyAtual, rec }, signal)
+        : callJson(perfil, req(prompt()), signal, rec, etapa);
+
+      let gKey = input.tipologia;
+      if (gKey === "AUTO") {
+        onStep("identificando a tipologia");
+        const t = await etapaJson("tipologia", () => promptTipologia(ib));
+        gKey = grupoKey(t.grupo);
+        rec.tipologia = { grupo: gKey, origem: "modelo", confianca: normConf(t.confianca), justificativa: t.justificativa || "", multiplas: !!t.multiplas_edificacoes };
+        if (!gKey) throw new ErroModelo(`O modelo indicou uma tipologia não reconhecida: "${t.grupo}".`);
+        if (gKey === "OUTRO") { rec.foraEscopo = true; return rec; }
+        if (rec.tipologia.multiplas) rec.alertasExecucao.push("O modelo identificou mais de uma edificação: cada uma deve ser enquadrada pelo seu padrão (VEIU 3.6.4).");
+      } else {
+        rec.tipologia = { grupo: gKey, origem: "usuário" };
+      }
+
+      onStep("analisando os atributos");
+      gKeyAtual = gKey;
+      const ext = await etapaJson("extração", () => promptExtracao(gKey, ib));
+      rec.resultado = computeResult(gKey, ext, input.dados || {});
+
+      if (opts.auditor && !rec.resultado.indeterminado) {
+        onStep("auditor tentando refutar");
+        try {
+          const g = KB.grupos[gKey], a = normalizeAuditor(g, await etapaJson("auditor", () => promptAuditor(gKey, ib, rec)));
+          const cods = g.padroes.map((p) => p.cod), kR = cods.indexOf(rec.resultado.padrao), kA = a.padraoSugerido ? cods.indexOf(a.padraoSugerido) : -1;
+          if (kA >= 0 && kA !== kR) a.veredito = kA > kR ? "subir" : "descer";   // o código sugerido prevalece sobre o rótulo
+          else if (kA === kR) a.padraoSugerido = null;
+          if (a.veredito === "mantem") a.padraoSugerido = null;
+          rec.auditor = a;
+        }
+        catch (e) { if (e.name === "AbortError") throw e; rec.auditorErro = e.message; }
+      }
+    } catch (e) {
+      if (e.name === "AbortError") { rec.erro = "Execução cancelada."; }
+      else { rec.erro = e.message || String(e); rec.erroDetalhe = e.detalhe || ""; }
+    } finally {
+      rec.msTotal = performance.now() - t0;
+    }
+    return rec;
+  }
+
+  /* ---------------- relatório em texto ---------------- */
+  function relatorioTexto(rec) {
+    const L = [];
+    const barra = "=".repeat(64);
+    L.push(barra, AVISO, barra);
+    L.push("Classificador didático de padrão construtivo — base VEIU 2019 / IUP 2019 (IBAPE/SP)");
+    L.push(`Data: ${new Date(rec.criadoEm).toLocaleString("pt-BR")}`);
+    L.push(`Modelo: ${rec.perfil.nome} (${rec.perfil.provedor} / ${rec.perfil.modelo})${rec.perfil.visao ? "" : " — sem visão"}`);
+    L.push(`Entrada: ${rec.entrada.nFotos} foto(s); descrição com ${rec.entrada.texto.length} caracteres`);
+    if (rec.erro) { L.push("", "ERRO: " + rec.erro); if (rec.erroDetalhe) L.push(rec.erroDetalhe); }
+    if (rec.foraEscopo) L.push("", "Tipologia fora do escopo dos estudos VEIU/IUP: " + (rec.tipologia && rec.tipologia.justificativa || ""));
+    const res = rec.resultado;
+    if (res) {
+      const g = KB.grupos[res.grupo];
+      L.push("", `Tipologia: ${g.nome} — ${g.estudo} 2019, ${g.secao} (origem: ${rec.tipologia.origem})`);
+      if (res.indeterminado) L.push("Padrão: INDETERMINADO — nenhum atributo pôde ser avaliado.");
+      else {
+        L.push(`Padrão (votação ponderada por atributos): ${res.padrao} — ${res.padraoNome}${res.variante ? (res.variante === "sim" ? " — com elevador" : " — sem elevador") : ""}`);
+        L.push(`Juízo global do modelo: ${res.global ? rotulo(g, res.global) + (res.global === res.padrao ? " (concorda)" : " (diverge)") : "não informado"}`);
+        for (const r of res.faixas) {
+          const v = r.variante === "sim" ? " [com elevador]" : r.variante === "nao" && g.variantesElevador ? " [sem elevador]" : "";
+          L.push(`Índice${v}: faixa ${fmt(r.min)} – ${fmt(r.med)} – ${fmt(r.max)}; sugerido ${prefixoPc(r.sugerido)}${fmt(r.sugerido.valor)}${r.sugerido.aberta ? " (faixa aberta)" : ""} (${res.posRot}; heurística didática)`);
+        }
+        L.push(`Confiança: ${CF_TXT[res.confianca]} — ${res.nObs}/${res.nAttr} atributos avaliados (${pct(res.cobertura)} do peso); ${pct(res.shareK)} dos votos no padrão; ${pct(res.shareAdj)} no padrão ±1`);
+        if (rec.auditor) {
+          const a = rec.auditor;
+          L.push(`Auditor: ${a.veredito === "mantem" ? "mantém" : a.veredito === "subir" ? "sugere SUBIR" : "sugere DESCER"}${a.padraoSugerido && a.padraoSugerido !== res.padrao ? " para " + rotulo(g, a.padraoSugerido) : ""}`);
+          a.argumentos.forEach((x) => L.push("  • " + x));
+          a.conflitos.forEach((x) => L.push("  ! " + x));
+          if (a.informacaoDecisiva) L.push("  Informação decisiva: " + a.informacaoDecisiva);
+        } else if (rec.auditorErro) L.push("Auditor: falhou — " + rec.auditorErro);
+        L.push("", "Atributos:");
+        for (const at of g.atributos) {
+          const e = res.atributos[at.id];
+          L.push(`  [${at.id}] ${at.nome}: ${e && e.nivel ? rotulo(g, e.nivel) + " (" + CF_TXT[e.confianca] + ")" : "não observado"}${e && e.evidencia ? " — " + e.evidencia : ""}`);
+        }
+        if (res.ecModelo) L.push("", `Estado de conservação aparente (indicativo do modelo): ${res.ecModelo} — ${KB.ec.find((e) => e.ref === res.ecModelo).nome}. ${res.ecJust}`);
+        if (res.foc) L.push(`Foc = ${fmt(res.foc.foc)} (Ie ${res.foc.ie} anos, Ir ${res.foc.ir}, R ${pct(res.foc.r)}, estado ${res.foc.ec} ${res.foc.ecOrigem})`);
+      }
+      const al = [...rec.alertasExecucao, ...(res.alertas || [])];
+      if (al.length) { L.push("", "Alertas:"); al.forEach((x) => L.push("  - " + x)); }
+      if (res.observacoes) L.push("", "Observações do modelo: " + res.observacoes);
+    }
+    L.push("", "-".repeat(64));
+    L.push(AVISO + " — não substitui vistoria nem o enquadramento por profissional habilitado.");
+    return L.join("\n");
+  }
+
+  return { KB, SYS, PROVEDORES, ctx, SEM_REDE, prefixoPc, CF_TXT, ErroModelo, norm, fmt, pct, rotulo, grupoKey, normPadrao, normConf, parseJsonLoose,
+    inputBlock, promptTipologia, promptExtracao, promptAuditor, computeResult, calcFoc, callModel, listModels, runPipeline, relatorioTexto, DEC };
+})();
+
+if (typeof module !== "undefined") module.exports = Engine;
+
+</script>
+<script>
+/* =====================================================================
+   INTERFACE
+   ===================================================================== */
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const uid = () => Math.random().toString(36).slice(2, 10);
+  const P = Engine.PROVEDORES;
+  const LS = "classificadorPadrao.v1";
+  const LOCAIS = new Set(["ollama", "lmstudio"]);
+  const LINK_VERSAO_CLAUDE = "https://claude.ai/artifact/KgkrV2U2hH5SCysUtpN1Db";   // versão publicada no claude.ai
+  const temClaude = () => !!(window.claude && typeof window.claude.use === "function");
+  let EM_CLAUDE = temClaude();
+  const calcDisponiveis = () => Object.keys(P).filter((k) => EM_CLAUDE ? Engine.SEM_REDE.has(P[k].tipo) : k !== "claude_conta");
+  let DISPONIVEIS = calcDisponiveis();
+  const semRede = (p) => Engine.SEM_REDE.has(p.tipo);
+
+  let perfis = [], ativoId = null;
+  let fotos = [];               // {id, nome, arquivo, thumb, legenda, cache:{[lado]:{b64}}}
+  let registros = [];           // recs com .lote
+  let abortador = null;
+  let samplePronto = EM_CLAUDE ? null : false;   // null = aguardando; true/false
+  let planoManual = { auto: true, auditor: true, feitas: 0 };
+
+  /* ---------------- toast ---------------- */
+  let toastTimer = null;
+  function toast(msg) {
+    const t = $("#toast"); t.textContent = msg; t.classList.add("vis");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("vis"), 4200);
+  }
+
+  /* ---------------- perfis ---------------- */
+  function novoPerfil(prov) {
+    const d = P[prov];
+    return { id: uid(), nome: d.nome, provedor: prov, tipo: d.tipo, base: d.base, chave: "", conta: "", modelo: d.modeloPadrao || "", visao: true,
+      temperatura: d.temp, maxTokens: d.maxTokens, numCtx: 16384, forcarJson: d.json, lembrarChave: false, incluir: true };
+  }
+  function salvar() {
+    try {
+      const dados = perfis.map((p) => ({ ...p, chave: p.lembrarChave ? p.chave : "", conta: p.lembrarChave ? (p.conta || "") : "" }));
+      localStorage.setItem(LS, JSON.stringify({ perfis: dados, ativoId }));
+    } catch (_) { /* armazenamento indisponível: segue só na sessão */ }
+  }
+  function carregar() {
+    try {
+      const j = JSON.parse(localStorage.getItem(LS) || "null");
+      if (j && Array.isArray(j.perfis) && j.perfis.length) {
+        perfis = j.perfis.filter((p) => P[p.provedor] && DISPONIVEIS.includes(p.provedor));
+        ativoId = perfis.some((p) => p.id === j.ativoId) ? j.ativoId : (perfis[0] && perfis[0].id);
+      }
+    } catch (_) {}
+    if (!perfis.length) { perfis = [novoPerfil(EM_CLAUDE ? "claude_conta" : "manual")]; ativoId = perfis[0].id; }
+  }
+  const ativo = () => perfis.find((p) => p.id === ativoId);
+
+  function renderPerfis() {
+    const box = $("#lista-perfis");
+    box.innerHTML = "";
+    for (const p of perfis) {
+      const d = P[p.provedor];
+      const precisaChave = d.chave && !p.chave;
+      const el = document.createElement("div");
+      el.className = "perfil-linha" + (p.id === ativoId ? " ativo" : "");
+      el.innerHTML = `<input type="checkbox" title="Incluir na classificação" ${p.incluir ? "checked" : ""}>
+        <div class="pl-txt"><div class="pl-nome">${esc(p.nome)}</div>
+        <div class="pl-det">${esc(d.nome)} · ${p.modelo ? esc(p.modelo) : p.tipo === "manual" ? "<i>chat não informado</i>" : semRede(p) ? "<i>automático</i>" : "<i>modelo não definido</i>"}</div></div>
+        <span class="tag">${p.tipo === "manual" ? "sua assinatura" : p.tipo === "claude_conta" ? "sua conta" : LOCAIS.has(p.provedor) ? "local" : p.tipo === "decisao" ? "decisão" : "API"}</span>
+        ${p.visao ? "" : '<span class="tag">sem visão</span>'}
+        ${precisaChave ? '<span class="tag" style="color:#9b1c1c">sem chave</span>' : ""}`;
+      const cb = el.querySelector("input");
+      cb.addEventListener("click", (e) => { e.stopPropagation(); p.incluir = cb.checked; salvar(); });
+      el.addEventListener("click", () => { ativoId = p.id; salvar(); renderPerfis(); preencherForm(); });
+      box.appendChild(el);
+    }
+  }
+
+  function preencherForm() {
+    const p = ativo(); if (!p) return;
+    const d = P[p.provedor];
+    $("#pf-nome").value = p.nome;
+    $("#pf-provedor").value = p.provedor;
+    $("#pf-base").value = p.base;
+    $("#pf-chave").value = p.chave;
+    $("#pf-chave").placeholder = d.chave ? (d.api === "cloudflare" ? "cole o token aqui" : "cole a chave aqui") : "opcional para servidores locais";
+    $("#pf-conta").value = p.conta || "";
+    $("#lb-chave").textContent = d.api === "cloudflare" ? "Token da Cloudflare" : "Chave de API";
+    $("#pf-lembrar").checked = !!p.lembrarChave;
+    $("#pf-modelo").value = p.modelo;
+    $("#pf-modelo").placeholder = d.dica.startsWith("ex.") ? d.dica.replace(/^ex\.:\s*/, "") : "nome do modelo";
+    $("#pf-dica").textContent = d.dica;
+    $("#pf-visao").checked = !!p.visao;
+    $("#pf-json").checked = !!p.forcarJson;
+    $("#pf-temp").value = p.temperatura ?? "";
+    $("#pf-maxtok").value = p.maxTokens;
+    $("#pf-numctx").value = p.numCtx;
+    const mostra = (sel, sim) => { const el = $(sel); if (el) el.style.display = sim ? "" : "none"; };
+    const api = !semRede(p);
+    const dec = p.tipo === "decisao";
+    mostra("#campo-base", api); mostra("#campo-chave", api); mostra("#lb-json", api && !dec); mostra("#campo-temp", api && !dec); mostra("#campo-maxtok", api && !dec);
+    mostra("#campo-conta", d.api === "cloudflare");
+    mostra("#campo-numctx", p.tipo === "ollama"); mostra("#btn-listar", p.tipo !== "manual"); mostra("#btn-testar", p.tipo !== "manual");
+    $("#lb-modelo").textContent = p.tipo === "manual" ? "Chat usado (opcional, só para o relatório)" : p.tipo === "claude_conta" ? "Modelo (opcional)" : "Modelo";
+    $("#lb-visao-txt").textContent = p.tipo === "manual" ? "Vou anexar as fotos no chat" : "O modelo aceita imagens (visão)";
+    if (p.tipo === "manual") $("#pf-modelo").placeholder = "ex.: ChatGPT Plus, Gemini, Claude Pro";
+    if (p.tipo === "claude_conta") $("#pf-modelo").placeholder = "automático";
+    $("#pf-status").textContent = ""; $("#pf-status").className = "status";
+    if (p.tipo === "claude_conta" && EM_CLAUDE && samplePronto === false) status("O uso do Claude não está disponível nesta visualização (abra a página pelo claude.ai, conectado à sua conta).", "erro");
+    $("#dl-modelos").innerHTML = "";
+  }
+
+  function lerForm() {
+    const p = ativo(); if (!p) return;
+    p.nome = $("#pf-nome").value.trim() || P[p.provedor].nome;
+    p.base = $("#pf-base").value.trim();
+    p.chave = $("#pf-chave").value.trim();
+    p.conta = $("#pf-conta").value.trim();
+    p.lembrarChave = $("#pf-lembrar").checked;
+    p.modelo = $("#pf-modelo").value.trim();
+    p.visao = $("#pf-visao").checked;
+    p.forcarJson = $("#pf-json").checked;
+    p.temperatura = $("#pf-temp").value.trim();
+    p.maxTokens = Number($("#pf-maxtok").value) || P[p.provedor].maxTokens;
+    p.numCtx = Number($("#pf-numctx").value) || 16384;
+    salvar(); renderPerfis();
+  }
+
+  function trocarProvedor() {
+    const p = ativo(); if (!p) return;
+    const antigo = P[p.provedor], novo = $("#pf-provedor").value, d = P[novo];
+    if (p.nome === antigo.nome) p.nome = d.nome;
+    Object.assign(p, { provedor: novo, tipo: d.tipo, base: d.base, forcarJson: d.json, temperatura: d.temp, maxTokens: d.maxTokens, modelo: d.modeloPadrao || "", conta: "" });
+    salvar(); renderPerfis(); preencherForm();
+  }
+
+  function status(msg, tipo) { const s = $("#pf-status"); s.textContent = msg; s.className = "status " + (tipo || ""); }
+
+  async function testar() {
+    lerForm();
+    const p = ativo();
+    if (p.tipo === "manual") return status("No modo manual não há conexão a testar: basta ter o chat aberto na sua conta.");
+    status(p.tipo === "claude_conta" ? "Testando… (na primeira vez o Claude pede permissão)" : "Testando…");
+    if (p.tipo === "decisao") {
+      try { const r = await Engine.DEC.testar(p); status(`Conectado (${(r.ms / 1000).toFixed(1)} s)${r.modelo ? ", modelo " + r.modelo : ""}.`, "ok"); }
+      catch (e) { status(e.message + (e.detalhe ? " — " + e.detalhe.slice(0, 220) : ""), "erro"); }
+      return;
+    }
+    try {
+      const r = await Engine.callModel({ ...p, visao: false }, { system: "Responda somente com JSON.", text: 'Responda exatamente com o JSON {"ok": true}', images: [] });
+      let okJson = true; try { Engine.parseJsonLoose(r.text); } catch (_) { okJson = false; }
+      status(`Conectado (${(r.ms / 1000).toFixed(1)} s)${okJson ? "" : " — mas a resposta não veio em JSON; experimente marcar \"Forçar JSON\""}.`, okJson ? "ok" : "erro");
+    } catch (e) { status(e.message + (e.detalhe ? " — " + e.detalhe.slice(0, 220) : ""), "erro"); }
+  }
+
+  async function listar() {
+    lerForm();
+    status("Consultando modelos…");
+    try {
+      const ids = await Engine.listModels(ativo());
+      $("#dl-modelos").innerHTML = ids.map((i) => `<option value="${esc(i)}">`).join("");
+      status(ids.length ? `${ids.length} modelo(s) encontrado(s): clique no campo Modelo para escolher.` : "Nenhum modelo encontrado.", ids.length ? "ok" : "erro");
+      if (ids.length && !$("#pf-modelo").value) $("#pf-modelo").focus();
+    } catch (e) { status(e.message + (e.detalhe ? " — " + e.detalhe.slice(0, 220) : ""), "erro"); }
+  }
+
+  /* ---------------- fotos ---------------- */
+  // Jev: PNG/JPEG com 280 a 1568 px por lado e até 2.458.624 pixels; fora disso a API recusa a imagem.
+  function ajustarImagemJev(b64) {
+    return new Promise((res, rej) => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.naturalWidth, h = img.naturalHeight;
+        let f = Math.min(1, 1568 / Math.max(w, h), Math.sqrt(2458624 / (w * h)));
+        let dw = Math.max(1, Math.floor(w * f)), dh = Math.max(1, Math.floor(h * f));
+        if (Math.min(dw, dh) < 280) {
+          const g = 280 / Math.min(dw, dh);
+          if (Math.max(dw, dh) * g <= 1568) { dw = Math.round(dw * g); dh = Math.round(dh * g); }
+        }
+        const cw = Math.max(dw, 280), ch = Math.max(dh, 280);   // panorâmica muito estreita: completa com faixas brancas
+        if (cw === w && ch === h && dw === w && dh === h) return res(b64);
+        const c = document.createElement("canvas"); c.width = cw; c.height = ch;
+        const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, cw, ch);
+        x.drawImage(img, Math.floor((cw - dw) / 2), Math.floor((ch - dh) / 2), dw, dh);
+        res(c.toDataURL("image/jpeg", 0.85).split(",")[1]);
+      };
+      img.onerror = () => rej(new Error("imagem ilegível"));
+      img.src = "data:image/jpeg;base64," + b64;
+    });
+  }
+
+  function reduzir(arquivo, lado) {
+    return new Promise((res, rej) => {
+      const url = URL.createObjectURL(arquivo);
+      const img = new Image();
+      img.onload = () => {
+        const s = Math.min(1, lado / Math.max(img.naturalWidth, img.naturalHeight));
+        const w = Math.max(1, Math.round(img.naturalWidth * s)), h = Math.max(1, Math.round(img.naturalHeight * s));
+        const c = document.createElement("canvas"); c.width = w; c.height = h;
+        const ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
+        const dataUrl = c.toDataURL("image/jpeg", 0.85);
+        URL.revokeObjectURL(url);
+        res({ dataUrl, b64: dataUrl.split(",")[1] });
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("formato não suportado")); };
+      img.src = url;
+    });
+  }
+
+  async function adicionarArquivos(lista) {
+    let n = 0;
+    for (const f of lista) {
+      if (!(f.type || "").startsWith("image/") && !/\.(jpe?g|png|webp|gif|bmp|heic|heif|avif)$/i.test(f.name || "")) continue;
+      try {
+        const th = await reduzir(f, 360);
+        fotos.push({ id: uid(), nome: f.name || "colada.png", arquivo: f, thumb: th.dataUrl, legenda: "", cache: {} });
+        n++;
+      } catch (_) { toast(`Não foi possível ler "${f.name}". O navegador não abre esse formato (ex.: HEIC do iPhone); converta para JPG.`); }
+    }
+    if (n) renderFotos();
+    if (fotos.length > 10) toast("Muitas fotos aumentam o custo e podem exceder o contexto de modelos locais. Prefira até 6–8 fotos representativas.");
+  }
+
+  function renderFotos() {
+    const box = $("#miniaturas");
+    box.innerHTML = "";
+    fotos.forEach((f, i) => {
+      const el = document.createElement("div");
+      el.className = "mini-foto";
+      el.innerHTML = `<img alt="Foto ${i + 1}" src="${f.thumb}">
+        <div class="mf-barra"><span class="mf-num">${i + 1}</span>
+        <input type="text" list="dl-legendas" placeholder="legenda" value="${esc(f.legenda)}">
+        <button type="button" class="sec" title="Remover">✕</button></div>`;
+      el.querySelector("input").addEventListener("input", (e) => { f.legenda = e.target.value; });
+      el.querySelector("button").addEventListener("click", () => { fotos = fotos.filter((x) => x.id !== f.id); renderFotos(); });
+      box.appendChild(el);
+    });
+  }
+
+  async function prepararFotos() {
+    const lado = Number($("#in-resolucao").value) || 1024;
+    const out = [];
+    for (const f of fotos) {
+      if (!f.cache[lado]) f.cache[lado] = await reduzir(f.arquivo, lado);
+      out.push({ legenda: f.legenda.trim(), b64: f.cache[lado].b64, mime: "image/jpeg" });
+    }
+    return out;
+  }
+
+  /* ---------------- entrada ---------------- */
+  const CAMPOS = ["pavimentos", "elevador", "areaConstruida", "areaTerreno", "dormitorios", "suites", "vagas", "idadeReal", "local", "entorno", "idadeAparente", "estadoConservacao"];
+  function lerDados() {
+    const d = {};
+    for (const c of CAMPOS) { const v = $("#d-" + c).value.trim(); d[c] = v; }
+    return d;
+  }
+  async function montarEntrada() {
+    return { tipologia: $("#in-tipologia").value, texto: $("#in-texto").value, fotos: await prepararFotos(), dados: lerDados() };
+  }
+
+  function exemplo() {
+    $("#in-tipologia").value = "AUTO";
+    $("#in-texto").value = "Sobrado geminado de um lado, em rua residencial com casas de padrão semelhante. Térreo com sala para dois ambientes, lavabo, cozinha, área de serviço e dependência de empregada; no pavimento superior, três dormitórios, sendo uma suíte, e banheiro social. Garagem coberta para dois carros. Pisos em cerâmica esmaltada no térreo e laminado nos dormitórios; paredes com massa corrida e pintura látex; banheiros com azulejo até o teto e louças e metais de padrão comercial; aquecedor a gás individual. Fachada com pintura texturizada e aplicação de pedra na entrada. Caixilhos de alumínio de linha comercial. Telhado com telhas cerâmicas e forro de gesso. Construção com cerca de 20 anos; pintura externa desgastada e algumas fissuras superficiais no muro.";
+    const d = { pavimentos: 2, elevador: "", areaConstruida: 185, areaTerreno: 250, dormitorios: 3, suites: 1, vagas: 2, idadeReal: 20, local: "São Paulo/SP", entorno: "casas de padrão médio", idadeAparente: 15, estadoConservacao: "" };
+    for (const c of CAMPOS) $("#d-" + c).value = d[c] ?? "";
+    $("#det-dados").open = true;
+    toast("Exemplo carregado (só texto e dados). Acrescente fotos se quiser.");
+  }
+  function limparImovel() {
+    fotos = []; renderFotos();
+    $("#in-texto").value = ""; $("#in-tipologia").value = "AUTO";
+    for (const c of CAMPOS) $("#d-" + c).value = "";
+  }
+
+  /* ---------------- classificação ---------------- */
+  function ocupado(sim) {
+    $("#btn-classificar").disabled = sim; $("#btn-cancelar").disabled = !sim;
+    $("#btn-classificar").textContent = sim ? "Classificando…" : "Classificar";
+  }
+  function addProgresso(txt) { const li = document.createElement("li"); li.textContent = txt; $("#progresso").appendChild(li); return li; }
+
+  async function classificar() {
+    lerForm();
+    const sel = perfis.filter((p) => p.incluir);
+    if (!sel.length) return toast("Marque ao menos um perfil de modelo.");
+    const inc = sel.find((p) => !semRede(p) && (!p.modelo || !p.base));
+    if (inc) return toast(`Complete o perfil "${inc.nome}": URL base e modelo.`);
+    const semChave = sel.find((p) => P[p.provedor].chave && !p.chave);
+    if (semChave) return toast(`Informe a chave de API do perfil "${semChave.nome}".`);
+    const semConta = sel.find((p) => P[p.provedor].api === "cloudflare" && P[p.provedor].base.includes("{conta}") && p.base.includes("{conta}") && !p.conta);
+    if (semConta) return toast(`Informe o ID da conta Cloudflare do perfil "${semConta.nome}".`);
+    if (!fotos.length && !$("#in-texto").value.trim()) return toast("Envie fotos, uma descrição ou ambos.");
+    if (sel.some((p) => p.tipo === "claude_conta") && !Engine.ctx.sample) return toast(samplePronto === null ? "O acesso ao Claude ainda está sendo preparado; tente de novo em alguns segundos." : "O uso do Claude não está disponível nesta visualização.");
+    planoManual = { auto: $("#in-tipologia").value === "AUTO", auditor: $("#op-auditor").checked, feitas: 0 };
+
+    ocupado(true);
+    $("#progresso").innerHTML = "";
+    abortador = new AbortController();
+    let input;
+    try { input = await montarEntrada(); }
+    catch (e) { ocupado(false); return toast("Falha ao preparar as fotos: " + e.message); }
+    const lote = uid();
+    for (const p of sel) {
+      planoManual.feitas = 0;
+      const rot = `${p.nome}${p.modelo ? " (" + p.modelo + ")" : ""}`;
+      const li = addProgresso(`${rot}: iniciando…`);
+      const rec = await Engine.runPipeline(p, input, { auditor: $("#op-auditor").checked }, (etapa) => { li.textContent = `${rot}: ${etapa}…`; }, abortador.signal);
+      rec.lote = lote;
+      li.textContent = `${rot}: ${rec.erro ? "erro — " + rec.erro : "concluído"} (${(rec.msTotal / 1000).toFixed(1)} s)`;
+      li.className = rec.erro ? "erro" : "ok";
+      registros.push(rec);
+      renderResultados();
+      if (abortador.signal.aborted) break;
+    }
+    ocupado(false);
+    $("#resultados").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  /* ---------------- resultados ---------------- */
+  const confRot = { alta: "Confiança alta", media: "Confiança média", baixa: "Confiança baixa" };
+  const cfTxt = { alta: "alta", media: "média", baixa: "baixa" };
+  const varRot = (v, g) => !g.variantesElevador ? "" : v === "sim" ? "com elevador" : v === "nao" ? "sem elevador" : "";
+
+  function resumoPc(res, g) {
+    if (!res || res.indeterminado) return "—";
+    return res.faixas.map((r) => `${Engine.prefixoPc(r.sugerido)}${Engine.fmt(r.sugerido.valor)}${res.faixas.length > 1 ? " (" + varRot(r.variante, g) + ")" : ""}`).join(" / ");
+  }
+
+  function renderComparacao() {
+    const box = $("#comparacao");
+    if (!registros.length) { box.innerHTML = ""; return; }
+    const lote = registros[registros.length - 1].lote;
+    const recs = registros.filter((r) => r.lote === lote);
+    if (recs.length < 2) { box.innerHTML = ""; return; }
+    const linhas = recs.map((r) => {
+      const res = r.resultado, g = res ? KB.grupos[res.grupo] : null;
+      const tip = r.foraEscopo ? "fora do escopo" : g ? g.nome : "—";
+      let pad = r.erro ? `<span class="erro-txt">erro</span>` : (!res || res.indeterminado) ? "indeterminado" : `<b>${esc(res.padrao)} ${esc(res.padraoNome)}</b> ${esc(varRot(res.variante, g))}`;
+      const glob = res && res.global ? esc(Engine.rotulo(g, res.global)) : "—";
+      const aud = r.auditor ? (r.auditor.veredito === "mantem" ? "mantém" : r.auditor.veredito === "subir" ? "subir" : "descer") + (r.auditor.padraoSugerido && res && r.auditor.padraoSugerido !== res.padrao ? " → " + esc(r.auditor.padraoSugerido) : "") : (r.auditorErro ? "falhou" : "—");
+      const conf = res && !res.indeterminado ? `<span class="cf ${res.confianca}">${cfTxt[res.confianca]}</span>` : "—";
+      return `<tr><td>${esc(r.perfil.nome)}<br><small>${esc(r.perfil.modelo)}</small></td><td>${esc(tip)}</td><td>${pad}</td><td>${glob}</td>
+        <td class="num">${res && g ? esc(resumoPc(res, g)) : "—"}</td><td>${conf}</td><td>${aud}</td><td class="num">${(r.msTotal / 1000).toFixed(1)} s</td></tr>`;
+    }).join("");
+    const pads = recs.filter((r) => r.resultado && !r.resultado.indeterminado).map((r) => r.resultado.grupo + ":" + r.resultado.padrao);
+    const unanime = pads.length >= 2 && pads.every((x) => x === pads[0]);
+    box.innerHTML = `<div class="card comparacao"><div class="res-aviso" style="margin:-1.1rem -1.2rem .8rem;border-radius:var(--raio) var(--raio) 0 0">VÁLIDO SOMENTE PARA FINS DIDÁTICOS</div>
+      <h3>Comparação entre modelos (última execução)</h3>
+      <p class="ajuda-curta">${pads.length >= 2 ? (unanime ? "Os modelos concordaram no padrão." : "Os modelos divergiram: bom ponto de discussão — compare as evidências de cada um nos cartões abaixo.") : ""}</p>
+      <table><thead><tr><th>Perfil</th><th>Tipologia</th><th>Padrão (votação)</th><th>Juízo global</th><th class="num">Índice sugerido</th><th>Confiança</th><th>Auditor</th><th class="num">Tempo</th></tr></thead><tbody>${linhas}</tbody></table></div>`;
+  }
+
+  function cartao(rec) {
+    const el = document.createElement("article");
+    el.className = "res-card";
+    const res = rec.resultado;
+    const g = res ? KB.grupos[res.grupo] : (rec.tipologia && KB.grupos[rec.tipologia.grupo]);
+    const tok = rec.etapas.reduce((a, e) => { if (e.tokens) { a.e += e.tokens.entrada || 0; a.s += e.tokens.saida || 0; } return a; }, { e: 0, s: 0 });
+    const H = [];
+    H.push(`<div class="res-aviso">VÁLIDO SOMENTE PARA FINS DIDÁTICOS</div><div class="res-corpo">`);
+    H.push(`<div class="res-meta"><span><b>${esc(rec.perfil.nome)}</b>${rec.perfil.nome !== rec.perfil.provedor ? " · " + esc(rec.perfil.provedor) : ""} · ${esc(rec.perfil.modelo)}${rec.perfil.visao ? "" : " (sem visão)"}</span>
+      <span>${new Date(rec.criadoEm).toLocaleString("pt-BR")}</span><span>${(rec.msTotal / 1000).toFixed(1)} s</span>
+      <span>${rec.entrada.nFotos} foto(s)</span>${tok.e || tok.s ? `<span>${tok.e.toLocaleString("pt-BR")} tokens de entrada · ${tok.s.toLocaleString("pt-BR")} de saída</span>` : ""}</div>`);
+
+    if (rec.erro) {
+      H.push(`<p class="erro-txt">Erro: ${esc(rec.erro)}</p>${rec.erroDetalhe ? `<pre class="bruto">${esc(rec.erroDetalhe)}</pre>` : ""}`);
+    } else if (rec.foraEscopo) {
+      H.push(`<p><b>Tipologia fora do escopo do VEIU/IUP.</b> ${esc(rec.tipologia.justificativa)}</p><p class="ajuda-curta">Lojas e outras tipologias devem ser avaliadas preferencialmente pelo método comparativo (VEIU 3.6.3). Defina a tipologia manualmente se discordar.</p>`);
+    } else if (res && res.indeterminado) {
+      H.push(`<p><b>${esc(g.nome)}:</b> padrão indeterminado — nenhum atributo pôde ser avaliado com a entrada fornecida.</p>`);
+    } else if (res) {
+      const p = g.padroes.find((x) => x.cod === res.padrao);
+      const vr = varRot(res.variante, g);
+      const pcs = res.faixas.map((r) => `<div class="rpc-linha"><span class="rpc-val">${Engine.prefixoPc(r.sugerido)}${Engine.fmt(r.sugerido.valor)}</span>${r.sugerido.aberta ? " <small style='display:inline'>(faixa aberta)</small>" : ""}
+          ${res.faixas.length > 1 ? `<b> ${esc(varRot(r.variante, g))}</b>` : ""}
+          <small>faixa ${Engine.fmt(r.min)} · ${Engine.fmt(r.med)} · ${Engine.fmt(r.max)} (mín · médio · máx)</small></div>`).join("");
+      H.push(`<div class="res-principal">
+        <div class="res-padrao"><div class="rp-cod">${esc(p.cod)}</div><div class="rp-nome">${esc(g.nome)} — Padrão ${esc(p.nome)}${vr ? " " + esc(vr) : ""}</div>
+          <div class="rp-estudo">${g.estudo} 2019 · ${esc(g.secao)} · tipologia ${rec.tipologia.origem === "modelo" ? "identificada pelo modelo" : "definida pelo usuário"}${res.variante ? " · elevador: " + esc(res.origemVariante) : ""}</div></div>
+        <div class="res-pc"><small>Índice Pc sugerido (${esc(res.posRot)}; heurística didática)</small>${pcs}</div>
+        <div><span class="conf ${res.confianca}">${confRot[res.confianca]}</span><small style="display:block;margin-top:.35rem">${res.nObs}/${res.nAttr} atributos avaliados<br>${Engine.pct(res.cobertura)} do peso · ${Engine.pct(res.shareK)} dos votos no padrão</small></div>
+      </div>`);
+
+      // distribuição
+      const kG = res.global ? g.padroes.findIndex((x) => x.cod === res.global) : -1;
+      H.push(`<div class="res-bloco"><h3>Votos ponderados por padrão</h3><div class="dist">${g.padroes.map((pp, i) =>
+        `<div class="dist-linha${i === res.k ? " esc" : ""}${i === kG ? " glob" : ""}"><span>${esc(pp.cod)} ${esc(pp.nome)}</span><div class="dist-barra"><i style="width:${(res.dist[i] * 100).toFixed(1)}%"></i></div><span>${Engine.pct(res.dist[i])}</span></div>`).join("")}</div>
+        <div class="legenda-dist">Barra escura = padrão escolhido pela mediana ponderada. ◆ = juízo global do modelo.</div></div>`);
+
+      // juízo global
+      if (res.global) H.push(`<div class="res-bloco"><h3>Juízo global do modelo</h3><div class="caixa">${esc(Engine.rotulo(g, res.global))} — <b>${res.global === res.padrao ? "concorda com a votação" : "diverge da votação"}</b>${res.globalJust ? ". " + esc(res.globalJust) : ""}</div></div>`);
+      if (rec.tipologia.origem === "modelo" && rec.tipologia.justificativa) H.push(`<div class="res-bloco"><h3>Tipologia</h3><div class="caixa">${esc(g.nome)} (confiança ${esc(rec.tipologia.confianca)}): ${esc(rec.tipologia.justificativa)}</div></div>`);
+
+      // auditor
+      if (rec.auditor) {
+        const a = rec.auditor;
+        const ver = a.veredito === "mantem" ? "Mantém o enquadramento" : a.veredito === "subir" ? "Sugere SUBIR" : "Sugere DESCER";
+        H.push(`<div class="res-bloco"><h3>Auditor (tentativa de refutação)</h3><div class="caixa auditor-${a.veredito}"><b>${ver}${a.padraoSugerido && a.padraoSugerido !== res.padrao ? " para " + esc(Engine.rotulo(g, a.padraoSugerido)) : ""}</b>
+          ${a.argumentos.length ? `<ul>${a.argumentos.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+          ${a.conflitos.length ? `<div><b>Conflitos:</b><ul>${a.conflitos.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+          ${a.riscoConservacao ? "<div><b>Atenção:</b> risco de confusão entre padrão e estado de conservação.</div>" : ""}
+          ${a.informacaoDecisiva ? `<div><b>Informação que decidiria:</b> ${esc(a.informacaoDecisiva)}</div>` : ""}
+          <div class="legenda-dist">O auditor não altera o resultado; a decisão é do avaliador.</div></div></div>`);
+      } else if (rec.auditorErro) H.push(`<div class="res-bloco"><h3>Auditor</h3><div class="caixa erro-txt">Falhou: ${esc(rec.auditorErro)}</div></div>`);
+    }
+
+    // alertas
+    const al = [...rec.alertasExecucao, ...((res && res.alertas) || [])];
+    if (al.length) H.push(`<div class="res-bloco"><h3>Alertas</h3><ul class="alertas">${al.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`);
+
+    // atributos
+    if (res && !res.indeterminado) {
+      H.push(`<details class="res-bloco" open><summary><b>Atributos e evidências</b></summary><div style="overflow-x:auto"><table class="tab-attr"><thead><tr><th>Atributo</th><th>Peso</th><th>Padrão apontado</th><th>Confiança</th><th>Evidência</th></tr></thead><tbody>${
+        g.atributos.map((a) => { const e = res.atributos[a.id];
+          return e && e.nivel ? `<tr><td>${a.id}</td><td>${a.peso}</td><td>${esc(Engine.rotulo(g, e.nivel))}</td><td><span class="cf ${e.confianca}">${cfTxt[e.confianca]}</span></td><td>${esc(a.nome)}: ${esc(e.evidencia) || "<span class='na'>sem evidência citada</span>"}</td></tr>`
+            : `<tr><td>${a.id}</td><td>${a.peso}</td><td class="na">não observado</td><td></td><td>${esc(a.nome)}${e && e.evidencia ? ": " + esc(e.evidencia) : ""}</td></tr>`; }).join("")
+      }</tbody></table></div></details>`);
+      // conservação e Foc
+      const ec = res.ecModelo ? KB.ec.find((x) => x.ref === res.ecModelo) : null;
+      if (ec || res.foc) {
+        H.push(`<div class="res-bloco"><h3>Estado de conservação e Foc</h3><div class="caixa">`);
+        if (ec) H.push(`Indicação do modelo (só indicativa; depende de vistoria): <b>${ec.ref} — ${esc(ec.nome)}</b>${res.ecJust ? ". " + esc(res.ecJust) : ""}<br>`);
+        if (res.foc) { const f = res.foc; H.push(`Foc = R + K × (1 − R) = <b>${Engine.fmt(f.foc)}</b> — Ie ${f.ie} anos; Ir ${f.ir} anos; Ie/Ir ${Engine.pct(f.x)}; R ${Engine.pct(f.r)}; estado ${f.ec} (${Engine.fmt(f.dep * 100, 2)}%, ${esc(f.ecOrigem)}); K ${Engine.fmt(f.K, 4)}.`); }
+        else H.push(`<small>Informe a idade aparente nos dados complementares para calcular o Foc.</small>`);
+        H.push(`</div></div>`);
+      }
+      if (res.observacoes) H.push(`<div class="res-bloco"><h3>Observações do modelo</h3><div class="caixa">${esc(res.observacoes)}</div></div>`);
+    }
+
+    if (rec.etapas.length) H.push(`<details class="res-bloco bruto-det"><summary>Respostas brutas do modelo (${rec.etapas.length} chamada(s))</summary>${rec.etapas.map((e) =>
+      `<p><b>${esc(e.etapa)}</b> — ${(e.ms / 1000).toFixed(1)} s${e.tokens ? ` · ${e.tokens.entrada ?? "?"} / ${e.tokens.saida ?? "?"} tokens` : ""}</p><pre class="bruto">${esc(e.bruto)}</pre>`).join("")}</details>`);
+    H.push(`</div><div class="res-rodape"><span class="aviso-peq">VÁLIDO SOMENTE PARA FINS DIDÁTICOS — não substitui vistoria nem o enquadramento por profissional habilitado.</span>
+      <span class="linha-botoes" style="margin:0"><button type="button" class="sec mini" data-acao="copiar">Copiar relatório</button><button type="button" class="sec mini" data-acao="json">${EM_CLAUDE ? "Copiar JSON" : "Baixar JSON"}</button></span></div>`);
+    el.innerHTML = H.join("");
+    el.querySelector('[data-acao="copiar"]').addEventListener("click", () => copiar(Engine.relatorioTexto(rec)));
+    el.querySelector('[data-acao="json"]').addEventListener("click", () => EM_CLAUDE ? copiar(JSON.stringify(jsonExport(rec), null, 2), "JSON copiado.") : baixarJson(rec));
+    return el;
+  }
+
+  function renderResultados() {
+    $("#resultados").hidden = !registros.length;
+    renderComparacao();
+    const box = $("#cartoes"); box.innerHTML = "";
+    const lotes = [...new Set(registros.map((r) => r.lote))].reverse();
+    for (const l of lotes) for (const r of registros.filter((x) => x.lote === l)) box.appendChild(cartao(r));
+  }
+
+  async function copiar(txt, msgOk = "Relatório copiado.") {
+    try { await navigator.clipboard.writeText(txt); toast(msgOk); }
+    catch (_) {
+      const ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); toast(msgOk); } catch (e) { toast("Não foi possível copiar."); }
+      ta.remove();
+    }
+  }
+  const jsonExport = (rec) => ({ aviso: KB.aviso, ferramenta: "Classificador didático de padrão construtivo — base VEIU/IUP 2019", ...rec });
+  function baixarJson(rec) {
+    const res = rec.resultado;
+    const nome = `classificacao_${res ? res.grupo.toLowerCase() + "_" + res.padrao : "erro"}_${(rec.perfil.modelo || "modelo").replace(/[^a-z0-9.-]+/gi, "-")}_${rec.criadoEm.slice(0, 19).replace(/[:T]/g, "-")}.json`;
+    const blob = new Blob([JSON.stringify(jsonExport(rec), null, 2)], { type: "application/json" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nome; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+
+  /* ---------------- rubrica ---------------- */
+  function renderRubrica() {
+    const g = KB.grupos[$("#rb-grupo").value];
+    const linhasPc = g.padroes.map((p) => {
+      const fx = p.pc ? [["", p.pc]] : Object.entries(p.variantes).map(([v, r]) => [v === "sim" ? "com elevador" : "sem elevador", r]);
+      return fx.map(([v, r]) => `<tr><td>${p.cod} ${esc(p.nome)}${v ? " — " + v : ""}</td><td class="num">${Engine.fmt(r.min)}</td><td class="num">${Engine.fmt(r.med)}</td><td class="num">${Engine.fmt(r.max)}</td><td class="num">${p.ir}</td><td class="num">${Engine.pct(p.r)}</td></tr>`).join("");
+    }).join("");
+    $("#rubrica").innerHTML = `<p class="ajuda-curta">${esc(g.definicao)} — ${g.estudo} 2019, ${esc(g.secao)}.</p>
+      <table class="tab-pc"><thead><tr><th>Padrão</th><th class="num">Pc mín.</th><th class="num">Pc médio</th><th class="num">Pc máx.</th><th class="num">Ir (anos)</th><th class="num">R</th></tr></thead><tbody>${linhasPc}</tbody></table>
+      <table><thead><tr><th>Atributo</th><th>Peso</th>${g.padroes.map((p) => `<th>${p.cod} ${esc(p.nome)}</th>`).join("")}</tr></thead><tbody>${
+        g.atributos.map((a) => `<tr><td><b>${a.id}</b> ${esc(a.nome)}</td><td class="peso">${a.peso}</td>${g.padroes.map((p) => `<td>${a.niveis[p.cod] ? esc(a.niveis[p.cod]) : "<span class='na'>—</span>"}</td>`).join("")}</tr>`).join("")
+      }</tbody></table>
+      <ul class="alertas" style="margin-top:.6rem">${g.referencias.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>`;
+  }
+
+  /* ---------------- contexto (arquivo local × dentro do Claude) ---------------- */
+  function aplicarContexto() {
+    $("#pf-provedor").innerHTML = DISPONIVEIS.map((k) => `<option value="${k}">${esc(P[k].nome)}</option>`).join("");
+    const bi = $("#btn-imprimir");
+    if (bi) bi.style.display = EM_CLAUDE ? "none" : "";
+    iniciarContexto();
+  }
+  function iniciarContexto() {
+    const box = $("#aviso-contexto");
+    const lk = $("#link-claude");
+    if (lk) lk.innerHTML = EM_CLAUDE ? "(você já está nela)" : LINK_VERSAO_CLAUDE ? `(<a href="${esc(LINK_VERSAO_CLAUDE)}" target="_blank" rel="noopener">abrir no claude.ai</a>; o link funciona depois que o professor compartilhar a página)` : "(peça o link ao professor)";
+    if (EM_CLAUDE) {
+      box.innerHTML = "<b>Versão no Claude.</b> O perfil <b>Claude — sua conta</b> usa o plano Claude de quem abre esta página, sem chave de API. O perfil <b>Manual</b> permite usar o ChatGPT, o Gemini ou outro chat da sua assinatura. Chaves de API e modelos locais só funcionam no arquivo HTML baixado.";
+      window.claude.use("sample").then((s) => {
+        Engine.ctx.sample = s || null; samplePronto = !!s;
+        if (!s) toast("O uso do Claude não está disponível nesta visualização. Use o perfil Manual ou abra a página pelo claude.ai conectado à sua conta.");
+        const a = ativo(); if (a && a.tipo === "claude_conta") preencherForm();
+      }).catch(() => { samplePronto = false; });
+    } else {
+      box.innerHTML = "Para usar a <b>sua assinatura</b> do ChatGPT, do Gemini ou do Claude sem chave de API, use o perfil <b>Manual — copiar e colar</b>. Para o Claude automático na sua conta, use a versão publicada no claude.ai (veja \"Usar a sua assinatura\" no guia, no fim da página).";
+    }
+  }
+
+  const NOMES_ETAPA = { "tipologia": "identificar a tipologia", "extração": "ler os atributos", "auditor": "auditor (tentativa de refutação)" };
+  const CAMPO_ETAPA = { "tipologia": "grupo", "extração": "atributos", "auditor": "veredito" };
+  function etapaManual({ etapa, prompt, legendas }, signal) {
+    return new Promise((resolve, reject) => {
+      const m = $("#modal-manual"), ta = $("#mm-resposta"), er = $("#mm-erro");
+      const base = etapa.replace(/ \(.*\)$/, "");
+      const total = (planoManual.auto ? 1 : 0) + 1 + (planoManual.auditor ? 1 : 0);
+      planoManual.feitas++;
+      $("#mm-titulo").textContent = `Etapa ${Math.min(planoManual.feitas, total)} de ${total} — ${NOMES_ETAPA[base] || etapa}`;
+      $("#mm-prompt").value = prompt;
+      ta.value = ""; er.textContent = "";
+      const lista = legendas.map(esc).join("; ");
+      const anexe = legendas.length === 1 ? "anexe a foto" : `anexe as ${legendas.length} fotos, nesta ordem`;
+      $("#mm-fotos").innerHTML = !legendas.length ? "Cole o prompt (esta classificação não tem fotos)."
+        : planoManual.feitas === 1 ? `Cole o prompt e <b>${anexe}</b>: ${lista}.`
+        : base === "auditor" ? `Cole o prompt. Para uma leitura independente, use uma <b>conversa nova</b> e ${anexe}: ${lista}. Na mesma conversa as fotos já estão lá, mas o chat verá a própria resposta anterior.`
+        : `Cole o prompt na mesma conversa (as fotos já estão lá) ou, numa conversa nova, ${anexe}: ${lista}.`;
+      m.hidden = false;
+      setTimeout(() => $("#mm-copiar").focus(), 30);
+      const fim = () => { m.hidden = true; $("#mm-usar").onclick = null; $("#mm-cancelar").onclick = null; $("#mm-copiar").onclick = null; if (signal) signal.removeEventListener("abort", aoAbortar); };
+      const aoAbortar = () => { fim(); reject(Engine.ctx.erroAbort ? Engine.ctx.erroAbort() : Object.assign(new Error("Cancelado"), { name: "AbortError" })); };
+      if (signal) { if (signal.aborted) return aoAbortar(); signal.addEventListener("abort", aoAbortar); }
+      $("#mm-copiar").onclick = () => copiar(prompt, "Prompt copiado. Cole no chat da sua assinatura.");
+      $("#mm-cancelar").onclick = () => { if (abortador) abortador.abort(); else aoAbortar(); };
+      $("#mm-usar").onclick = () => {
+        const t = ta.value.trim();
+        if (!t) { er.textContent = "Cole a resposta do chat antes de continuar."; return; }
+        let j;
+        try { j = Engine.parseJsonLoose(t); }
+        catch (_) { er.textContent = "Não encontrei um JSON válido. Confira se copiou a resposta inteira (do primeiro { ao último })."; return; }
+        const campo = CAMPO_ETAPA[base];
+        if (campo && !(campo in j)) { er.textContent = `Esta resposta não parece ser desta etapa (falta o campo "${campo}"). Confira se colou a resposta certa.`; return; }
+        fim(); resolve(t);
+      };
+    });
+  }
+
+  /* ---------------- inicialização ---------------- */
+  function init() {
+    $("#versao").textContent = "Rubrica " + KB.versao;
+    Engine.ctx.manual = etapaManual;
+    aplicarContexto();
+    // o ambiente do Claude pode injetar window.claude um pouco depois do carregamento
+    if (!EM_CLAUDE) for (const t of [600, 2000]) setTimeout(() => { if (!EM_CLAUDE && temClaude()) { EM_CLAUDE = true; DISPONIVEIS = calcDisponiveis(); perfis = []; carregar(); renderPerfis(); aplicarContexto(); preencherForm(); } }, t);
+    $("#d-estadoConservacao").innerHTML = `<option value="">usar indicação do modelo</option>` + KB.ec.map((e) => `<option value="${e.ref}">${e.ref} — ${esc(e.nome)}</option>`).join("");
+    $("#rb-grupo").innerHTML = Object.entries(KB.grupos).map(([k, g]) => `<option value="${k}">${esc(g.nome)} (${g.estudo})</option>`).join("");
+    $("#rb-grupo").addEventListener("change", renderRubrica);
+    renderRubrica();
+
+    carregar(); renderPerfis(); preencherForm();
+    for (const id of ["#pf-nome", "#pf-base", "#pf-chave", "#pf-conta", "#pf-modelo", "#pf-temp", "#pf-maxtok", "#pf-numctx"]) $(id).addEventListener("input", lerForm);
+    Engine.ctx.ajustarImagemJev = ajustarImagemJev;
+    $("#btn-esquecer-chaves").addEventListener("click", () => {
+      for (const p of perfis) { p.chave = ""; p.conta = ""; p.lembrarChave = false; }
+      try { localStorage.removeItem(LS); } catch (_) {}
+      salvar(); renderPerfis(); preencherForm();
+      toast("Chaves e IDs de conta apagados deste navegador.");
+    });
+    for (const id of ["#pf-lembrar", "#pf-visao", "#pf-json"]) $(id).addEventListener("change", lerForm);
+    $("#pf-provedor").addEventListener("change", trocarProvedor);
+    $("#btn-ver-chave").addEventListener("click", () => { const i = $("#pf-chave"); i.type = i.type === "password" ? "text" : "password"; });
+    $("#btn-testar").addEventListener("click", testar);
+    $("#btn-listar").addEventListener("click", listar);
+    $("#btn-novo-perfil").addEventListener("click", () => { const p = novoPerfil(EM_CLAUDE ? "manual" : "openai"); perfis.push(p); ativoId = p.id; salvar(); renderPerfis(); preencherForm(); $("#pf-provedor").focus(); });
+    $("#btn-duplicar-perfil").addEventListener("click", () => { const a = ativo(); if (!a) return; const p = { ...a, id: uid(), nome: a.nome + " (cópia)" }; perfis.push(p); ativoId = p.id; salvar(); renderPerfis(); preencherForm(); });
+    let excluirArmado = null;
+    $("#btn-excluir-perfil").addEventListener("click", (ev) => {
+      if (perfis.length <= 1) return toast("Mantenha ao menos um perfil.");
+      const a = ativo(), b = ev.currentTarget;
+      if (excluirArmado !== a.id) {   // confirmação em dois cliques (confirm() é bloqueado dentro do Claude)
+        excluirArmado = a.id; b.textContent = "Confirmar exclusão";
+        setTimeout(() => { excluirArmado = null; b.textContent = "Excluir"; }, 4000);
+        return;
+      }
+      excluirArmado = null; b.textContent = "Excluir";
+      perfis = perfis.filter((p) => p.id !== a.id); ativoId = perfis[0].id; salvar(); renderPerfis(); preencherForm();
+      toast(`Perfil "${a.nome}" excluído.`);
+    });
+
+    const dz = $("#dropzone"), inp = $("#in-fotos");
+    $("#btn-fotos").addEventListener("click", () => inp.click());
+    inp.addEventListener("change", () => { adicionarArquivos([...inp.files]); inp.value = ""; });
+    dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("sobre"); });
+    dz.addEventListener("dragleave", () => dz.classList.remove("sobre"));
+    dz.addEventListener("drop", (e) => { e.preventDefault(); dz.classList.remove("sobre"); adicionarArquivos([...e.dataTransfer.files]); });
+    dz.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inp.click(); } });
+    document.addEventListener("paste", (e) => {
+      const fs = [...(e.clipboardData && e.clipboardData.files || [])].filter((f) => f.type.startsWith("image/"));
+      if (fs.length) { adicionarArquivos(fs); toast("Imagem colada."); }
+    });
+
+    $("#btn-exemplo").addEventListener("click", exemplo);
+    $("#btn-limpar-imovel").addEventListener("click", limparImovel);
+    $("#btn-classificar").addEventListener("click", classificar);
+    $("#btn-cancelar").addEventListener("click", () => { if (abortador) abortador.abort(); });
+    $("#btn-imprimir").addEventListener("click", () => { try { window.print(); } catch (_) { toast("Impressão indisponível aqui."); } });
+    $("#btn-limpar-res").addEventListener("click", () => { registros = []; renderResultados(); $("#progresso").innerHTML = ""; });
+
+    if (location.protocol === "file:" && /safari/i.test(navigator.userAgent) && !/chrome|chromium|edg/i.test(navigator.userAgent)) {
+      toast("No Safari, abrir arquivos locais pode bloquear chamadas a servidores. Se der erro, use Chrome, Edge ou Firefox.");
+    }
+  }
+  document.addEventListener("DOMContentLoaded", init);
+})();
+
+</script>
+</body>
+</html>

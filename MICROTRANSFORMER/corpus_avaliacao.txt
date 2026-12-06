@@ -1,0 +1,27 @@
+A engenharia de avaliações é o ramo da engenharia que determina o valor de bens, direitos e empreendimentos. O avaliador vistoria o imóvel, levanta dados de mercado, trata as amostras e conclui sobre o valor de mercado.
+O valor de mercado é a quantia mais provável pela qual se negocia voluntária e conscientemente um bem, numa data de referência, dentro das condições do mercado vigente.
+O método comparativo direto de dados de mercado identifica o valor do bem por meio de tratamento técnico dos atributos dos elementos comparáveis, constituintes da amostra.
+O método evolutivo identifica o valor do bem pelo somatório dos valores de seus componentes. O método involutivo identifica o valor do terreno com base em um empreendimento hipotético compatível com as características do imóvel.
+O método da capitalização da renda identifica o valor do bem com base na renda líquida prevista, descontada a uma taxa compatível com o risco do investimento.
+O método da quantificação de custo identifica o custo do bem ou de suas partes por meio de orçamentos sintéticos ou analíticos.
+Na vistoria, o avaliador caracteriza a região, o terreno e as benfeitorias. Observa a localização, o acesso, a infraestrutura urbana, os equipamentos comunitários, o padrão construtivo, a idade aparente e o estado de conservação.
+A amostra deve conter dados de mercado semelhantes ao imóvel avaliando. Cada dado deve ter fonte identificada, data, área, preço e atributos relevantes, como localização, padrão, vagas de garagem e idade.
+No tratamento por fatores, os preços são homogeneizados com fatores de oferta, localização, área, padrão e conservação. No tratamento científico, usa-se a regressão linear múltipla para explicar o preço em função das variáveis independentes.
+O modelo de regressão deve ser verificado quanto à normalidade dos resíduos, à homocedasticidade, à ausência de autocorrelação, à presença de pontos influentes e à significância dos regressores.
+O coeficiente de determinação indica o poder de explicação do modelo. O intervalo de confiança de oitenta por cento em torno da estimativa central define o grau de precisão da avaliação.
+O grau de fundamentação depende da descrição das variáveis, da quantidade mínima de dados, da identificação dos dados, da extrapolação e do nível de significância dos regressores.
+O laudo de avaliação deve conter a identificação do solicitante, o objetivo, a finalidade, a identificação e a caracterização do bem, as diligências realizadas, os pressupostos, as ressalvas, a metodologia, o tratamento dos dados, o resultado e a data de referência.
+O avaliador deve indicar as fontes de informação, registrar as premissas adotadas e assinar o laudo, assumindo a responsabilidade técnica pelo resultado.
+A depreciação física considera a idade e o estado de conservação da edificação. O método de Ross e Heidecke combina a idade relativa com o estado de conservação para estimar a depreciação.
+O valor do terreno pode ser obtido pelo método comparativo, quando há dados suficientes, ou pelo método involutivo, quando o mercado de terrenos é escasso.
+Em imóveis rurais, o avaliador considera a capacidade de uso do solo, o relevo, a disponibilidade de água, o acesso, a distância aos centros consumidores e as benfeitorias produtivas.
+Em máquinas e equipamentos, o avaliador considera o custo de reposição, a depreciação física, a obsolescência funcional e a obsolescência econômica.
+A inteligência artificial auxilia o avaliador na pesquisa de mercado, na extração de dados de anúncios, na organização das amostras, na análise estatística e na revisão do laudo.
+A inteligência artificial não substitui o julgamento do avaliador. Toda informação produzida por um modelo de linguagem deve ser conferida, com fonte verificável e supervisão profissional.
+Um modelo de linguagem prevê a próxima palavra a partir das palavras anteriores. Ele aprende padrões da língua durante o treinamento e escolhe cada token de forma probabilística.
+O avaliador experiente revisa os números, confere as fontes, verifica a coerência dos resultados e documenta as decisões tomadas ao longo do trabalho.
+O mercado imobiliário reage à oferta, à demanda, à taxa de juros, ao crédito, à renda das famílias e às expectativas dos agentes.
+A homogeneização dos dados busca tornar os elementos comparáveis ao imóvel avaliando. O saneamento da amostra elimina dados discrepantes com critério estatístico.
+O campo de arbítrio corresponde ao intervalo em torno da estimativa central dentro do qual o avaliador pode fixar o valor, justificando a escolha.
+A planta genérica de valores, a avaliação em massa e os modelos automatizados de avaliação usam grandes bases de dados e técnicas de aprendizado de máquina.
+Redes neurais, árvores de decisão e modelos de gradiente são usados para estimar valores, mas exigem validação fora da amostra e análise de incerteza.

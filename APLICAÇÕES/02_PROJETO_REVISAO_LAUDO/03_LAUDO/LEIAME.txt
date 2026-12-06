@@ -1,0 +1,5 @@
+Laudo fictício para a prática de revisão (dados anonimizados, com erros plantados):
+- Laudo_Ficticio_Galpao_Industrial.pdf  -> anexar na conversa do projeto (versão para os alunos)
+- Laudo_Ficticio_Galpao_Industrial.docx -> versão editável
+- Pesquisa_Mercado_Galpoes_Laudo_Ficticio.xlsx -> planilha de elementos (Anexo 6), vai no Conhecimento do projeto
+O gabarito fica em ../GABARITO_PROFESSOR e NÃO deve ir para o projeto nem para os alunos.

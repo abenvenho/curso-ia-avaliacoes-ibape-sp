@@ -1,0 +1,26 @@
+{
+  "name": "ITBI SP leg1 bloco 6",
+  "file": {
+    "content_length": 1330308,
+    "sha256": "17d603df8498254d941b57376820ed7a20b4c8dd586b198c373b9fe42f73a913"
+  },
+  "spec": {
+    "target_column": "ln_vu",
+    "input_columns": [
+      "area_construida_m2",
+      "area_terreno_m2",
+      "idade",
+      "padrao_nivel",
+      "dist_estacao_m",
+      "mes_idx",
+      "lat",
+      "lon",
+      "tipo_imovel"
+    ],
+    "output_kind": "numeric_value",
+    "training_mode": "standard"
+  },
+  "model_variant": "fast",
+  "wait": false,
+  "inline": false
+}

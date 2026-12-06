@@ -1,0 +1,14 @@
+# Configuração do Streamlit para o AVM didático
+[server]
+headless = true          # não pergunta e-mail no primeiro uso; o atalho abre o navegador
+port = 8501
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#1f5fbf"
+
+[client]
+toolbarMode = "viewer"   # esconde o botão "Deploy"

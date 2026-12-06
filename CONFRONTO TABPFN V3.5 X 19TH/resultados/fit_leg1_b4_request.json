@@ -1,0 +1,26 @@
+{
+  "name": "ITBI SP leg1 bloco 4",
+  "file": {
+    "content_length": 1391288,
+    "sha256": "e8185360ff63c0ce754aed4a1647a0bce1ae49de036fef78440cbf2fc3288a28"
+  },
+  "spec": {
+    "target_column": "ln_vu",
+    "input_columns": [
+      "area_construida_m2",
+      "area_terreno_m2",
+      "idade",
+      "padrao_nivel",
+      "dist_estacao_m",
+      "mes_idx",
+      "lat",
+      "lon",
+      "tipo_imovel"
+    ],
+    "output_kind": "numeric_value",
+    "training_mode": "standard"
+  },
+  "model_variant": "fast",
+  "wait": false,
+  "inline": false
+}
