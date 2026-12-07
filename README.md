@@ -60,6 +60,29 @@ que aprende a escrever caractere por caractere. Roda em poucos minutos num noteb
 - `simulador_microgpt.html`: simulador interativo "Por dentro do microGPT", que abre no navegador.
 - Instruções em `LEIAME.md`, `COMO_RODAR_SHAKESPEARE.md` e `COMO_RODAR_NO_COLAB.md`.
 
+**Artigo de origem: *Attention Is All You Need*.** O artigo que apresentou a arquitetura
+*transformer*, base de todos os grandes modelos de linguagem atuais (GPT, Claude, Gemini, Llama…).
+Leitura gratuita no arXiv: **https://arxiv.org/abs/1706.03762** (PDF: https://arxiv.org/pdf/1706.03762).
+
+> VASWANI, A.; SHAZEER, N.; PARMAR, N.; USZKOREIT, J.; JONES, L.; GOMEZ, A. N.; KAISER, Ł.;
+> POLOSUKHIN, I. *Attention is all you need.* In: Advances in Neural Information Processing Systems 30
+> (NIPS 2017). Long Beach, 2017. arXiv:1706.03762.
+
+Roteiro de leitura sugerido: a seção 3 (arquitetura), as Figuras 1 e 2 e a Equação 1,
+$\text{Atenção}(Q,K,V)=\text{softmax}\left(QK^\top/\sqrt{d_k}\right)V$. Essa equação é a mesma
+implementada na classe `CabecaAtencao` do microtransformer. Ela gera o mapa de atenção mostrado em aula.
+
+O microtransformer é uma versão simplificada da arquitetura do artigo:
+
+| Elemento | Artigo (2017) | Microtransformer |
+|---|---|---|
+| Estrutura | Codificador + decodificador (tradução) | Só decodificador, como os GPTs |
+| Atenção | Multi-cabeça, escalada por $\sqrt{d_k}$ | Igual, com máscara causal (só olha para trás) |
+| Posição dos tokens | Senoides fixas | Embedding de posição aprendido |
+| Normalização | Depois de cada subcamada | Antes de cada subcamada (*pre-LN*) |
+| Ativação da MLP | ReLU | GELU |
+| Tamanho | 6 + 6 blocos, 512 dimensões, 8 cabeças | 4 blocos, 128 dimensões, 4 cabeças |
+
 ### AVM didático com dados de ITBI (`AVM EXEMPLO/`)
 
 Modelo automatizado de avaliação para apartamentos, casas e imóveis comerciais em São Paulo, construído
@@ -174,6 +197,8 @@ Todos abertos, com dados, código e, quando houver, artigo, apresentação e apl
 
 - **nanoGPT**, de Andrej Karpathy (licença MIT), base do microtransformer.
 - **Tiny Shakespeare**, texto de domínio público.
+- ***Attention Is All You Need*** (Vaswani et al., 2017): citado e indicado por link para o arXiv. O PDF
+  não é redistribuído aqui, porque a licença do arXiv para esse artigo não permite.
 - **VEIU e IUP**: estudos do IBAPE/SP, usados como base técnica do classificador.
 - **Guias de ITBI e GeoSampa**: dados públicos da Prefeitura de São Paulo.
 - Laudos, endereços e amostras das práticas 02 e 05 são **fictícios**.

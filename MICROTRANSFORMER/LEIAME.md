@@ -2,6 +2,13 @@
 
 Um GPT minúsculo baseado no nanoGPT de Andrej Karpathy (licença MIT), treinado com o texto `corpus_avaliacao.txt`.
 
+## Para ler
+
+O artigo que criou o transformer: VASWANI, A. et al. *Attention is all you need.* NIPS 2017.
+Gratuito em https://arxiv.org/abs/1706.03762. A Equação 1 do artigo,
+softmax(QKᵀ/√dₖ)V, é a que está na classe `CabecaAtencao` e gera o mapa de atenção das células 7 a 9.
+O roteiro de leitura e as diferenças entre o artigo e este modelo estão no `README.md` da raiz do repositório.
+
 ## Instalação no Mac (uma vez, antes da aula)
 
 No Terminal, dentro desta pasta:
